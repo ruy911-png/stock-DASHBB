@@ -1,0 +1,24 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f1f1f8"><title>한 면 스캔 · 문서 스캔</title><link rel="stylesheet" href="./style.css"><script defer src="./vendor/pdf-lib.min.js"></script><script type="module" src="./app.mjs"></script></head>
+<body>
+<aside><div class="brand"><span class="mark" aria-hidden="true"><i></i></span><div><strong>한 면 스캔</strong><small>책 · 문서 PDF</small></div></div>
+<nav aria-label="메뉴"><a href="#top" aria-current="page"><span aria-hidden="true">▣</span> 문서 스캔</a><button id="guide"><span aria-hidden="true">ⓘ</span> 사용 방법</button></nav></aside>
+<main id="top">
+<header><h1>문서 스캔</h1><p>책 사진이나 PDF에서 한 면을 골라 보정하세요.</p></header>
+<section class="card"><h2>원본 파일</h2><div id="drop"><div class="paper" aria-hidden="true"><i></i></div><div><strong>사진 또는 PDF 선택</strong><small>JPG · PNG · WebP · PDF</small></div><label class="button" for="source">파일 선택</label><input type="file" id="source" accept="image/jpeg,image/png,image/webp,application/pdf,.pdf,.jpg,.jpeg,.png,.webp"></div><p class="note">로그인 없이 사용할 수 있어요. 선택한 파일은 이 기기에서 처리합니다.</p></section>
+<p role="status" aria-live="polite" id="status" hidden></p>
+<section id="editor" class="card" hidden><div class="heading"><h2>페이지 범위</h2><span id="filename"></span></div>
+<div id="pages" hidden><label>PDF 페이지 <select id="page"></select></label></div>
+<p class="hint">네 모서리의 점을 움직여 남길 면을 선택하세요.</p>
+<div class="range"><button data-range="all">전체</button><button data-range="left">왼쪽 면</button><button data-range="right">오른쪽 면</button><button id="auto">자동 맞춤</button><button id="rotate">90° 회전</button></div>
+<div class="stage"><div id="mat"><canvas id="photo"></canvas><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon id="outline"/></svg><div id="handles"></div></div></div>
+<label class="check"><input id="light" type="checkbox" checked>그림자와 종이 밝기 보정</label>
+<button id="apply" class="button">보정 결과 보기</button>
+</section>
+<section class="card" id="review" hidden><h2>보정 결과</h2><div class="stage"><canvas id="preview"></canvas></div>
+<label class="check"><input type="checkbox" id="ocr" checked>한글·영문 검색 추가 (OCR)</label>
+<button class="button" id="make">PDF 만들기</button><p id="progress" role="status" aria-live="polite"></p>
+<div id="links" hidden><a id="save" class="button" download>PDF 저장</a> <a id="open" target="_blank" rel="noopener">PDF 열기 ↗</a></div>
+</section>
+</main>
+<dialog id="help"><div class="heading"><h2>사용 방법</h2><button id="close" aria-label="닫기">닫기</button></div><ol><li>휴대폰 브라우저에서 이 주소를 열고 <b>파일 선택</b>을 누르세요.</li><li>사진 또는 PDF를 고르세요. 여러 페이지의 PDF는 한 페이지씩 고를 수 있어요.</li><li>점 네 개를 페이지 모서리에 맞춘 뒤 <b>보정 결과 보기</b>를 누르세요.</li><li>미리보기를 확인하고 <b>PDF 만들기 → PDF 저장</b>을 누르세요. 아이폰에서는 PDF를 연 뒤 공유 메뉴에서 ‘파일에 저장’을 선택할 수도 있어요.</li></ol></dialog>
+</body></html>
