@@ -2,6 +2,90 @@
   "version": 1,
   "entries": [
     {
+      "date": "11.30",
+      "krDate": "2026-11-30",
+      "usDate": "2026-11-27",
+      "wtiDate": "2026-11-27",
+      "collectedAt": "2026-11-30T15:22:36.892Z",
+      "indices": [
+        {
+          "name": "KOSPI",
+          "value": "5,221.17",
+          "chg": 6.21
+        },
+        {
+          "name": "KOSDAQ",
+          "value": "736.55",
+          "chg": 3.89
+        },
+        {
+          "name": "원/달러",
+          "value": "1,328.10",
+          "chg": -0.7
+        },
+        {
+          "name": "S&P500",
+          "value": "7,297.49",
+          "chg": 1.6
+        },
+        {
+          "name": "나스닥",
+          "value": "24,129.50",
+          "chg": 2.31
+        },
+        {
+          "name": "VIX",
+          "value": "23.81",
+          "chg": -11.16
+        },
+        {
+          "name": "미국채 10년",
+          "value": "4.936",
+          "chg": 0.088,
+          "unit": "%p"
+        },
+        {
+          "name": "WTI",
+          "value": "83.08",
+          "chg": -0.72
+        }
+      ],
+      "flows": [
+        {
+          "name": "외국인",
+          "amount": 29596
+        },
+        {
+          "name": "기관",
+          "amount": -10237
+        },
+        {
+          "name": "개인",
+          "amount": -27870
+        }
+      ],
+      "comment": "증안펀드 기대에 외국인 2조원대 매수, 코스피 6% 상승",
+      "keywords": [
+        "증안펀드 기대",
+        "외국인",
+        "코스피"
+      ],
+      "mood": "강세 · 위험선호",
+      "moodUp": true,
+      "sources": {
+        "kr": "https://m.stock.naver.com/domestic/index/KOSPI/total",
+        "us": "https://m.stock.naver.com/worldstock/index/.INX/total",
+        "vix": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
+        "wti": "https://m.stock.naver.com/marketindex/energy/CLcv1",
+        "briefing": {
+          "provider": "네이버페이 증권 AI 브리핑",
+          "publishedAt": "2026-11-30T20:02:04+09:00",
+          "url": "https://m.stock.naver.com/briefing/market/posts/5952",
+          "keywordsFrom": "title"
+        }
+      }
+    },
+    {
       "date": "11.27",
       "krDate": "2026-11-27",
       "usDate": "2026-11-25",
