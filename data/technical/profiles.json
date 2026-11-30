@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T07:56:57Z",
+  "generated_at": "2026-11-30T15:23:25Z",
   "source": "yfinance 일봉 2년(분할 보정), 코드 계산 — 과거 통계이며 예측·매수·매도 판단 아님",
   "failed": [
     "KOSPI",
@@ -539,7 +539,7 @@
       "symbol": "WMT",
       "as_of": "2026-11-27",
       "window": "2y",
-      "bars": 500,
+      "bars": 499,
       "labels": [],
       "main_labels": [],
       "metrics": {
@@ -2059,7 +2059,7 @@
       "symbol": "WM",
       "as_of": "2026-11-27",
       "window": "2y",
-      "bars": 500,
+      "bars": 499,
       "labels": [
         "박스권형",
         "저변동형"
@@ -2744,7 +2744,7 @@
       "symbol": "TOL",
       "as_of": "2026-11-27",
       "window": "2y",
-      "bars": 500,
+      "bars": 499,
       "labels": [
         "박스권형",
         "되돌림형"
