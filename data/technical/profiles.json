@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T15:23:25Z",
+  "generated_at": "2026-12-01T07:42:17Z",
   "source": "yfinance 일봉 2년(분할 보정), 코드 계산 — 과거 통계이며 예측·매수·매도 판단 아님",
   "failed": [
     "KOSPI",
@@ -436,9 +436,9 @@
       "name": "삼성전기",
       "market": "kospi",
       "symbol": "009150.KS",
-      "as_of": "2026-11-27",
+      "as_of": "2026-12-01",
       "window": "2y",
-      "bars": 486,
+      "bars": 485,
       "labels": [
         "급등 빈발형",
         "급등 지속형",
@@ -449,36 +449,36 @@
         "급등 빈발형"
       ],
       "metrics": {
-        "years": 1.93,
-        "surge_days": 20,
-        "surge_per_year": 10.4,
+        "years": 1.92,
+        "surge_days": 21,
+        "surge_per_year": 10.9,
         "crash_days": 11,
         "limit_up_days": 1,
         "limit_down_days": 0,
-        "after_surge_n": 19,
-        "after_surge_5d_mean_pct": 10.45,
-        "after_surge_5d_pos_rate": 0.68,
+        "after_surge_n": 20,
+        "after_surge_5d_mean_pct": 10.41,
+        "after_surge_5d_pos_rate": 0.7,
         "after_surge_20d_mean_pct": 21.65,
         "after_surge_20d_pos_rate": 0.74,
-        "above_ma60_pct_1y": 0.68,
+        "above_ma60_pct_1y": 0.67,
         "ma60_cross_count_1y": 5,
-        "autocorr_1d_1y": 0.03,
-        "ret_1y_pct": 280.97,
+        "autocorr_1d_1y": 0.04,
+        "ret_1y_pct": 337.67,
         "longest_up_streak": 11,
-        "vol_annual_pct_1y": 100.48,
+        "vol_annual_pct_1y": 100.78,
         "max_drawdown_1y_pct": -66.78,
         "gap3_days_rate_1y": 0.42,
         "volume_spike_days_1y": 0,
         "volume_spike_up_rate": null,
         "upper_shadow_days_rate_1y": 0.13,
         "close_position_mean_1y": 0.53,
-        "top5_gain_share_pct_1y": 14.79
+        "top5_gain_share_pct_1y": 14.6
       },
       "notes": [
-        "2년 급등일(+10%↑) 20회(연 10.4회), 급락일(−10%↓) 11회, 상한가 1회·하한가 0회",
-        "급등 뒤 5거래일 평균 +10.4%, 플러스 비율 68% · 20거래일 평균 +21.7% (표본 19회)",
-        "최근 1년 60일선 위 68%(교차 5회), 1년 수익률 +281.0%, 하루 수익률 자기상관 +0.03, 최장 연속 상승 11일",
-        "연환산 변동성 100%, 1년 최대 낙폭 -66.8%, 3%↑ 갭 발생일 42%",
+        "2년 급등일(+10%↑) 21회(연 10.9회), 급락일(−10%↓) 11회, 상한가 1회·하한가 0회",
+        "급등 뒤 5거래일 평균 +10.4%, 플러스 비율 70% · 20거래일 평균 +21.7% (표본 20회)",
+        "최근 1년 60일선 위 67%(교차 5회), 1년 수익률 +337.7%, 하루 수익률 자기상관 +0.04, 최장 연속 상승 11일",
+        "연환산 변동성 101%, 1년 최대 낙폭 -66.8%, 3%↑ 갭 발생일 42%",
         "거래량 3배↑ 급증일 0회",
         "윗꼬리 긴 날 13%, 종가의 일중 위치 평균 0.53(0 저가~1 고가), 상승분의 상위 5일 집중도 15%"
       ]
@@ -780,9 +780,9 @@
       "name": "삼성전자",
       "market": "kospi",
       "symbol": "005930.KS",
-      "as_of": "2026-11-27",
+      "as_of": "2026-12-01",
       "window": "2y",
-      "bars": 486,
+      "bars": 485,
       "labels": [
         "급등 후 반전형",
         "고변동형"
@@ -792,7 +792,7 @@
         "급등 후 반전형"
       ],
       "metrics": {
-        "years": 1.93,
+        "years": 1.92,
         "surge_days": 6,
         "surge_per_year": 3.1,
         "crash_days": 5,
@@ -805,25 +805,25 @@
         "after_surge_20d_pos_rate": 0.5,
         "above_ma60_pct_1y": 0.65,
         "ma60_cross_count_1y": 5,
-        "autocorr_1d_1y": -0.11,
-        "ret_1y_pct": 78.03,
+        "autocorr_1d_1y": -0.1,
+        "ret_1y_pct": 100.21,
         "longest_up_streak": 9,
-        "vol_annual_pct_1y": 78.78,
+        "vol_annual_pct_1y": 78.98,
         "max_drawdown_1y_pct": -52.91,
         "gap3_days_rate_1y": 0.4,
         "volume_spike_days_1y": 0,
         "volume_spike_up_rate": null,
         "upper_shadow_days_rate_1y": 0.1,
-        "close_position_mean_1y": 0.49,
-        "top5_gain_share_pct_1y": 15.36
+        "close_position_mean_1y": 0.5,
+        "top5_gain_share_pct_1y": 15.12
       },
       "notes": [
         "2년 급등일(+10%↑) 6회(연 3.1회), 급락일(−10%↓) 5회, 상한가 0회·하한가 0회",
         "급등 뒤 5거래일 평균 -0.8%, 플러스 비율 33% · 20거래일 평균 +5.7% (표본 6회)",
-        "최근 1년 60일선 위 65%(교차 5회), 1년 수익률 +78.0%, 하루 수익률 자기상관 -0.11, 최장 연속 상승 9일",
+        "최근 1년 60일선 위 65%(교차 5회), 1년 수익률 +100.2%, 하루 수익률 자기상관 -0.10, 최장 연속 상승 9일",
         "연환산 변동성 79%, 1년 최대 낙폭 -52.9%, 3%↑ 갭 발생일 40%",
         "거래량 3배↑ 급증일 0회",
-        "윗꼬리 긴 날 10%, 종가의 일중 위치 평균 0.49(0 저가~1 고가), 상승분의 상위 5일 집중도 15%"
+        "윗꼬리 긴 날 10%, 종가의 일중 위치 평균 0.50(0 저가~1 고가), 상승분의 상위 5일 집중도 15%"
       ]
     },
     "240810": {
@@ -988,9 +988,9 @@
       "name": "삼성물산",
       "market": "kospi",
       "symbol": "028260.KS",
-      "as_of": "2026-11-27",
+      "as_of": "2026-12-01",
       "window": "2y",
-      "bars": 486,
+      "bars": 485,
       "labels": [
         "고변동형"
       ],
@@ -998,9 +998,9 @@
         "고변동형"
       ],
       "metrics": {
-        "years": 1.93,
+        "years": 1.92,
         "surge_days": 8,
-        "surge_per_year": 4.1,
+        "surge_per_year": 4.2,
         "crash_days": 6,
         "limit_up_days": 0,
         "limit_down_days": 0,
@@ -1011,25 +1011,25 @@
         "after_surge_20d_pos_rate": 0.75,
         "above_ma60_pct_1y": 0.52,
         "ma60_cross_count_1y": 13,
-        "autocorr_1d_1y": -0.01,
-        "ret_1y_pct": 17.46,
+        "autocorr_1d_1y": 0.0,
+        "ret_1y_pct": 33.33,
         "longest_up_streak": 8,
-        "vol_annual_pct_1y": 76.33,
+        "vol_annual_pct_1y": 76.58,
         "max_drawdown_1y_pct": -54.49,
         "gap3_days_rate_1y": 0.28,
         "volume_spike_days_1y": 1,
         "volume_spike_up_rate": 1.0,
         "upper_shadow_days_rate_1y": 0.12,
         "close_position_mean_1y": 0.51,
-        "top5_gain_share_pct_1y": 16.65
+        "top5_gain_share_pct_1y": 16.31
       },
       "notes": [
-        "2년 급등일(+10%↑) 8회(연 4.1회), 급락일(−10%↓) 6회, 상한가 0회·하한가 0회",
+        "2년 급등일(+10%↑) 8회(연 4.2회), 급락일(−10%↓) 6회, 상한가 0회·하한가 0회",
         "급등 뒤 5거래일 평균 -0.4%, 플러스 비율 50% · 20거래일 평균 +7.3% (표본 8회)",
-        "최근 1년 60일선 위 52%(교차 13회), 1년 수익률 +17.5%, 하루 수익률 자기상관 -0.01, 최장 연속 상승 8일",
-        "연환산 변동성 76%, 1년 최대 낙폭 -54.5%, 3%↑ 갭 발생일 28%",
+        "최근 1년 60일선 위 52%(교차 13회), 1년 수익률 +33.3%, 하루 수익률 자기상관 +0.00, 최장 연속 상승 8일",
+        "연환산 변동성 77%, 1년 최대 낙폭 -54.5%, 3%↑ 갭 발생일 28%",
         "거래량 3배↑ 급증일 1회, 그날 상승 100%",
-        "윗꼬리 긴 날 12%, 종가의 일중 위치 평균 0.51(0 저가~1 고가), 상승분의 상위 5일 집중도 17%"
+        "윗꼬리 긴 날 12%, 종가의 일중 위치 평균 0.51(0 저가~1 고가), 상승분의 상위 5일 집중도 16%"
       ]
     },
     "298040": {
