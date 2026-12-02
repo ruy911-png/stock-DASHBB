@@ -2,6 +2,90 @@
   "version": 1,
   "entries": [
     {
+      "date": "12.2",
+      "krDate": "2026-12-02",
+      "usDate": "2026-12-01",
+      "wtiDate": "2026-12-01",
+      "collectedAt": "2026-12-02T09:05:43.129Z",
+      "indices": [
+        {
+          "name": "KOSPI",
+          "value": "5,348.86",
+          "chg": 1.22
+        },
+        {
+          "name": "KOSDAQ",
+          "value": "732.20",
+          "chg": 0.07
+        },
+        {
+          "name": "원/달러",
+          "value": "1,328.90",
+          "chg": -0.01
+        },
+        {
+          "name": "S&P500",
+          "value": "7,404.20",
+          "chg": 0.81
+        },
+        {
+          "name": "나스닥",
+          "value": "24,800.05",
+          "chg": 1.31
+        },
+        {
+          "name": "VIX",
+          "value": "19.26",
+          "chg": -12.3
+        },
+        {
+          "name": "미국채 10년",
+          "value": "5.054",
+          "chg": 0.131,
+          "unit": "%p"
+        },
+        {
+          "name": "WTI",
+          "value": "86.41",
+          "chg": 4.87
+        }
+      ],
+      "flows": [
+        {
+          "name": "외국인",
+          "amount": 9722
+        },
+        {
+          "name": "기관",
+          "amount": -9926
+        },
+        {
+          "name": "개인",
+          "amount": -8642
+        }
+      ],
+      "comment": "외국인 반도체 매수와 자동차 약세, 코스피 5300선 회복",
+      "keywords": [
+        "외국인 반도체 매수",
+        "자동차 약세",
+        "코스피"
+      ],
+      "mood": "강보합 · 위험선호",
+      "moodUp": true,
+      "sources": {
+        "kr": "https://m.stock.naver.com/domestic/index/KOSPI/total",
+        "us": "https://m.stock.naver.com/worldstock/index/.INX/total",
+        "vix": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
+        "wti": "https://m.stock.naver.com/marketindex/energy/CLcv1",
+        "briefing": {
+          "provider": "네이버페이 증권 AI 브리핑",
+          "publishedAt": "2026-12-02T18:00:58+09:00",
+          "url": "https://m.stock.naver.com/briefing/market/posts/5998",
+          "keywordsFrom": "title"
+        }
+      }
+    },
+    {
       "date": "12.1",
       "krDate": "2026-12-01",
       "usDate": "2026-11-30",
