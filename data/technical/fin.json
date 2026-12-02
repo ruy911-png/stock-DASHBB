@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T21:53:05Z",
+  "generated_at": "2026-12-02T07:00:35Z",
   "source": "yfinance 분기·연간 재무제표, 코드 계산 — 판단 없음",
   "failed": [],
   "items": {
@@ -4684,6 +4684,77 @@
             "label": "최근 3년 매출 연속 증가",
             "ok": true,
             "value": "2,008.0억 → 3,090.6억 → 5,197.4억"
+          }
+        ],
+        "as_of": "2025-12-31"
+      }
+    },
+    "010120": {
+      "name": "",
+      "symbol": "010120.KS",
+      "financial": false,
+      "fundamental": {
+        "met": 3,
+        "total": 5,
+        "unknown": 0,
+        "items": [
+          {
+            "label": "매출 전년 동기 대비 증가",
+            "ok": true,
+            "value": "+54.4%"
+          },
+          {
+            "label": "영업이익 전년 동기 대비 증가",
+            "ok": true,
+            "value": "+131.8%"
+          },
+          {
+            "label": "영업현금흐름 플러스(최근 12개월)",
+            "ok": true,
+            "value": "1,430.8억"
+          },
+          {
+            "label": "잉여현금흐름 플러스(최근 12개월)",
+            "ok": false,
+            "value": "-612.4억"
+          },
+          {
+            "label": "부채비율 100% 이하",
+            "ok": false,
+            "value": "149.6%"
+          }
+        ],
+        "as_of": "2026-09-30"
+      },
+      "moat": {
+        "met": 2,
+        "total": 5,
+        "unknown": 0,
+        "items": [
+          {
+            "label": "ROE 15% 이상",
+            "ok": false,
+            "value": "13.8%"
+          },
+          {
+            "label": "영업이익률 15% 이상",
+            "ok": false,
+            "value": "8.6%"
+          },
+          {
+            "label": "매출총이익률 40% 이상",
+            "ok": false,
+            "value": "21.2%"
+          },
+          {
+            "label": "최근 3년 ROE 모두 10% 이상",
+            "ok": true,
+            "value": "13.8% · 13.0% · 12.0%"
+          },
+          {
+            "label": "최근 3년 매출 연속 증가",
+            "ok": true,
+            "value": "4.2조 → 4.6조 → 5.0조"
           }
         ],
         "as_of": "2025-12-31"

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T21:53:03Z",
+  "generated_at": "2026-12-02T07:00:32Z",
   "source": "yfinance 일봉(분할 보정 종가), 코드 계산 — 판단 없음",
   "failed": [
     "KOSPI",
@@ -4079,6 +4079,72 @@
         "total": 3,
         "unknown": 0
       }
+    },
+    "010120": {
+      "name": "",
+      "market": "kospi",
+      "symbol": "010120.KS",
+      "as_of": "2026-12-02",
+      "close": 151700.0,
+      "chg_1d_pct": 7.36,
+      "ma5": 131940.0,
+      "ma20": 121680.0,
+      "ma60": 164086.6667,
+      "ma120": 186698.3333,
+      "ma_order": "혼조",
+      "pct_vs_ma20": 24.67,
+      "pct_vs_ma120": -18.75,
+      "rsi14": 59.42,
+      "stoch_k14": 91.57,
+      "volume": 1199540.0,
+      "volume_avg20": 737451.0,
+      "volume_ratio20": 1.63,
+      "high52": 318500.0,
+      "low52": 87200.0,
+      "pct_from_high52": -52.37,
+      "pct_from_low52": 73.97,
+      "ret_1m_pct": 0.13,
+      "ret_3m_pct": -26.89,
+      "ret_6m_pct": -37.18,
+      "bars": 486,
+      "score": {
+        "met": 3,
+        "total": 5,
+        "unknown": 0,
+        "items": [
+          {
+            "label": "종가 > 20일선",
+            "ok": true
+          },
+          {
+            "label": "종가 > 120일선",
+            "ok": false
+          },
+          {
+            "label": "이동평균 정배열",
+            "ok": false
+          },
+          {
+            "label": "RSI(14) 30~70",
+            "ok": true
+          },
+          {
+            "label": "거래량 ≥ 20일 평균",
+            "ok": true
+          }
+        ]
+      },
+      "heat": {
+        "over": [
+          "20일선 이격도",
+          "스토캐스틱 %K(14)"
+        ],
+        "under": [],
+        "total": 3,
+        "unknown": 0
+      },
+      "new": true,
+      "name_hint": "LS ELECTRIC Co., Ltd."
     }
   }
 }
