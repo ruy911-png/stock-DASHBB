@@ -2,6 +2,89 @@
   "version": 1,
   "entries": [
     {
+      "date": "12.3",
+      "krDate": "2026-12-03",
+      "usDate": "2026-12-02",
+      "wtiDate": "2026-12-02",
+      "collectedAt": "2026-12-03T11:19:56.618Z",
+      "indices": [
+        {
+          "name": "KOSPI",
+          "value": "5,518.27",
+          "chg": 3.17
+        },
+        {
+          "name": "KOSDAQ",
+          "value": "756.13",
+          "chg": 3.27
+        },
+        {
+          "name": "원/달러",
+          "value": "1,321.70",
+          "chg": -0.44
+        },
+        {
+          "name": "S&P500",
+          "value": "7,401.26",
+          "chg": -0.04
+        },
+        {
+          "name": "나스닥",
+          "value": "24,689.01",
+          "chg": -0.45
+        },
+        {
+          "name": "VIX",
+          "value": "18.38",
+          "chg": -4.57
+        },
+        {
+          "name": "미국채 10년",
+          "value": "5.076",
+          "chg": 0.022,
+          "unit": "%p"
+        },
+        {
+          "name": "WTI",
+          "value": "86.99",
+          "chg": 0.67
+        }
+      ],
+      "flows": [
+        {
+          "name": "외국인",
+          "amount": 6572
+        },
+        {
+          "name": "기관",
+          "amount": 6814
+        },
+        {
+          "name": "개인",
+          "amount": -22751
+        }
+      ],
+      "comment": "삼성전기 7%대 상승, 코스피 한 달 만에 5500선 회복",
+      "keywords": [
+        "삼성전기",
+        "코스피 한 달"
+      ],
+      "mood": "강세 · 위험선호",
+      "moodUp": true,
+      "sources": {
+        "kr": "https://m.stock.naver.com/domestic/index/KOSPI/total",
+        "us": "https://m.stock.naver.com/worldstock/index/.INX/total",
+        "vix": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
+        "wti": "https://m.stock.naver.com/marketindex/energy/CLcv1",
+        "briefing": {
+          "provider": "네이버페이 증권 AI 브리핑",
+          "publishedAt": "2026-12-03T20:02:10+09:00",
+          "url": "https://m.stock.naver.com/briefing/market/posts/6024",
+          "keywordsFrom": "title"
+        }
+      }
+    },
+    {
       "date": "12.2",
       "krDate": "2026-12-02",
       "usDate": "2026-12-01",
