@@ -2,6 +2,90 @@
   "version": 1,
   "entries": [
     {
+      "date": "12.7",
+      "krDate": "2026-12-07",
+      "usDate": "2026-12-04",
+      "wtiDate": "2026-12-04",
+      "collectedAt": "2026-12-07T08:43:30.497Z",
+      "indices": [
+        {
+          "name": "KOSPI",
+          "value": "5,223.94",
+          "chg": -0.34
+        },
+        {
+          "name": "KOSDAQ",
+          "value": "707.27",
+          "chg": -0.58
+        },
+        {
+          "name": "원/달러",
+          "value": "1,310.80",
+          "chg": -0.77
+        },
+        {
+          "name": "S&P500",
+          "value": "7,297.07",
+          "chg": -1.47
+        },
+        {
+          "name": "나스닥",
+          "value": "24,186.78",
+          "chg": -2.37
+        },
+        {
+          "name": "VIX",
+          "value": "21.67",
+          "chg": 17.39
+        },
+        {
+          "name": "미국채 10년",
+          "value": "5.022",
+          "chg": -0.054,
+          "unit": "%p"
+        },
+        {
+          "name": "WTI",
+          "value": "83.15",
+          "chg": -1.43
+        }
+      ],
+      "flows": [
+        {
+          "name": "외국인",
+          "amount": -5885
+        },
+        {
+          "name": "기관",
+          "amount": -3036
+        },
+        {
+          "name": "개인",
+          "amount": -3
+        }
+      ],
+      "comment": "LG엔솔 생산중단 충격과 보안주 급등, 코스피 약세",
+      "keywords": [
+        "LG엔솔 생산중단 충격",
+        "보안주 급등",
+        "코스피 약세"
+      ],
+      "mood": "약세 · 위험회피",
+      "moodUp": false,
+      "sources": {
+        "kr": "https://m.stock.naver.com/domestic/index/KOSPI/total",
+        "us": "https://m.stock.naver.com/worldstock/index/.INX/total",
+        "vix": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
+        "wti": "https://m.stock.naver.com/marketindex/energy/CLcv1",
+        "briefing": {
+          "provider": "네이버페이 증권 AI 브리핑",
+          "publishedAt": "2026-12-07T17:00:51+09:00",
+          "url": "https://m.stock.naver.com/briefing/market/posts/6073",
+          "keywordsFrom": "title"
+        }
+      }
+    },
+    {
       "date": "12.4",
       "krDate": "2026-12-04",
       "usDate": "2026-12-03",
