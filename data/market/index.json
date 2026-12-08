@@ -2,6 +2,90 @@
   "version": 1,
   "entries": [
     {
+      "date": "12.8",
+      "krDate": "2026-12-08",
+      "usDate": "2026-12-08",
+      "wtiDate": "2026-12-08",
+      "collectedAt": "2026-12-08T22:27:12.874Z",
+      "indices": [
+        {
+          "name": "KOSPI",
+          "value": "5,328.41",
+          "chg": 2
+        },
+        {
+          "name": "KOSDAQ",
+          "value": "729.53",
+          "chg": 3.15
+        },
+        {
+          "name": "원/달러",
+          "value": "1,319.00",
+          "chg": 0.46
+        },
+        {
+          "name": "S&P500",
+          "value": "7,257.08",
+          "chg": 0.48
+        },
+        {
+          "name": "나스닥",
+          "value": "24,026.11",
+          "chg": 0.84
+        },
+        {
+          "name": "VIX",
+          "value": "21.83",
+          "chg": -6.15
+        },
+        {
+          "name": "미국채 10년",
+          "value": "5.004",
+          "chg": 0,
+          "unit": "%p"
+        },
+        {
+          "name": "WTI",
+          "value": "82.29",
+          "chg": 0.86
+        }
+      ],
+      "flows": [
+        {
+          "name": "외국인",
+          "amount": -10520
+        },
+        {
+          "name": "기관",
+          "amount": 2850
+        },
+        {
+          "name": "개인",
+          "amount": -1523
+        }
+      ],
+      "comment": "2차전지 강세에 코스피 상승, 엑스플러스 25%대 하락",
+      "keywords": [
+        "2차전지 강세",
+        "코스피 상승",
+        "엑스플러스"
+      ],
+      "mood": "강세 · 위험선호",
+      "moodUp": true,
+      "sources": {
+        "kr": "https://m.stock.naver.com/domestic/index/KOSPI/total",
+        "us": "https://m.stock.naver.com/worldstock/index/.INX/total",
+        "vix": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
+        "wti": "https://m.stock.naver.com/marketindex/energy/CLcv1",
+        "briefing": {
+          "provider": "네이버페이 증권 AI 브리핑",
+          "publishedAt": "2026-12-08T20:01:51+09:00",
+          "url": "https://m.stock.naver.com/briefing/market/posts/6100",
+          "keywordsFrom": "title"
+        }
+      }
+    },
+    {
       "date": "12.7",
       "krDate": "2026-12-07",
       "usDate": "2026-12-04",
