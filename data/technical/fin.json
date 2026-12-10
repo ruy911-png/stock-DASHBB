@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T04:59:30Z",
+  "generated_at": "2026-12-10T05:41:24Z",
   "source": "yfinance 분기·연간 재무제표, 코드 계산 — 판단 없음",
   "failed": [],
   "items": {
@@ -4832,7 +4832,7 @@
       }
     },
     "207940": {
-      "name": "",
+      "name": "삼성바이오로직스",
       "symbol": "207940.KS",
       "financial": false,
       "fundamental": {
