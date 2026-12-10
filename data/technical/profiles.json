@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T05:45:01Z",
+  "generated_at": "2026-12-10T05:49:30Z",
   "source": "yfinance 일봉 2년(분할 보정), 코드 계산 — 과거 통계이며 예측·매수·매도 판단 아님",
   "failed": [
     "KOSPI",
@@ -2692,15 +2692,13 @@
       "name": "듀오링고(DUOL)",
       "market": "us",
       "symbol": "DUOL",
-      "as_of": "2026-12-04",
+      "as_of": "2026-12-09",
       "window": "2y",
       "bars": 501,
       "labels": [
-        "박스권형",
         "되돌림형"
       ],
       "main_labels": [
-        "박스권형",
         "되돌림형"
       ],
       "metrics": {
@@ -2715,27 +2713,27 @@
         "after_surge_5d_pos_rate": 0.5,
         "after_surge_20d_mean_pct": 6.45,
         "after_surge_20d_pos_rate": 0.5,
-        "above_ma60_pct_1y": 0.54,
+        "above_ma60_pct_1y": 0.55,
         "ma60_cross_count_1y": 9,
-        "autocorr_1d_1y": -0.15,
-        "ret_1y_pct": -12.97,
+        "autocorr_1d_1y": -0.16,
+        "ret_1y_pct": -19.49,
         "longest_up_streak": 10,
-        "vol_annual_pct_1y": 63.92,
+        "vol_annual_pct_1y": 63.52,
         "max_drawdown_1y_pct": -56.94,
         "gap3_days_rate_1y": 0.07,
         "volume_spike_days_1y": 6,
         "volume_spike_up_rate": 0.33,
-        "upper_shadow_days_rate_1y": 0.14,
-        "close_position_mean_1y": 0.49,
-        "top5_gain_share_pct_1y": 15.6
+        "upper_shadow_days_rate_1y": 0.15,
+        "close_position_mean_1y": 0.48,
+        "top5_gain_share_pct_1y": 15.94
       },
       "notes": [
         "2년 급등일(+10%↑) 6회(연 3.0회), 급락일(−10%↓) 3회",
         "급등 뒤 5거래일 평균 -3.2%, 플러스 비율 50% · 20거래일 평균 +6.5% (표본 6회)",
-        "최근 1년 60일선 위 54%(교차 9회), 1년 수익률 -13.0%, 하루 수익률 자기상관 -0.15, 최장 연속 상승 10일",
+        "최근 1년 60일선 위 55%(교차 9회), 1년 수익률 -19.5%, 하루 수익률 자기상관 -0.16, 최장 연속 상승 10일",
         "연환산 변동성 64%, 1년 최대 낙폭 -56.9%, 3%↑ 갭 발생일 7%",
         "거래량 3배↑ 급증일 6회, 그날 상승 33%",
-        "윗꼬리 긴 날 14%, 종가의 일중 위치 평균 0.49(0 저가~1 고가), 상승분의 상위 5일 집중도 16%"
+        "윗꼬리 긴 날 15%, 종가의 일중 위치 평균 0.48(0 저가~1 고가), 상승분의 상위 5일 집중도 16%"
       ]
     },
     "TOL": {
