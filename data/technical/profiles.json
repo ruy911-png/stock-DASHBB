@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T05:49:30Z",
+  "generated_at": "2026-12-10T05:53:13Z",
   "source": "yfinance 일봉 2년(분할 보정), 코드 계산 — 과거 통계이며 예측·매수·매도 판단 아님",
   "failed": [
     "KOSPI",
@@ -342,13 +342,17 @@
       "name": "신세계",
       "market": "kospi",
       "symbol": "004170.KS",
-      "as_of": "2026-12-04",
+      "as_of": "2026-12-09",
       "window": "2y",
-      "bars": 486,
-      "labels": [],
-      "main_labels": [],
+      "bars": 485,
+      "labels": [
+        "고변동형"
+      ],
+      "main_labels": [
+        "고변동형"
+      ],
       "metrics": {
-        "years": 1.93,
+        "years": 1.92,
         "surge_days": 6,
         "surge_per_year": 3.1,
         "crash_days": 4,
@@ -359,24 +363,24 @@
         "after_surge_5d_pos_rate": 0.5,
         "after_surge_20d_mean_pct": 21.52,
         "after_surge_20d_pos_rate": 1.0,
-        "above_ma60_pct_1y": 0.6,
+        "above_ma60_pct_1y": 0.58,
         "ma60_cross_count_1y": 7,
         "autocorr_1d_1y": -0.07,
-        "ret_1y_pct": 18.06,
+        "ret_1y_pct": 23.73,
         "longest_up_streak": 13,
-        "vol_annual_pct_1y": 69.93,
+        "vol_annual_pct_1y": 70.11,
         "max_drawdown_1y_pct": -68.81,
         "gap3_days_rate_1y": 0.15,
         "volume_spike_days_1y": 0,
         "volume_spike_up_rate": null,
         "upper_shadow_days_rate_1y": 0.14,
         "close_position_mean_1y": 0.5,
-        "top5_gain_share_pct_1y": 14.98
+        "top5_gain_share_pct_1y": 14.84
       },
       "notes": [
         "2년 급등일(+10%↑) 6회(연 3.1회), 급락일(−10%↓) 4회, 상한가 0회·하한가 0회",
         "급등 뒤 5거래일 평균 +2.3%, 플러스 비율 50% · 20거래일 평균 +21.5% (표본 6회)",
-        "최근 1년 60일선 위 60%(교차 7회), 1년 수익률 +18.1%, 하루 수익률 자기상관 -0.07, 최장 연속 상승 13일",
+        "최근 1년 60일선 위 58%(교차 7회), 1년 수익률 +23.7%, 하루 수익률 자기상관 -0.07, 최장 연속 상승 13일",
         "연환산 변동성 70%, 1년 최대 낙폭 -68.8%, 3%↑ 갭 발생일 15%",
         "거래량 3배↑ 급증일 0회",
         "윗꼬리 긴 날 14%, 종가의 일중 위치 평균 0.50(0 저가~1 고가), 상승분의 상위 5일 집중도 15%"
@@ -1319,7 +1323,7 @@
       "name": "인튜이티브 서지컬",
       "market": "us",
       "symbol": "ISRG",
-      "as_of": "2026-12-04",
+      "as_of": "2026-12-09",
       "window": "2y",
       "bars": 501,
       "labels": [],
@@ -1336,24 +1340,24 @@
         "after_surge_5d_pos_rate": 0.5,
         "after_surge_20d_mean_pct": 5.02,
         "after_surge_20d_pos_rate": 1.0,
-        "above_ma60_pct_1y": 0.33,
+        "above_ma60_pct_1y": 0.32,
         "ma60_cross_count_1y": 13,
         "autocorr_1d_1y": -0.09,
-        "ret_1y_pct": -25.99,
+        "ret_1y_pct": -27.21,
         "longest_up_streak": 5,
-        "vol_annual_pct_1y": 36.07,
+        "vol_annual_pct_1y": 36.11,
         "max_drawdown_1y_pct": -44.0,
         "gap3_days_rate_1y": 0.02,
         "volume_spike_days_1y": 1,
         "volume_spike_up_rate": 0.0,
         "upper_shadow_days_rate_1y": 0.02,
         "close_position_mean_1y": 0.47,
-        "top5_gain_share_pct_1y": 18.29
+        "top5_gain_share_pct_1y": 18.32
       },
       "notes": [
         "2년 급등일(+10%↑) 2회(연 1.0회), 급락일(−10%↓) 1회",
         "급등 뒤 5거래일 평균 -3.0%, 플러스 비율 50% · 20거래일 평균 +5.0% (표본 2회)",
-        "최근 1년 60일선 위 33%(교차 13회), 1년 수익률 -26.0%, 하루 수익률 자기상관 -0.09, 최장 연속 상승 5일",
+        "최근 1년 60일선 위 32%(교차 13회), 1년 수익률 -27.2%, 하루 수익률 자기상관 -0.09, 최장 연속 상승 5일",
         "연환산 변동성 36%, 1년 최대 낙폭 -44.0%, 3%↑ 갭 발생일 2%",
         "거래량 3배↑ 급증일 1회, 그날 상승 0%",
         "윗꼬리 긴 날 2%, 종가의 일중 위치 평균 0.47(0 저가~1 고가), 상승분의 상위 5일 집중도 18%"
@@ -2056,15 +2060,13 @@
       "name": "웨이스트매니지먼트 (WM)",
       "market": "us",
       "symbol": "WM",
-      "as_of": "2026-12-04",
+      "as_of": "2026-12-09",
       "window": "2y",
       "bars": 501,
       "labels": [
-        "박스권형",
         "저변동형"
       ],
       "main_labels": [
-        "박스권형",
         "저변동형"
       ],
       "metrics": {
@@ -2079,24 +2081,24 @@
         "after_surge_5d_pos_rate": null,
         "after_surge_20d_mean_pct": null,
         "after_surge_20d_pos_rate": null,
-        "above_ma60_pct_1y": 0.59,
-        "ma60_cross_count_1y": 18,
-        "autocorr_1d_1y": 0.0,
-        "ret_1y_pct": 13.08,
+        "above_ma60_pct_1y": 0.6,
+        "ma60_cross_count_1y": 17,
+        "autocorr_1d_1y": -0.0,
+        "ret_1y_pct": 16.14,
         "longest_up_streak": 10,
-        "vol_annual_pct_1y": 20.97,
+        "vol_annual_pct_1y": 20.89,
         "max_drawdown_1y_pct": -18.1,
         "gap3_days_rate_1y": 0.0,
         "volume_spike_days_1y": 1,
         "volume_spike_up_rate": 1.0,
         "upper_shadow_days_rate_1y": 0.01,
         "close_position_mean_1y": 0.5,
-        "top5_gain_share_pct_1y": 15.06
+        "top5_gain_share_pct_1y": 15.03
       },
       "notes": [
         "2년 급등일(+10%↑) 0회(연 0.0회), 급락일(−10%↓) 0회",
         "급등 뒤 행동: 표본 없음(2년간 +10% 마감일 없음)",
-        "최근 1년 60일선 위 59%(교차 18회), 1년 수익률 +13.1%, 하루 수익률 자기상관 +0.00, 최장 연속 상승 10일",
+        "최근 1년 60일선 위 60%(교차 17회), 1년 수익률 +16.1%, 하루 수익률 자기상관 -0.00, 최장 연속 상승 10일",
         "연환산 변동성 21%, 1년 최대 낙폭 -18.1%, 3%↑ 갭 발생일 0%",
         "거래량 3배↑ 급증일 1회, 그날 상승 100%",
         "윗꼬리 긴 날 1%, 종가의 일중 위치 평균 0.50(0 저가~1 고가), 상승분의 상위 5일 집중도 15%"
@@ -2252,7 +2254,7 @@
       "name": "모더나 (MRNA)",
       "market": "us",
       "symbol": "MRNA",
-      "as_of": "2026-12-04",
+      "as_of": "2026-12-09",
       "window": "2y",
       "bars": 501,
       "labels": [
@@ -2279,27 +2281,27 @@
         "after_surge_5d_pos_rate": 0.24,
         "after_surge_20d_mean_pct": -4.83,
         "after_surge_20d_pos_rate": 0.35,
-        "above_ma60_pct_1y": 0.84,
-        "ma60_cross_count_1y": 13,
+        "above_ma60_pct_1y": 0.85,
+        "ma60_cross_count_1y": 12,
         "autocorr_1d_1y": -0.14,
-        "ret_1y_pct": 906.12,
+        "ret_1y_pct": 795.1,
         "longest_up_streak": 10,
-        "vol_annual_pct_1y": 194.38,
+        "vol_annual_pct_1y": 194.29,
         "max_drawdown_1y_pct": -34.16,
         "gap3_days_rate_1y": 0.13,
         "volume_spike_days_1y": 7,
         "volume_spike_up_rate": 0.71,
         "upper_shadow_days_rate_1y": 0.19,
-        "close_position_mean_1y": 0.53,
-        "top5_gain_share_pct_1y": 32.77
+        "close_position_mean_1y": 0.52,
+        "top5_gain_share_pct_1y": 33.17
       },
       "notes": [
         "2년 급등일(+10%↑) 17회(연 8.6회), 급락일(−10%↓) 5회",
         "급등 뒤 5거래일 평균 -2.1%, 플러스 비율 24% · 20거래일 평균 -4.8% (표본 17회)",
-        "최근 1년 60일선 위 84%(교차 13회), 1년 수익률 +906.1%, 하루 수익률 자기상관 -0.14, 최장 연속 상승 10일",
+        "최근 1년 60일선 위 85%(교차 12회), 1년 수익률 +795.1%, 하루 수익률 자기상관 -0.14, 최장 연속 상승 10일",
         "연환산 변동성 194%, 1년 최대 낙폭 -34.2%, 3%↑ 갭 발생일 13%",
         "거래량 3배↑ 급증일 7회, 그날 상승 71%",
-        "윗꼬리 긴 날 19%, 종가의 일중 위치 평균 0.53(0 저가~1 고가), 상승분의 상위 5일 집중도 33%"
+        "윗꼬리 긴 날 19%, 종가의 일중 위치 평균 0.52(0 저가~1 고가), 상승분의 상위 5일 집중도 33%"
       ]
     },
     "489790": {
