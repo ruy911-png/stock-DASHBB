@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T05:53:13Z",
+  "generated_at": "2026-12-10T05:57:48Z",
   "source": "yfinance 일봉 2년(분할 보정), 코드 계산 — 과거 통계이며 예측·매수·매도 판단 아님",
   "failed": [
     "KOSPI",
@@ -1666,7 +1666,7 @@
       "name": "쇼피파이",
       "market": "us",
       "symbol": "SHOP",
-      "as_of": "2026-12-04",
+      "as_of": "2026-12-09",
       "window": "2y",
       "bars": 501,
       "labels": [
@@ -1687,27 +1687,27 @@
         "after_surge_5d_pos_rate": 0.4,
         "after_surge_20d_mean_pct": 3.73,
         "after_surge_20d_pos_rate": 0.6,
-        "above_ma60_pct_1y": 0.49,
-        "ma60_cross_count_1y": 21,
-        "autocorr_1d_1y": 0.04,
-        "ret_1y_pct": -11.46,
+        "above_ma60_pct_1y": 0.48,
+        "ma60_cross_count_1y": 22,
+        "autocorr_1d_1y": 0.05,
+        "ret_1y_pct": -2.73,
         "longest_up_streak": 8,
-        "vol_annual_pct_1y": 60.06,
+        "vol_annual_pct_1y": 60.22,
         "max_drawdown_1y_pct": -44.16,
-        "gap3_days_rate_1y": 0.09,
+        "gap3_days_rate_1y": 0.1,
         "volume_spike_days_1y": 5,
         "volume_spike_up_rate": 0.2,
-        "upper_shadow_days_rate_1y": 0.1,
+        "upper_shadow_days_rate_1y": 0.11,
         "close_position_mean_1y": 0.49,
-        "top5_gain_share_pct_1y": 14.96
+        "top5_gain_share_pct_1y": 14.67
       },
       "notes": [
         "2년 급등일(+10%↑) 5회(연 2.5회), 급락일(−10%↓) 2회",
         "급등 뒤 5거래일 평균 -2.0%, 플러스 비율 40% · 20거래일 평균 +3.7% (표본 5회)",
-        "최근 1년 60일선 위 49%(교차 21회), 1년 수익률 -11.5%, 하루 수익률 자기상관 +0.04, 최장 연속 상승 8일",
-        "연환산 변동성 60%, 1년 최대 낙폭 -44.2%, 3%↑ 갭 발생일 9%",
+        "최근 1년 60일선 위 48%(교차 22회), 1년 수익률 -2.7%, 하루 수익률 자기상관 +0.05, 최장 연속 상승 8일",
+        "연환산 변동성 60%, 1년 최대 낙폭 -44.2%, 3%↑ 갭 발생일 10%",
         "거래량 3배↑ 급증일 5회, 그날 상승 20%",
-        "윗꼬리 긴 날 10%, 종가의 일중 위치 평균 0.49(0 저가~1 고가), 상승분의 상위 5일 집중도 15%"
+        "윗꼬리 긴 날 11%, 종가의 일중 위치 평균 0.49(0 저가~1 고가), 상승분의 상위 5일 집중도 15%"
       ]
     },
     "SCHW": {
