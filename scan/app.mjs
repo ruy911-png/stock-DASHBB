@@ -1,3 +1,5 @@
+import {straightenLines} from './curve.mjs';
+import {readLabels, addLabels} from './labels.mjs';
 import {frame,validQuad,rectify,cleanLight} from './geometry.mjs';
 const $=id=>document.getElementById(id);
 const source=$('photo'), preview=$('preview'), maxSide=3000;
@@ -78,7 +80,7 @@ async function selectFile(file){
   if(profileJob)profileJob.cancel();
   profileJpeg=null;
   const old=doc;doc=null;if(old)old.destroy().catch(()=>{});
-  $('editor').hidden=true;$('pages').hidden=true;$('light').checked=true;
+  $('editor').hidden=true;$('pages').hidden=true;$('light').checked=true;$('curve').checked=true;
   if(!file.size||file.size>75*1024*1024){status('75 MB 이하의 사진이나 PDF를 선택하세요.');return;}
   stem=file.name.replace(/\.[^.]+$/,'')||'scan';$('filename').textContent=file.name;status('파일을 여는 중…');
   try{
@@ -90,7 +92,7 @@ async function selectFile(file){
       status('1-532쪽의 글줄과 그림자를 보정하는 중…');const jpg=await profile(known);if(ticket!==serial)return;
       if(jpg){
         const image=await photo(new Blob([jpg],{type:'image/jpeg'}));if(ticket!==serial)return;
-        profileJpeg=new Uint8Array(jpg);paint(image,image.naturalWidth,image.naturalHeight);$('light').checked=false;
+        profileJpeg=new Uint8Array(jpg);paint(image,image.naturalWidth,image.naturalHeight);$('light').checked=false;$('curve').checked=false;
         setCorners(frame());$('editor').hidden=false;status('1-532쪽 전용 보정을 적용했습니다. 범위를 확인하세요.');return;
       }
     }
@@ -146,19 +148,25 @@ $('auto').onclick=()=>{
   changed();setCorners(points);status('밝은 종이 외곽을 선택했습니다. 글자가 잘리지 않았는지 확인하세요.');
 };
 $('light').onchange=changed;
+$('curve').onchange=changed;
 $('apply').onclick=async()=>{
   changed();const ticket=serial;status('선택한 면을 보정하는 중…');await new Promise(r=>setTimeout(r,20));if(ticket!==serial)return;
   try{
     const input=source.getContext('2d').getImageData(0,0,source.width,source.height);
     const out=rectify(input.data,source.width,source.height,corners);
     if($('light').checked)cleanLight(out.data,out.width,out.height);
-    if(profileJpeg&&!$('light').checked&&corners.every((p,i)=>p.every((v,j)=>v===frame()[i][j])))preservedJpeg=profileJpeg;
+    const warped=$('curve').checked&&straightenLines(out.data,out.width,out.height);
+    if(!warped&&profileJpeg&&!$('light').checked&&corners.every((p,i)=>p.every((v,j)=>v===frame()[i][j])))preservedJpeg=profileJpeg;
     preview.width=out.width;preview.height=out.height;preview.getContext('2d').putImageData(new ImageData(out.data,out.width,out.height),0,0);
     $('review').hidden=false;status('');$('review').scrollIntoView({block:'start'});
   }catch{status('선택 범위를 확인하고 다시 시도하세요.');}
 };
 const jpegBytes=async c=>new Uint8Array(await (await new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error()),'image/jpeg',.96))).arrayBuffer());
-$('ocr').onchange=()=>{serial++;clearPdf();};
+$('ocr').onchange=$('best').onchange=()=>{
+  $('best').disabled=!$('ocr').checked;
+  serial++;
+  clearPdf();
+};
 let ocrScript=null;
 function loadOCR(){
   if(!ocrScript)ocrScript=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='./vendor/ocr/tesseract.min.js';
@@ -173,13 +181,30 @@ $('make').onclick=async()=>{
     const jpeg=preservedJpeg||await jpegBytes(preview);let output,page;
     if(useOCR){
       await loadOCR();const root=new URL('./vendor/ocr/',location.href).href;
-      worker=await Tesseract.createWorker('kor+eng',1,{workerPath:root+'worker.min.js',corePath:root+'tesseract-core-lstm.wasm.js',langPath:root,workerBlobURL:false,logger:m=>{
+      let labels=[];
+      if(preservedJpeg){
+        $('progress').textContent='제목과 표 머리글을 인식하는 중…';
+        try{labels=await readLabels(preview,root);}catch{labels=[];}
+        if(ticket!==serial)return;
+      }
+      const highQuality=$('best').checked;
+      const models=highQuality?root+'best':root;
+      worker=await Tesseract.createWorker('kor+eng',1,{workerPath:root+'worker.min.js',corePath:root+'tesseract-core-lstm.wasm.js',langPath:models,cachePath:highQuality?'scan-kor-best-v1':'.',workerBlobURL:false,logger:m=>{
         if(ticket===serial&&m.status==='recognizing text')$('progress').textContent='글자 인식 중 '+Math.round(m.progress*100)+'%';
       }});
       if(ticket!==serial)return;
       await worker.setParameters({user_defined_dpi:'300',tessedit_pageseg_mode:'3'});
-      const data=await worker.recognize(preview,{pdfTextOnly:true},{text:false,pdf:true});
+      let body=preview;
+      if(labels.length){
+        body=canvas(preview.width,preview.height);
+        const ctx=body.getContext('2d');
+        ctx.drawImage(preview,0,0);
+        ctx.fillStyle='white';
+        for(const {x,y,w,h} of labels)ctx.fillRect(x-1,y-1,w+2,h+2);
+      }
+      const data=await worker.recognize(body,{pdfTextOnly:true},{text:false,pdf:true});
       output=await PDFLib.PDFDocument.load(data.data.pdf);page=output.getPages()[0];
+      addLabels(page,preview,labels);
     }else{
       output=await PDFLib.PDFDocument.create();const s=preservedJpeg?.length?72/300:595/preview.width;page=output.addPage([preview.width*s,preview.height*s]);
     }

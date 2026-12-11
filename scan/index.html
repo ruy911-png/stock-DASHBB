@@ -12,10 +12,12 @@
 <div class="range"><button data-range="all">전체</button><button data-range="left">왼쪽 면</button><button data-range="right">오른쪽 면</button><button id="auto">자동 맞춤</button><button id="rotate">90° 회전</button></div>
 <div class="stage"><div id="mat"><canvas id="photo"></canvas><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon id="outline"/></svg><div id="handles"></div></div></div>
 <label class="check"><input id="light" type="checkbox" checked>그림자와 종이 밝기 보정</label>
+<label class="check"><input type="checkbox" id="curve" checked>휘어진 글줄 자동 보정</label>
 <button id="apply" class="button">보정 결과 보기</button>
 </section>
 <section class="card" id="review" hidden><h2>보정 결과</h2><div class="stage"><canvas id="preview"></canvas></div>
 <label class="check"><input type="checkbox" id="ocr" checked>한글·영문 검색 추가 (OCR)</label>
+<label class="check"><input type="checkbox" id="best">고정밀 한국어 인식 (첫 사용 시 약 12 MB)</label>
 <button class="button" id="make">PDF 만들기</button><p id="progress" role="status" aria-live="polite"></p>
 <div id="links" hidden><a id="save" class="button" download>PDF 저장</a> <a id="open" target="_blank" rel="noopener">PDF 열기 ↗</a></div>
 </section>

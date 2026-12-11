@@ -37,9 +37,35 @@ export function rectify(pixels, sourceWidth, sourceHeight, quad) {
   return {data,width,height};
 }
 
+function bindingProfile(data,width,height){
+  const edge=Math.floor(width*.14);
+  const light=new Float32Array(width).fill(255);
+  const bins=new Uint32Array(256);
+  for(let x=0;x<edge;x++)for(const col of [x,width-1-x]){
+    bins.fill(0);
+    for(let y=0;y<height;y+=3){
+      const i=4*(y*width+col);
+      bins[(77*data[i]+150*data[i+1]+29*data[i+2])>>8]++;
+    }
+    let n=0,value=0;
+    while(value<255&&(n+=bins[value])<height*.86/3)value++;
+    light[col]=Math.max(90,value);
+  }
+  // Smooth away narrow vertical ink strokes before estimating the paper.
+  const smooth=light.slice();
+  const radius=Math.max(2,Math.round(width/640));
+  for(let x=0;x<edge;x++)for(const col of [x,width-1-x]){
+    let sum=0;
+    for(let k=-radius;k<=radius;k++)sum+=light[clamp(col+k,0,width-1)];
+    smooth[col]=sum/(2*radius+1);
+  }
+  return smooth;
+}
+
 // Estimate paper brightness from the upper quantile in surrounding tiles.
 // A single luminance gain keeps marker and pen colours distinct.
 export function cleanLight(data,width,height) {
+  const binding=bindingProfile(data,width,height);
   const side=clamp(Math.round(Math.min(width,height)/10),24,110);
   const nx=Math.ceil(width/side),ny=Math.ceil(height/side);
   const light=new Float32Array(nx*ny),bins=new Uint32Array(256);
@@ -58,7 +84,7 @@ export function cleanLight(data,width,height) {
     for(let x=0;x<width;x++){
       const sx=clamp((x+.5)/side-.5,0,nx-1),ix=Math.floor(sx),fx=sx-ix,jx=Math.min(ix+1,nx-1);
       const bg=(1-fy)*((1-fx)*light[iy*nx+ix]+fx*light[iy*nx+jx])+fy*((1-fx)*light[jy*nx+ix]+fx*light[jy*nx+jx]);
-      const i=4*(y*width+x),gain=247/bg;
+      const i=4*(y*width+x),gain=247/Math.min(bg,binding[x]+3);
       for(let k=0;k<3;k++) data[i+k]=(data[i+k]*gain-128)*1.08+128;
     }
   }
