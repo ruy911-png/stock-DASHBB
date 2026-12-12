@@ -1,0 +1,92 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {execFileSync} from 'node:child_process'
+const read = path => readFileSync(path, 'utf8')
+const src = read('src/dashboard.template.html')
+test('quote collector', () => execFileSync('python3',['-B','scripts/test-quotes.py'],{stdio:'inherit'}))
+test('manual workflow only writes quotes', () => {
+  const workflow = read('.github/workflows/refresh-quotes.yml')
+  assert.match(workflow,/workflow_dispatch:/)
+  assert.doesNotMatch(workflow,/schedule:|claude|anthropic|analyses-backup/i)
+  assert.deepEqual(workflow.match(/git add .+/g),['git add data/quotes.json'])
+})
+function dashboard(fetch) {
+  const methods = src.slice(src.indexOf('  async loadQuotes('),src.indexOf('  // 시세 갱신 끝'))
+  assert.ok(methods.startsWith('  async loadQuotes('))
+  const Dashboard = Function('fetch','setTimeout','return class {' + methods + '}')(fetch, resolve=>resolve())
+  return Object.assign(new Dashboard(), {state:{}, ghToken:()=> 'test', GH_REPO:'example/test',
+    setState(patch){Object.assign(this.state,patch)}})
+}
+test('empty selection and double tap do not dispatch extra jobs, no AI',async()=>{
+  const calls=[]
+  const d=dashboard(async (url,opts)=>{
+    calls.push([url,JSON.parse(opts.body)])
+    return {status:403,ok:false}
+  })
+  await d.refreshQuotes('selected',[])
+  assert.equal(calls.length,0)
+  const codes=['005930','NVDA','AMD']
+  await Promise.all([d.refreshQuotes('selected',codes),d.refreshQuotes('selected',codes)])
+  assert.equal(calls.length,1)
+  assert.match(calls[0][0],/refresh-quotes.yml\/dispatches$/)
+  assert.equal(calls[0][1].inputs.codes,codes.join(','))
+  assert.equal(d.state.quoteBusy,false)
+  assert.match(d.state.quoteMsg,/403/)
+})
+test('price, signed percentage and trading day stay together',()=>{
+  const d=dashboard()
+  assert.equal(d.quoteView('AMD').quotePrice,'—')
+  d.state.quotes = {AMD:{as_of:'2026-12-11',close:420.28,change_pct:3.15,currency:'USD'}}
+  const row=d.quoteView('AMD')
+  assert.equal(row.quotePrice,'$420.28')
+  assert.equal(row.quotePct,'+3.15%')
+  assert.match(row.quoteDay,/12\/11/)
+})
+test('a completed request only reads matching results and reports partial failure',async()=>{
+  let id
+  const mock = async (url,opts)=>{
+    if(opts.method==='POST'){
+      id=JSON.parse(opts.body).inputs.request_id
+      return {ok:true,status:204}
+    }
+    if(url.includes('/runs?')) return {ok:true,json:async()=>({workflow_runs:[
+      {display_title:'quotes-other', status:'completed',conclusion:'failure'},
+      {display_title:'quotes-'+id, status:'completed',conclusion:'success'}]})}
+    return {ok:true,json:async()=>({request_id:id,requested:2,errors:{AMD:'TimeoutError'},
+      items:{'005930':{as_of:'2026-12-11',currency:'KRW',close:175900,change_pct:-5.89}}})}
+  }
+  const d=dashboard(mock)
+  d.state.quotes={AMD:{as_of:'2026-12-10',currency:'USD',close:407.45,change_pct:1}}
+  await d.refreshQuotes('selected',['AMD','005930'])
+  assert.equal(d.quoteView('AMD').quotePrice,'$407.45')
+  assert.equal(d.quoteView('005930').quotePrice,'175,900원')
+  assert.match(d.state.quoteMsg,/1종목 갱신 완료.*실패 1건.*AMD/)
+  assert.equal(d.state.quoteBusy,false)
+})
+test('missing GitHub token pauses without dispatching or losing scope', async()=>{
+  const d=dashboard(()=>assert.fail('unexpected dispatch'))
+  d.ghToken=()=>''
+  let pending
+  d.openGhTokenPanel=opts=>{pending=opts}
+  await d.refreshQuotes('one',['NVDA'])
+  assert.deepEqual(pending,{quoteMode:'one',codes:['NVDA']})
+})
+test('the only second-line text is a source-linked headline for the close date',()=>{
+  const d=dashboard()
+  const headline={date:'2026-12-11', title:'엔비디아, 신제품 출시', source:'언론사',
+    url:'https://n.news.naver.com/mnews/article/123/0000000001'}
+  d.state.quotes={NVDA:{as_of:'2026-12-11',close:127.53,change_pct:1.56,currency:'USD',headline}}
+  assert.equal(d.quoteView('NVDA').newsTitle,headline.title)
+  assert.equal(d.quoteView('NVDA').newsUrl,headline.url)
+  headline.date='2026-12-10'
+  assert.ok(!d.quoteView('NVDA').newsTitle)
+  headline.date='2026-12-11'
+  headline.url='javascript:alert(1)'
+  assert.ok(!d.quoteView('NVDA').newsUrl)
+  assert.ok(!d.quoteView('AMD').newsTitle)
+  const row=src.slice(src.indexOf('<div class="stock-core">'),src.indexOf('<div class="stock-actions">'))
+  assert.ok(row.includes('a.newsTitle') && row.includes('a.newsUrl'))
+  assert.doesNotMatch(row,/listSummary|listMeta/)
+  assert.ok(row.includes('stockManage'))
+})

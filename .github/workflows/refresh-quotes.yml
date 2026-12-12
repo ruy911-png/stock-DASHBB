@@ -1,0 +1,55 @@
+name: Manual quotes
+run-name: quotes-${{ inputs.request_id }}
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [one, selected, all]
+        required: true
+        description: 갱신 범위
+      codes:
+        type: string
+        description: 등록 코드 (쉼표 구분, all은 비움)
+      request_id:
+        type: string
+        default: manual
+        description: 요청 식별자
+permissions:
+  contents: write
+concurrency:
+  group: manual-quotes
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main' && github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python3 -B scripts/test-quotes.py
+      - run: pip install yfinance==1.7.0 pandas==3.0.6 numpy==2.4.6
+      - name: 정규장 종가 수집
+        env:
+          MODE: ${{ inputs.mode }}
+          CODES: ${{ inputs.codes }}
+          REQUEST_ID: ${{ inputs.request_id }}
+        run: python3 scripts/collect-quotes.py --mode "$MODE" --codes "$CODES" --request-id "$REQUEST_ID"
+      - name: 시세 파일만 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/quotes.json
+          git diff --cached --quiet && exit 0
+          git commit -m "수동 종가 갱신"
+          for i in 1 2 3; do
+            git pull --rebase origin main
+            git push origin HEAD:main && exit 0
+          done
+          exit 1

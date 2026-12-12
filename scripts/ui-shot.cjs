@@ -325,7 +325,7 @@ async function main() {
               row.getBoundingClientRect().height, row.firstElementChild.getBoundingClientRect().width,
               Math.round(settings.top-last.bottom), getComputedStyle(label('설정')).fontSize];
           });
-          assert.deepEqual(metrics,[205,'14px',42,20,45,'14px']);
+          assert.deepEqual(metrics,[205,'15.5px',42,20,45,'15.5px']);
         }
         if (key === 'analysis') {
           const frame = page.frameLocator('iframe[title="차트분석"]');
@@ -383,6 +383,48 @@ async function main() {
         const file = path.join(opts.out, `${key}-${width}${opts.clicks.length ? '-click' : ''}${opts.full ? '-full' : ''}.png`);
         await screenshot(page, file, width, opts.height, opts.full);
         saved.push({ file, warnings: await page.evaluate(inspectLayout) });
+        if (key === 'ai' && width === 940 && !opts.clicks.length && opts.token && !opts.busy) {
+          // Inspect dispatch payloads without calling GitHub or starting AI jobs.
+          const assert = require('node:assert/strict');
+          const dispatched = [];
+          const pattern = '**/actions/workflows/*/dispatches';
+          const capture = route => {
+            const req = route.request();
+            dispatched.push({file:req.url().split('/').at(-2), ...req.postDataJSON().inputs});
+            return route.fulfill({status:403,body:'{}'});
+          };
+          await page.route(pattern, capture);
+          const rows = page.locator('.stock-line');
+          assert.equal(await rows.locator('.stock-tick,.stock-more,.stock-summary').count(),0);
+          const quoteData=JSON.parse(fs.readFileSync(path.join(ROOT,'data/quotes.json'),'utf8'));
+          const first=await rows.first().locator('.stock-code').textContent();
+          const story=quoteData.items[first.trim()]?.headline;
+          if(story) {
+            const link=rows.first().locator('.stock-news');
+            assert.equal(await link.getAttribute('href'),story.url);
+            assert.ok((await link.textContent()).includes(story.title));
+          }
+          await page.getByText('선택·관리',{exact:true}).click();
+          const codes = (await rows.locator('.stock-code').allTextContents()).slice(0,3).map(s=>s.trim());
+          await page.getByText('선택 시세 갱신',{exact:true}).click();
+          await page.getByText('갱신할 종목을 먼저 체크하세요.',{exact:true}).waitFor({timeout:3000});
+          assert.equal(dispatched.length,0);
+          await rows.first().locator('.stock-quote').click();
+          await page.getByText(/시세 요청 실패 .*403/).first().waitFor({timeout:3000});
+          for (let i=0; i<3; i++) await rows.nth(i).locator('.stock-tick').click();
+          await page.getByText('선택 3개 시세 갱신',{exact:true}).click();
+          await page.waitForTimeout(200);
+          page.once('dialog', dialog=>dialog.accept());
+          await page.getByText('전체 시세 갱신',{exact:true}).click();
+          await page.waitForTimeout(200);
+          assert.deepEqual(dispatched.map(r=>[r.file,r.mode,r.codes]),[
+            ['refresh-quotes.yml','one',codes[0]],
+            ['refresh-quotes.yml','selected',codes.join(',')],
+            ['refresh-quotes.yml','all','']
+          ]);
+          await page.unroute(pattern,capture);
+          console.log('시세 요청 범위 확인 완료 (개별·선택·전체)');
+        }
       }
       await ctx.close();
     }

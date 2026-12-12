@@ -40,6 +40,31 @@
   #__study_peek_body hr { border: none; border-top: 1px solid #E6E6EE; margin: 14px 0; }
   #__study_peek_body code { background: #F3F3F8; padding: 1px 4px; border-radius: 4px; font-size: 12px; }
   #__study_peek_body ul, #__study_peek_body ol { padding-left: 18px; margin: 8px 0; }
+  .stock-line {border-bottom:1px solid #ECECF2; padding:13px 14px;}
+  .stock-core, .stock-actions, .stock-tools {display:flex; align-items:center; gap:10px;}
+  .stock-core button, .stock-actions button, .stock-tools button {cursor:pointer; font:inherit; background:none; color:inherit; border:0; padding:0;}
+  .stock-core .stock-tick {width:18px; height:18px; border:1.5px solid; color:white; border-radius:5px; font-size:12px; flex-shrink:0;}
+  .stock-name {font-size:17px; font-weight:800; color:#212132; letter-spacing:-.3px; overflow-wrap:anywhere;}
+  .stock-name .stock-code {font-size:13px; font-weight:600; color:#71748A; margin-left:3px; letter-spacing:.2px;}
+  .stock-note {display:flex; gap:4px; font-size:14px; font-weight:500; color:#626579; margin-top:5px; line-height:1.45;}
+  .stock-name {cursor:pointer; display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden;}
+  .stock-news:hover {text-decoration:underline;}
+  .stock-news {min-width:0; text-decoration:none; display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden; color:inherit;}
+  .stock-core .stock-quote {text-align:right; font-variant-numeric:tabular-nums; flex-shrink:0; min-height:42px;}
+  .stock-quote .stock-pct {display:inline-block; padding:2px 6px; border-radius:6px; font-size:13px; font-weight:750; margin:3px 0;}
+  .stock-asof {color:#686B7E; font-size:11.5px;}
+  .stock-core .stock-more {width:28px; height:40px; font-size:15px; color:#72748A;}
+  .stock-actions, .stock-tools {justify-content:flex-end; flex-wrap:wrap; gap:6px; margin-top:10px;}
+  .stock-actions button, .stock-tools button {font-size:13px; font-weight:700; border-radius:9px; background:#F3F3F8; padding:9px 12px; white-space:nowrap;}
+  .stock-tools {justify-content:space-between; margin:0 0 12px; font-size:13px; color:#585B70;}
+  .stock-tools button {background:white; color:#544CC6; border:1px solid #DFDDF5;}
+  .stock-tools button:hover, .stock-core button:hover {background:#F3F1FF;}
+  @media(max-width:480px) {
+    .stock-line {padding:12px 9px;}
+    .stock-core {gap:6px;}
+    .stock-name {font-size:15px;}
+    .stock-note {font-size:12px;}
+  }
 </style>
 <script src="e9fb1970-2556-4576-b0c1-afb06c017ead"></script>
 </helmet>
@@ -195,8 +220,8 @@
         </sc-if>
         <div style="display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:18px; flex-wrap:wrap; row-gap:12px; column-gap:16px;">
           <div>
-            <div style="font-size:28px; font-weight:800; letter-spacing:-.6px; white-space:nowrap;">종목분석 모음</div>
-            <div style="font-size:13px; color:#8C8C9E; margin-top:5px;">{{ aiCountText }}</div>
+            <div style="font-size:28px; font-weight:800; letter-spacing:-.6px; margin-left:{{ homeTitleOffset }}; white-space:nowrap;">종목분석 모음</div>
+            <div style="font-size:13px; margin-left:{{ homeTitleOffset }}; color:#76768A; margin-top:5px;">{{ aiCountText }}</div>
           </div>
           <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:flex-end;">
             <div onclick="{{ onGhTokenChipAi }}" title="⚡ 버튼용 GitHub 토큰 — 이 브라우저에만 저장. 누르면 확인·입력·지우기" style="font-size:12px; font-weight:700; color:#9A9AAC; cursor:pointer; white-space:nowrap;">{{ ghTokenChip }}</div>
@@ -244,46 +269,26 @@
 
         <div style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
           <sc-for list="{{ marketTabs }}" as="mt" hint-placeholder-count="2">
-            <div onclick="{{ mt.onClick }}" style="font-size:14px; font-weight:800; padding:10px 20px; border-radius:12px; cursor:pointer; white-space:nowrap; background:{{ mt.bg }}; color:{{ mt.col }}; border:1.5px solid {{ mt.border }};">{{ mt.label }}</div>
+            <div onclick="{{ mt.onClick }}" style="font-size:14px; font-weight:800; padding:9px 14px; border-radius:12px; cursor:pointer; white-space:nowrap; background:{{ mt.bg }}; color:{{ mt.col }}; border:1.5px solid {{ mt.border }};">{{ mt.label }}</div>
           </sc-for>
         </div>
 
 
-        <div style="background:#fff; border-radius:16px; border:1px solid #EFEFF5; box-shadow:0 4px 16px rgba(40,40,90,.04); overflow:hidden;">
-          <sc-if value="{{ isListWide }}" hint-placeholder-val="{{ true }}">
-          <div style="display:grid; grid-template-columns:minmax(0,1.7fr) minmax(0,.75fr) minmax(0,.75fr) minmax(0,1.1fr) 164px; gap:10px; align-items:center; padding:9px 18px; background:#FAFAFD; border-bottom:1px solid #EFEFF5; font-size:11px; font-weight:800; color:#A8A8B6; letter-spacing:.02em;">
-            <div style="display:flex; align-items:center; gap:9px;">
-              <div onclick="{{ onToggleSelAll }}" title="보이는 종목 전체 선택/해제" style="width:18px; height:18px; flex-shrink:0; border-radius:5px; border:1.5px solid {{ selAllBorder }}; background:{{ selAllBg }}; color:#fff; font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center; cursor:pointer;">{{ selAllMark }}</div>
-              <div onclick="{{ onSortAiName }}" style="display:flex; align-items:center; gap:4px; cursor:pointer;">종목명 <span style="font-size:10px; color:{{ aiSortNameCol }};">{{ aiSortNameIcon }}</span></div>
-            </div>
-            <div style="display:flex; align-items:center; justify-content:center; gap:4px; position:relative;">
-              시장
-              <sc-if value="{{ showAiMarketFilter }}" hint-placeholder-val="{{ true }}">
-                <span onclick="{{ onToggleAiMarketFilterOpen }}" style="display:inline-flex; align-items:center; justify-content:center; width:15px; height:15px; border-radius:4px; cursor:pointer; font-size:9px; color:{{ aiMarketFilterIconCol }};">▾</span>
-                <sc-if value="{{ aiMarketFilterOpen }}" hint-placeholder-val="{{ false }}">
-                  <div style="position:absolute; top:calc(100% + 6px); left:0; z-index:20; width:172px; background:#fff; border:1px solid #E6E6EE; border-radius:12px; box-shadow:0 12px 30px rgba(20,20,50,.14); padding:8px; font-weight:600;">
-                    <sc-for list="{{ aiMarketFilterOptions }}" as="o" hint-placeholder-count="4">
-                      <div onclick="{{ o.onToggle }}" style="display:flex; align-items:center; gap:7px; font-size:12px; color:#2E2E3C; padding:5px 6px; border-radius:6px; cursor:pointer;">
-                        <span style="width:14px; height:14px; border-radius:4px; background:{{ o.chkBg }}; border:1.5px solid {{ o.chkBorder }}; color:#fff; font-size:9px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">{{ o.chkMark }}</span>
-                        <span style="flex:1;">{{ o.label }}</span>
-                        <span style="color:#B7B7C6; font-size:10.5px;">{{ o.count }}</span>
-                      </div>
-                    </sc-for>
-                    <div style="display:flex; gap:6px; margin-top:8px;">
-                      <div onclick="{{ onResetAiMarketFilter }}" style="flex:1; text-align:center; background:#F3F3F8; color:#8C8C9E; border-radius:8px; padding:6px 0; font-size:11.5px; font-weight:800; cursor:pointer;">초기화</div>
-                      <div onclick="{{ onToggleAiMarketFilterOpen }}" style="flex:1; text-align:center; background:#6B62F0; color:#fff; border-radius:8px; padding:6px 0; font-size:11.5px; font-weight:800; cursor:pointer;">확인</div>
-                    </div>
-                  </div>
-                </sc-if>
-              </sc-if>
-            </div>
-            <div onclick="{{ onSortAiDate }}" style="display:flex; align-items:center; justify-content:center; gap:4px; cursor:pointer;">날짜 <span style="font-size:10px; color:{{ aiSortDateCol }};">{{ aiSortDateIcon }}</span></div>
-            <div style="text-align:center;">태그</div>
-            <div></div>
+        <div class="stock-tools">
+          <div>종목명은 분석 보기 · 가격은 종가 갱신</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button onclick="{{ toggleStockManage }}">{{ manageLabel }}</button>
+            <sc-if value="{{ stockManage }}" hint-placeholder-val="{{ false }}">
+              <button onclick="{{ onQuoteSelected }}">{{ quoteSelectedLabel }}</button>
+            </sc-if>
+            <button onclick="{{ onQuoteAll }}">전체 시세 갱신</button>
           </div>
-          </sc-if>
-
-          <sc-if value="{{ isListCompact }}" hint-placeholder-val="{{ false }}">
+        </div>
+        <sc-if value="{{ quoteMsg }}" hint-placeholder-val="{{ false }}">
+          <div role="status" style="margin-bottom:12px; line-height:1.5; font-size:13px; font-weight:600; color:#534CA9;">{{ quoteMsg }}</div>
+        </sc-if>
+        <div style="background:#fff; border-radius:16px; border:1px solid #EFEFF5; box-shadow:0 4px 16px rgba(40,40,90,.04); overflow:hidden;">
+          <sc-if value="{{ stockManage }}" hint-placeholder-val="{{ false }}">
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:10px 14px; background:#FAFAFD; border-bottom:1px solid #EFEFF5; font-size:12px; font-weight:800; color:#8C8C9E;">
             <div onclick="{{ onToggleSelAll }}" title="보이는 종목 전체 선택/해제" style="width:18px; height:18px; flex-shrink:0; border-radius:5px; border:1.5px solid {{ selAllBorder }}; background:{{ selAllBg }}; color:#fff; font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center; cursor:pointer;">{{ selAllMark }}</div>
             <div onclick="{{ onSortAiName }}" style="display:flex; align-items:center; gap:3px; cursor:pointer; padding:5px 9px; border-radius:8px; background:#fff; border:1px solid #E6E6EE;">종목명 <span style="font-size:10px; color:{{ aiSortNameCol }};">{{ aiSortNameIcon }}</span></div>
@@ -310,53 +315,43 @@
             </sc-if>
           </div>
           </sc-if>
-
           <sc-for list="{{ analyses }}" as="a" hint-placeholder-count="4">
-            <sc-if value="{{ a.isWide }}" hint-placeholder-val="{{ true }}">
-            <div onclick="{{ a.onPeek }}" style="display:grid; grid-template-columns:minmax(0,1.7fr) minmax(0,.75fr) minmax(0,.75fr) minmax(0,1.1fr) 164px; gap:10px; align-items:center; padding:12px 18px; border-bottom:1px solid #F3F3F8; cursor:pointer; background:{{ a.rowBg }};">
-              <div style="display:flex; align-items:center; gap:9px; min-width:0;">
-                <div onclick="{{ a.onToggleSel }}" title="선택해서 한 번에 오늘자로 업데이트" style="width:18px; height:18px; flex-shrink:0; border-radius:5px; border:1.5px solid {{ a.selBorder }}; background:{{ a.selBg }}; color:#fff; font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center; cursor:pointer;">{{ a.selMark }}</div>
-                <div style="font-size:clamp(13px, 1.25vw, 15px); font-weight:800; letter-spacing:-.2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0;">{{ a.name }}</div>
-              </div>
-              <div style="display:flex; justify-content:center;"><span style="font-size:clamp(10px, 0.95vw, 11.5px); font-weight:800; color:{{ a.mktBadgeCol }}; background:{{ a.mktBadgeBg }}; padding:3px 8px; border-radius:7px; white-space:nowrap;">{{ a.mktLabel }}</span></div>
-              <div style="font-size:clamp(11px, 1vw, 12.5px); font-weight:700; color:#56566A; white-space:nowrap; text-align:center;">{{ a.latestDate }}</div>
-              <div style="display:flex; align-items:center; justify-content:center; white-space:nowrap; overflow:hidden; min-width:0;">
-                <sc-if value="{{ a.hasTags }}" hint-placeholder-val="{{ true }}">
-                  <span style="font-size:clamp(10px, 0.95vw, 11.5px); font-weight:700; color:#6B62F0; background:#EFEDFE; padding:3px 8px; border-radius:7px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%;">#{{ a.firstTag }}</span>
+            <div class="stock-line" style="background:{{ a.rowBg }};">
+              <div class="stock-core">
+                <sc-if value="{{ a.stockManage }}" hint-placeholder-val="{{ false }}">
+                  <button class="stock-tick" onclick="{{ a.onToggleSel }}" title="종목 선택" style="border-color:{{ a.selBorder }}; background:{{ a.selBg }};">{{ a.selMark }}</button>
                 </sc-if>
-              </div>
-              <div style="display:flex; justify-content:flex-end; align-items:center; gap:6px; flex-shrink:0;" onclick="{{ a.stopProp }}">
-                <div onclick="{{ a.onStockRefresh }}" style="height:34px; display:flex; align-items:center; padding:0 clamp(10px, 1.1vw, 16px); font-size:clamp(12px, 1.05vw, 13.5px); font-weight:800; cursor:pointer; border-radius:10px; white-space:nowrap; {{ a.refreshBtnStyle }}" title="이 종목만 오늘자로 다시 분석 (GitHub Actions, 몇 분)">{{ a.refreshLabel }}</div>
-                <div onclick="{{ a.onStockEdit }}" style="height:34px; width:34px; display:flex; align-items:center; justify-content:center; font-size:14px; color:#9A9AAC; cursor:pointer; background:#F3F3F8; border-radius:10px;" title="수정">✏</div>
-                <div onclick="{{ a.onStockDel }}" style="height:34px; width:34px; display:flex; align-items:center; justify-content:center; font-size:14px; color:#C4C4D2; cursor:pointer; background:#F3F3F8; border-radius:10px;" title="삭제">✕</div>
-              </div>
-            </div>
-            </sc-if>
-
-            <sc-if value="{{ a.isNarrow }}" hint-placeholder-val="{{ false }}">
-            <div onclick="{{ a.onPeek }}" style="padding:12px 14px; border-bottom:1px solid #F3F3F8; cursor:pointer; background:{{ a.rowBg }};">
-              <div style="display:flex; align-items:center; gap:8px;">
-                <div onclick="{{ a.onToggleSel }}" title="선택해서 한 번에 오늘자로 업데이트" style="width:18px; height:18px; flex-shrink:0; border-radius:5px; border:1.5px solid {{ a.selBorder }}; background:{{ a.selBg }}; color:#fff; font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center; cursor:pointer;">{{ a.selMark }}</div>
-                <!-- 종목명 옆에 태그를 붙여 한 줄로(사용자 요청 2026-10-07). 폭이 모자라면 태그가 먼저 줄어든다 -->
-                <div style="flex:1; min-width:0; display:flex; align-items:center; gap:6px;">
-                  <div style="flex:0 1 auto; min-width:0; font-size:14.5px; font-weight:800; letter-spacing:-.2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ a.name }}</div>
-                  <sc-if value="{{ a.tagInline }}" hint-placeholder-val="{{ true }}">
-                    <span style="flex:0 100 auto; min-width:0; font-size:10.5px; font-weight:700; color:#6B62F0; background:#EFEDFE; padding:3px 8px; border-radius:7px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">#{{ a.firstTag }}</span>
+                <div style="flex:1; min-width:0;">
+                  <div class="stock-name" onclick="{{ a.onPeek }}" title="{{ a.name }}">{{ a.listName }} <span class="stock-code">{{ a.listCode }}</span></div>
+                  <sc-if value="{{ a.quoteDay }}" hint-placeholder-val="{{ false }}">
+                    <div class="stock-note">
+                      <span style="flex-shrink:0;">{{ a.quoteDay }}</span>
+                      <sc-if value="{{ a.newsTitle }}" hint-placeholder-val="{{ false }}">
+                        <a class="stock-news" href="{{ a.newsUrl }}" title="{{ a.newsTip }}" target="_blank" rel="noopener noreferrer">· {{ a.newsTitle }}</a>
+                      </sc-if>
+                    </div>
                   </sc-if>
                 </div>
-                <span style="font-size:11px; font-weight:800; color:{{ a.mktBadgeCol }}; background:{{ a.mktBadgeBg }}; padding:3px 8px; border-radius:7px; white-space:nowrap; flex-shrink:0;">{{ a.mktLabel }}</span>
-                <span style="font-size:11.5px; font-weight:700; color:#56566A; white-space:nowrap; flex-shrink:0;">{{ a.latestDate }}</span>
-                <div style="display:flex; gap:5px; flex-shrink:0; align-items:center;" onclick="{{ a.stopProp }}">
-                  <div onclick="{{ a.onStockRefresh }}" style="height:32px; display:flex; align-items:center; padding:0 12px; font-size:12.5px; font-weight:800; cursor:pointer; border-radius:9px; white-space:nowrap; {{ a.refreshBtnStyle }}" title="이 종목만 오늘자로 다시 분석 (GitHub Actions, 몇 분)">{{ a.refreshLabel }}</div>
-                  <div onclick="{{ a.onStockEdit }}" style="height:32px; width:32px; display:flex; align-items:center; justify-content:center; font-size:14px; color:#9A9AAC; cursor:pointer; background:#F3F3F8; border-radius:9px;" title="수정">✏</div>
-                  <div onclick="{{ a.onStockDel }}" style="height:32px; width:32px; display:flex; align-items:center; justify-content:center; font-size:14px; color:#C4C4D2; cursor:pointer; background:#F3F3F8; border-radius:9px;" title="삭제">✕</div>
-                </div>
+                <button class="stock-quote" onclick="{{ a.onQuote }}" title="이 종목만 시세 갱신">
+                  <div style="font-size:16px; font-weight:800;">{{ a.quotePrice }}</div>
+                  <sc-if value="{{ a.quotePct }}" hint-placeholder-val="{{ false }}">
+                    <span class="stock-pct" style="color:{{ a.quoteColor }}; background:{{ a.quoteBg }};">{{ a.quotePct }}</span>
+                  </sc-if>
+                  <sc-if value="{{ a.quoteRunning }}" hint-placeholder-val="{{ false }}"><div class="stock-asof">갱신 중…</div></sc-if>
+                </button>
+                <sc-if value="{{ a.stockManage }}" hint-placeholder-val="{{ false }}">
+                  <button class="stock-more" onclick="{{ a.onTools }}" title="종목 관리">•••</button>
+                </sc-if>
               </div>
-              <sc-if value="{{ a.tagBelow }}" hint-placeholder-val="{{ false }}">
-                <div style="margin-top:8px;"><span style="font-size:10.5px; font-weight:700; color:#6B62F0; background:#EFEDFE; padding:3px 8px; border-radius:7px; white-space:nowrap;">#{{ a.firstTag }}</span></div>
+              <sc-if value="{{ a.showTools }}" hint-placeholder-val="{{ false }}">
+                <div class="stock-actions">
+                  <button onclick="{{ a.onQuote }}">시세 갱신</button>
+                  <button onclick="{{ a.onStockRefresh }}" style="{{ a.refreshBtnStyle }}">{{ a.refreshLabel }}</button>
+                  <button onclick="{{ a.onStockEdit }}">수정</button>
+                  <button onclick="{{ a.onStockDel }}" style="color:#BF3045;">삭제</button>
+                </div>
               </sc-if>
             </div>
-            </sc-if>
           </sc-for>
         </div>
       </div>
@@ -1722,6 +1717,7 @@ class Component extends DCLogic {
       if (Object.keys(next).length) this.setState(next);
     } catch (e) {}
     const dt = this.props.defaultTab;
+    if (dt === 'ai') this.loadQuotes();
     if (dt && dt !== 'home') this.setState({ tab: dt });
     document.addEventListener('paste', (ev) => {
       if (this.state.tab !== 'chartreview' || this.state.crTab !== 'form') return;
@@ -1915,7 +1911,8 @@ class Component extends DCLogic {
     if (!t) { this.setState({ [msgKey]: '토큰이 비어 있습니다' }); return; }
     try { localStorage.setItem(this.LS_GH_TOKEN, t); } catch (e) {}
     this.setState({ ghTokenOpen: false, ghTokenDraft: '', ghPending: null, [msgKey]: '토큰 저장됨 (이 브라우저에만)' });
-    if (pending) this.runWorkflow(pending); // 토큰 때문에 멈췄던 실행을 이어서
+    if (pending?.quoteMode) this.refreshQuotes(pending.quoteMode, pending.codes);
+    else if (pending) this.runWorkflow(pending); // 토큰 때문에 멈췄던 실행을 이어서
   }
   clearGhToken() {
     try { localStorage.removeItem(this.LS_GH_TOKEN); } catch (e) {}
@@ -1933,6 +1930,98 @@ class Component extends DCLogic {
 
   // 공통: GitHub 워크플로 실행 요청 → 30초마다 상태 확인 → 성공하면 1분 뒤 onDone(최신 파일 다시 불러오기)
   // opts.force: 중복이어도 실행 / opts.attachStarted: 새로 요청하지 않고 먼저 시작된 실행(생성 시각)만 지켜보기
+  async loadQuotes(requestId) {
+    const api = 'https://api.github.com/repos/' + this.GH_REPO + '/contents/data/quotes.json?ref=main';
+    // Actions 봇의 커밋은 Pages 배포를 시작하지 않을 수 있어 main을 먼저 확인한다.
+    for (const url of [api, './data/quotes.json']) {
+      try {
+        const res = await fetch(url, {cache:'no-store', headers:{Accept:'application/vnd.github.raw+json'}});
+        if (!res.ok) continue;
+        const data = await res.json();
+        if (!data.items || (requestId && data.request_id !== requestId)) continue;
+        if (!requestId && this._quoteLock) return;
+        const quotes = {...this.state.quotes};
+        for (const [code, item] of Object.entries(data.items)) {
+          if (item.as_of >= (quotes[code]?.as_of || '')) quotes[code] = item;
+        }
+        this.setState({quotes});
+        return data;
+      } catch (e) {}
+    }
+    return null;
+  }
+
+  quoteView(code) {
+    const item = this.state.quotes?.[code];
+    if (!item || !Number.isFinite(item.close) || item.close <= 0 || !Number.isFinite(item.change_pct)) {
+      return {quotePrice:'—', quotePct:'', quoteDay:'', quoteColor:'#77788B', quoteBg:'transparent'};
+    }
+    const pct = item.change_pct;
+    const story = item.headline;
+    const linked = story?.date === item.as_of && story?.title &&
+      /^https:\/\/(n\.news\.naver\.com\/mnews\/article\/|m\.stock\.naver\.com\/domestic\/stock\/|finance\.yahoo\.com\/sec-filing\/)/.test(story.url);
+    return {
+      quotePrice: item.currency === 'USD' ? '$' + item.close.toFixed(2) : item.close.toLocaleString('ko-KR') + '원',
+      quoteDay: item.as_of.slice(5).replace('-', '/') + ' 마감',
+      newsTitle: linked ? story.title : '',
+      newsUrl: linked ? story.url : '',
+      newsTip: linked ? story.source + ' · ' + story.title : '',
+      quotePct: (pct > 0 ? '+' : '') + pct.toFixed(2) + '%',
+      quoteColor: pct > 0 ? '#C8374E' : pct < 0 ? '#235FC3' : '#67687A',
+      quoteBg: pct > 0 ? '#FFEEF1' : pct < 0 ? '#EBF3FF' : '#F3F3F8',
+    };
+  }
+
+  async refreshQuotes(mode, codes) {
+    if (this._quoteLock) return;
+    if (mode !== 'all' && !codes.length) {
+      this.setState({quoteMsg:'갱신할 종목을 먼저 체크하세요.'});
+      return;
+    }
+    const token = this.ghToken();
+    if (!token) {
+      this.openGhTokenPanel({quoteMode:mode, codes}, 'quoteMsg');
+      return;
+    }
+    this._quoteLock = true;
+    this.setState({quoteTargets:mode === 'all' ? 'all' : codes, quoteBusy:true, quoteMsg:'시세 갱신 요청 중…', stockTools:null});
+    const api = 'https://api.github.com/repos/' + this.GH_REPO + '/actions/workflows/refresh-quotes.yml';
+    const headers = {Authorization:'Bearer ' + token, Accept:'application/vnd.github+json'};
+    try {
+      const id = crypto.randomUUID();
+      const inputs = {mode, codes:codes.join(','), request_id:id};
+      const res = await fetch(api + '/dispatches', {
+        method:'POST', headers:{...headers,'Content-Type':'application/json'},
+        body:JSON.stringify({ref:'main', inputs}),
+      });
+      if (!res.ok) throw Error('시세 요청 실패 (HTTP ' + res.status + ') · GitHub 토큰과 실행 권한을 확인하세요.');
+      this.setState({quoteMsg:(mode === 'all' ? '전체' : codes.length + '종목') + ' 종가 확인 중…'});
+      // 분석 작업과 타이머를 공유하지 않는다. 다른 요청의 완료를 내 결과로 표시하지 않는다.
+      for (let attempt = 0; attempt < 125; attempt++) {
+        await new Promise(resolve => setTimeout(resolve, 10000));
+        const runs = await fetch(api + '/runs?event=workflow_dispatch&per_page=20', {headers, cache:'no-store'});
+        if (!runs.ok) throw Error('시세 실행 상태 확인 실패 (HTTP ' + runs.status + ')');
+        const run = (await runs.json()).workflow_runs.find(r => r.display_title === 'quotes-' + id);
+        if (!run || run.status !== 'completed') continue;
+        if (run.conclusion !== 'success') throw Error('시세 갱신 실패 · 기존 값 유지 (' + run.conclusion + ') · Actions 로그를 확인하세요.');
+        const data = await this.loadQuotes(id);
+        if (!data) throw Error('결과를 확인하지 못했습니다. 종목분석을 다시 열어 주세요.');
+        const errors = Object.keys(data.errors);
+        const newsMsg = data.news_errors?.length ? ' · 뉴스 조회 실패 ' + data.news_errors.length + '건' : '';
+        const msg = (data.requested - errors.length) + '종목 갱신 완료';
+        this.setState({quoteMsg:msg + (errors.length ? ' · 실패 ' + errors.length + '건 (기존 값 유지) ' + errors.join(', ') : '') + newsMsg});
+        return;
+      }
+      throw Error('시세 확인 시간 초과 · GitHub Actions에서 결과를 확인하세요.');
+    } catch (e) {
+      this.setState({quoteMsg:e.message});
+    } finally {
+      this._quoteLock = false;
+      this.setState({quoteBusy:false, quoteTargets:null});
+    }
+  }
+  // 시세 갱신 끝
+
   async runWorkflow(opts) {
     const { file, inputs, msgKey, busyKey, label, onDone, force, attachStarted } = opts;
     if (this.state[busyKey]) { this.setState({ [msgKey]: '이미 실행 중입니다' }); return; }
@@ -2713,6 +2802,7 @@ SEPA + Trend + VCP + Pivot + Extension + Stop + **R/R ≥ 2** 모두 통과.
   sign(n) { return (n > 0 ? '+' : n < 0 ? '−' : '') + this.fmt(Math.abs(n)); }
 
   go(tab) {
+    if (tab === 'ai') this.loadQuotes();
     this.setState({ tab, chartMounted: this.state.chartMounted || tab === 'chartanalysis' });
   }
 
@@ -3383,18 +3473,12 @@ SEPA + Trend + VCP + Pivot + Extension + Stop + **R/R ≥ 2** 모두 통과.
     const peekType = this.state.peekType;
     const peekOpen = !!peekType;
     const isNarrow = (this.state.viewportWidth || 1200) < 760;
-    // 종목분석 리스트의 5칸 표는 실제 본문에 남는 폭(뷰포트 - 왼쪽 사이드바 248px)으로 판단한다.
-    // 갤럭시 폴드 펼친 화면(~670~720px)은 뷰포트만 보면 넉넉해 보이지만 사이드바가 기본으로
-    // 열려있어 실제 본문 폭은 420px대로 좁아서, 뷰포트만 기준 삼으면 5칸 표가 여전히 찌부러진다.
     const sidebarW = this.sidebarShown() ? 205 : 0;
     const mainContentWidth = (this.state.viewportWidth || 1200) - sidebarW;
     // 상세 패널이 옆에 열려 있으면 목록 폭은 그만큼 더 좁다(2026-10-08 사용자 보고: 아이패드 세로에서 패널 열면 5칸 표가 찌부러짐)
     const peekPanelWidthPx = Math.max(440, Math.min(560, Math.round((this.state.viewportWidth || 1200) * 0.28)));
     // 패널을 옆에 두면 목록이 420px도 안 남는 폭(아이패드 세로 + 메뉴 펼침)에서는 패널이 화면을 덮는다(폰처럼). ✕로 닫으면 목록
     const peekCovers = isNarrow || (mainContentWidth - peekPanelWidthPx) < 420;
-    const peekSideW = (peekOpen && !peekCovers && !this.state.peekFull) ? peekPanelWidthPx : 0;
-    const listWidth = mainContentWidth - peekSideW;
-    const isListCompact = listWidth < 650;
     // 매매일지 "선택 종목 상세" 2단 구성은 minmax(320px)+minmax(520px)이라 본문 폭이
     // 좁으면(폭 여백 80px 포함 958px 미만) 강제로 옆이 잘린다. 그 아래에서는 1단으로 쌓는다.
     const isJournalCompact = mainContentWidth < 958;
@@ -3552,6 +3636,14 @@ SEPA + Trend + VCP + Pivot + Extension + Stop + **R/R ≥ 2** 모두 통과.
       const mktLabel = this.marketLabel(am);
       const mktBadge = this.marketLabelCol(am);
       return {
+        ...this.quoteView(a.code),
+        quoteRunning: this.state.quoteTargets === 'all' || this.state.quoteTargets?.includes(a.code),
+        listName: a.name.endsWith('(' + a.code + ')') ? a.name.slice(0, -a.code.length - 2).trim() : a.name,
+        listCode: /^N[0-9]{10,}$/.test(a.code) ? '' : a.code,
+        stockManage: !!this.state.stockManage,
+        onQuote: () => this.refreshQuotes('one', [a.code]),
+        onTools: () => this.setState({stockTools:this.state.stockTools === a.code ? null : a.code}),
+        showTools: this.state.stockTools === a.code,
         code: a.code, name: a.name, mktLabel, mktBadgeCol: mktBadge.col, mktBadgeBg: mktBadge.bg,
         latestDate: (a.ais[0] && a.ais[0].date) ? (a.ais[0].date + '일') : '',
         hasPrice: a.price > 0, priceFmt: a.price ? cs + this.fmt(a.price) : '미입력',
@@ -3559,7 +3651,7 @@ SEPA + Trend + VCP + Pivot + Extension + Stop + **R/R ≥ 2** 모두 통과.
         consensus, consColor, consBg, consIcon,
         tags, hasTags: tags.length > 0, firstTag: tags[0] || '', // 목록에는 첫 태그 1개만(주로 업종), 카드에서 전부
         // 새로고침 버튼 피드백: 누른 종목은 '분석 중…', 다른 종목은 실행 중엔 흐리게 (2026-10-06 "눌러도 반응 없어 보임" 보고)
-        refreshLabel: (this.state.refreshBusy && this.state.refreshingCode === a.code) ? '분석 중…' : '새로고침',
+        refreshLabel: (this.state.refreshBusy && this.state.refreshingCode === a.code) ? '분석 중…' : 'AI 재분석',
         refreshBtnStyle: this.refreshBtnStyleFor(a.code),
         noMeta, countLabel: '분석 ' + a.ais.length + '건',
         aisEditBtns: a.ais.map((_, i) => ({ onClick: () => this.openEditAnalysis(a.code, i) })),
@@ -3569,9 +3661,6 @@ SEPA + Trend + VCP + Pivot + Extension + Stop + **R/R ≥ 2** 모두 통과.
         stopProp: (ev) => { if(ev&&ev.stopPropagation)ev.stopPropagation(); },
         ais: aisV, miniBadges,
         rowBg: (this.state.peekCode === a.code && this.state.peekType === 'analysis') ? '#F4F3FF' : '#fff',
-        isNarrow: isListCompact, isWide: !isListCompact,
-        // 좁은 행: 태그를 종목명 옆 한 줄에(사용자 요청 2026-10-07). 폴드 커버(약 420px)처럼 더 좁으면 이름이 안 보여 둘째 줄로
-        tagInline: isListCompact && listWidth >= 560 && tags.length > 0, tagBelow: isListCompact && listWidth < 560 && tags.length > 0,
         onPeek: () => this.openPeekAnalysis(a.code),
         // 체크 선택(사용자 요청 2026-10-08): 여러 종목을 골라 한 번에 오늘자로 업데이트
         selMark: selSet.has(a.code) ? '✓' : '', selBg: selSet.has(a.code) ? '#6B62F0' : '#fff', selBorder: selSet.has(a.code) ? '#6B62F0' : '#C9C9D6',
@@ -4088,7 +4177,7 @@ SEPA + Trend + VCP + Pivot + Extension + Stop + **R/R ≥ 2** 모두 통과.
       goMarket: () => this.go('market'),
       goNews: () => this.go('news'),
       navItems,
-      navFont: '14px',
+      navFont: '15.5px',
       homeTitleOffset: Math.max(0, (sidebarW ? 24 : 44) - homeGutter) + 'px',
       homeColumns: 'repeat(' + homeCols + ', minmax(0,1fr))',
       homeCardPad: '18px ' + cardInset + 'px',
@@ -4102,7 +4191,7 @@ SEPA + Trend + VCP + Pivot + Extension + Stop + **R/R ≥ 2** 모두 통과.
       logoTitleSize: this.state.isTouch ? '17px' : '15.5px',
       logoSubSize: this.state.isTouch ? '12px' : '11px',
       // Preserve the original list width (220px sidebar + two 40px gutters).
-      pageGutter: (tab === 'home' ? homeGutter : !sidebarW ? 40 : (300 - sidebarW) / 2) + 'px',
+      pageGutter: ((tab === 'home' || tab === 'ai') ? homeGutter : !sidebarW ? 40 : (300 - sidebarW) / 2) + 'px',
       sidebarWidth: sidebarW + 'px',
       sidebarPad: this.sidebarShown() ? '22px 14px' : '20px 0px',
       sidebarToggleLeft: sidebarW ? (sidebarW - 12) + 'px' : '10px',
@@ -4196,7 +4285,6 @@ SEPA + Trend + VCP + Pivot + Extension + Stop + **R/R ≥ 2** 모두 통과.
       // 좌우 여백은 두 모드 모두 명시한다 — 전체화면에서 돌아올 때 padding-left/right만 지워져 shorthand의 20px이 사라지던 버그(2026-10-08 사용자 보고, 아이패드)
       peekScrollStyle: peekFull ? 'padding-left:max(20px, calc((100% - 800px) / 2)); padding-right:max(20px, calc((100% - 800px) / 2));' : 'padding-left:20px; padding-right:20px;',
       onTogglePeekFull: () => this.togglePeekFull(),
-      isListCompact, isListWide: !isListCompact,
       journalDetailGridCols,
       peekPanel: peekPanel || { name: '', title: '', tags: [], aiTabs: [], hasProfile: false, profileTags: [], profileWhyLines: [], hasProfileWhy: false, profileLines: [], profileAsOf: '', hasProfileHint: false, profileHint: '', hasFund: false, hasTech: false, hasMoat: false, hasTechOrValuation: false, valuationDividerStyle: '', fundamental: '', technical: '', hasSrc: false, date: '', catCol: '', catBg: '', cat: '', src: '', body: '', mktLabel: '', mktCol: '', mktBg: '', priceFmt: '', chgFmt: '', chgCol: '', onEdit: ()=>{}, onEditStock: ()=>{}, onRefreshStock: ()=>{}, refreshLabel: '새로고침', refreshBtnStyle: '', onDel: ()=>{} },
       isPeekAnalysis: peekType === 'analysis' && !!peekPanel,
@@ -4224,7 +4312,14 @@ SEPA + Trend + VCP + Pivot + Extension + Stop + **R/R ≥ 2** 모두 통과.
       stockCsvSampleHref: 'data:text/csv;charset=utf-8,' + encodeURIComponent('\uFEFF종목명,코드,현재가,태그\n삼성전자,005930,74200,반도체,HBM\nHOOD,HOOD,75,핀테크,CLARITY Act\n'),
       openAdd: () => this.openAdd(), closeAdd: () => this.closeAdd(), submitAdd: () => this.addAnalysis(),
       onReloadAnalyses: () => this.reloadAnalyses(), onRefreshToday: () => this.refreshToday(),
-      refreshTodayLabel: selSet.size ? '⚡ 선택 ' + selSet.size + '종목 업데이트' : '⚡ 오늘자로 업데이트', // 체크가 있으면 같은 버튼이 그 종목들을 바로 실행(사용자 결정 2026-10-08: 버튼 추가 없이 체크박스만)
+      stockManage: !!this.state.stockManage,
+      manageLabel: this.state.stockManage ? '완료' : '선택·관리',
+      toggleStockManage: () => this.setState({stockManage:!this.state.stockManage, stockTools:null, selCodes:[], aiMarketFilterOpen:false}),
+      quoteMsg: this.state.quoteMsg || '',
+      quoteSelectedLabel: this.state.quoteBusy ? '갱신 중…' : (selSet.size ? '선택 ' + selSet.size + '개 시세 갱신' : '선택 시세 갱신'),
+      onQuoteSelected: () => this.refreshQuotes('selected', [...selSet]),
+      onQuoteAll: () => { if (!this._quoteLock && window.confirm('저장소에 등록된 모든 종목의 종가를 갱신할까요?')) this.refreshQuotes('all', []); },
+      refreshTodayLabel: selSet.size ? '선택 ' + selSet.size + '개 AI 재분석' : 'AI 분석 갱신', // 체크가 있으면 같은 버튼이 그 종목들을 바로 실행(사용자 결정 2026-10-08: 버튼 추가 없이 체크박스만)
       selAllMark: allSel ? '✓' : '', selAllBg: allSel ? '#6B62F0' : '#fff', selAllBorder: allSel ? '#6B62F0' : '#C9C9D6',
       onToggleSelAll: () => this.setState({ selCodes: allSel ? (this.state.selCodes || []).filter(c => !visibleCodes.includes(c)) : [...new Set([...(this.state.selCodes || []), ...visibleCodes])] }),
       refreshPanelOpen: this.state.refreshPanelOpen, refreshTickers: this.state.refreshTickers,

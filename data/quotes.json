@@ -1,0 +1,62 @@
+{
+  "items": {
+    "005930": {
+      "as_of": "2026-12-11",
+      "close": 175900.0,
+      "change_pct": -5.89,
+      "currency": "KRW"
+    },
+    "035420": {
+      "as_of": "2026-12-11",
+      "close": 159000.0,
+      "change_pct": -3.34,
+      "currency": "KRW",
+      "headline": {
+        "date": "2026-12-11",
+        "title": "네이버 AI 비서 이름은 '버드'…이르면 다음주 출시",
+        "source": "한국경제TV",
+        "url": "https://n.news.naver.com/mnews/article/215/0001275941"
+      }
+    },
+    "036930": {
+      "as_of": "2026-12-11",
+      "close": 137100.0,
+      "change_pct": -9.33,
+      "currency": "KRW",
+      "headline": {
+        "date": "2026-12-11",
+        "title": "주성엔지니어링(주) 주식선물 3단계 가격제한폭 확대요건 도달(하락)",
+        "source": "공시",
+        "url": "https://m.stock.naver.com/domestic/stock/036930/disclosure/223550661"
+      }
+    },
+    "NVDA": {
+      "as_of": "2026-12-11",
+      "close": 127.53,
+      "change_pct": 1.56,
+      "currency": "USD",
+      "headline": {
+        "date": "2026-12-11",
+        "title": "美 증시, 반도체주 반등에 나스닥 1.1%↑…엔비디아 'AI 반도체 임대'...",
+        "source": "디지털데일리",
+        "url": "https://n.news.naver.com/mnews/article/138/0002251874"
+      }
+    },
+    "AMD": {
+      "as_of": "2026-12-11",
+      "close": 420.28,
+      "change_pct": 3.15,
+      "currency": "USD"
+    },
+    "GOOGL": {
+      "as_of": "2026-12-11",
+      "close": 268.85,
+      "change_pct": -1.15,
+      "currency": "USD"
+    }
+  },
+  "errors": {},
+  "news_errors": [],
+  "requested": 6,
+  "request_id": "manual"
+}
