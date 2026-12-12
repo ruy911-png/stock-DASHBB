@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T06:04:27Z",
+  "generated_at": "2026-12-12T14:54:27Z",
   "source": "yfinance 분기·연간 재무제표, 코드 계산 — 판단 없음",
   "failed": [],
   "items": {
@@ -1002,14 +1002,14 @@
       "symbol": "001450.KS",
       "financial": true,
       "fundamental": {
-        "met": 0,
+        "met": 1,
         "total": 5,
-        "unknown": 4,
+        "unknown": 3,
         "items": [
           {
             "label": "매출 전년 동기 대비 증가",
-            "ok": null,
-            "value": "1년 전 같은 분기 자료 없음"
+            "ok": true,
+            "value": "+3.8%"
           },
           {
             "label": "세전이익 전년 동기 대비 증가",
@@ -1222,7 +1222,7 @@
           {
             "label": "매출 전년 동기 대비 증가",
             "ok": false,
-            "value": "-35.0%"
+            "value": "-34.2%"
           },
           {
             "label": "영업이익 전년 동기 대비 증가",
@@ -1260,12 +1260,12 @@
           {
             "label": "영업이익률 15% 이상",
             "ok": true,
-            "value": "20.3%"
+            "value": "21.2%"
           },
           {
             "label": "매출총이익률 40% 이상",
             "ok": true,
-            "value": "74.6%"
+            "value": "77.9%"
           },
           {
             "label": "최근 3년 ROE 모두 10% 이상",
@@ -1275,7 +1275,7 @@
           {
             "label": "최근 3년 매출 연속 증가",
             "ok": true,
-            "value": "31.1억 → 65.6억 → 71.8억"
+            "value": "29.3억 → 62.9억 → 68.8억"
           }
         ],
         "as_of": "2025-12-31"
