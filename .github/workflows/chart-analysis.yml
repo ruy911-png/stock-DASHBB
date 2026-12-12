@@ -1,0 +1,36 @@
+name: Chart analysis
+run-name: chart-${{ inputs.id }}
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        required: true
+        type: string
+      payload:
+        required: true
+        type: string
+permissions:
+  contents: read
+  checks: write
+concurrency:
+  group: chart-${{ github.actor }}
+  cancel-in-progress: false
+jobs:
+  analyze:
+    if: github.actor == github.repository_owner && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install -g @anthropic-ai/claude-code@2.1.341
+      - name: Process encrypted request
+        run: node scripts/chart/runner.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          CHART_PRIVATE_KEY: ${{ secrets.CHART_PRIVATE_KEY }}
