@@ -1,8 +1,6 @@
 name: Synthetic chart probe
 on:
-  push:
-    branches: [feature/chart-analysis]
-    paths: [.github/workflows/chart-probe.yml, scripts/chart/probe.py]
+  workflow_dispatch:
 permissions:
   contents: read
   checks: write
