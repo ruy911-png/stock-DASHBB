@@ -1,7 +1,7 @@
-"""Choose one verifiable filing or company headline on the exchange's closing date."""
+"""Choose one verifiable filing or company headline from the closing day or two preceding calendar days."""
 import html
 import re
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 SEOUL = ZoneInfo("Asia/Seoul")
@@ -76,32 +76,60 @@ def naver(path, page=1):
 def lookup(stock, day, exchange):
     code = stock["code"]
     us = stock["market"] == "us"
-    # A failed filing feed must not prevent the independent news lookup.
+    close = date.fromisoformat(day)
+    days = [(close - timedelta(days=i)).isoformat() for i in range(3)]
+    # Fetch each feed once for the window. A newer article beats an older filing.
     filing_failed = False
+    best = None
     try:
         if us:
             import yfinance as yf
-            filing = us_filing(code, day, yf.Ticker(code).get_sec_filings() or [])
+            filings = yf.Ticker(code).get_sec_filings() or []
+            pick_filing = us_filing
         else:
-            filing = kr_filing(code, day, naver(f"stock/{code}/disclosure"))
-        if filing:
-            return filing
+            filings = naver(f"stock/{code}/disclosure")
+            pick_filing = kr_filing
+        for candidate in days:
+            best = pick_filing(code, candidate, filings)
+            if best:
+                if candidate == day:
+                    return best
+                break
     except Exception:
         filing_failed = True
+
     if us:
         suffix = {"NMS":"O", "NGM":"O", "NCM":"O", "NYQ":"N", "ASE":"A"}.get(exchange)
         if not suffix:
+            if best:
+                return best
             raise ValueError("미지원 거래소")
         code += "." + suffix
     zone = NEW_YORK if us else SEOUL
     for page in range(1, 5):
-        groups = naver("news/stock/" + code, page)
+        try:
+            groups = naver("news/stock/" + code, page)
+        except Exception:
+            if best:
+                return best
+            raise
         rows = [row for group in groups for row in group.get("items", [])]
-        story = pick_article(stock, day, rows)
-        if story:
-            return story
-        if len(groups) < 20 or any(t.date().isoformat() < day for r in rows if (t := published(r, zone))):
+        for candidate in days:
+            if best and candidate <= best["date"]:
+                break
+            article = pick_article(stock, candidate, rows)
+            if article:
+                best = article
+                break
+        if len(groups) < 20 or (best and best["date"] == day):
             break
-    if filing_failed:
+        # Groups are newest first. A nested related article can be much older.
+        lead = groups[-1].get("items") or []
+        oldest = published(lead[0], zone) if lead else None
+        if oldest:
+            last_day = oldest.date().isoformat()
+            if last_day < days[-1] or (best and last_day <= best["date"]):
+                break
+    if not best and filing_failed:
         raise ValueError("공시 조회 실패")
-    return None
+    return best

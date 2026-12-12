@@ -408,12 +408,17 @@ async function main() {
           const rows = page.locator('.stock-line');
           assert.equal(await rows.locator('.stock-tick,.stock-more,.stock-summary').count(),0);
           const quoteData=JSON.parse(fs.readFileSync(path.join(ROOT,'data/quotes.json'),'utf8'));
-          const first=await rows.first().locator('.stock-code').textContent();
-          const story=quoteData.items[first.trim()]?.headline;
-          if(story) {
-            const link=rows.first().locator('.stock-news');
-            assert.equal(await link.getAttribute('href'),story.url);
-            assert.ok((await link.textContent()).includes(story.title));
+          const stories=await rows.evaluateAll(nodes=>nodes.map(row=>{
+            const link=row.querySelector('.stock-news');
+            return {code:row.querySelector('.stock-code').textContent.trim(),
+              url:link?.getAttribute('href'), text:link?.textContent, tip:link?.title};
+          }));
+          for(const {code,url,text,tip} of stories) {
+            const quote=quoteData.items[code], story=quote?.headline;
+            if(!story) { assert.equal(url,undefined); continue; }
+            assert.equal(url,story.url);
+            assert.ok(text.includes(story.title) && tip.includes(story.date),code);
+            if(story.date!==quote.as_of) assert.ok(text.includes(story.date.slice(5).replace('-','/')),code);
           }
           await page.getByText('선택·관리',{exact:true}).click();
           const codes = (await rows.locator('.stock-code').allTextContents()).slice(0,3).map(s=>s.trim());

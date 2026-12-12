@@ -4,7 +4,13 @@
       "as_of": "2026-12-11",
       "close": 175900.0,
       "change_pct": -5.89,
-      "currency": "KRW"
+      "currency": "KRW",
+      "headline": {
+        "date": "2026-12-09",
+        "title": "삼성전자(주) 타법인주식및출자증권취득결정",
+        "source": "공시",
+        "url": "https://m.stock.naver.com/domestic/stock/005930/disclosure/218716522"
+      }
     },
     "035420": {
       "as_of": "2026-12-11",
@@ -46,19 +52,37 @@
       "as_of": "2026-12-11",
       "close": 420.28,
       "change_pct": 3.15,
-      "currency": "USD"
+      "currency": "USD",
+      "headline": {
+        "date": "2026-12-09",
+        "title": "중동 ‘AI 특수’ 잡아라… 두바이서 수주전 나선 엔비디아·AMD·인텔",
+        "source": "조선비즈",
+        "url": "https://n.news.naver.com/mnews/article/366/0001210625"
+      }
     },
     "GOOGL": {
       "as_of": "2026-12-11",
       "close": 268.85,
       "change_pct": -1.15,
-      "currency": "USD"
+      "currency": "USD",
+      "headline": {
+        "date": "2026-12-09",
+        "title": "이메일 계정 가진 ‘AI 직원’ 등장…구글, 제미나이 에이전트 출시",
+        "source": "이데일리",
+        "url": "https://n.news.naver.com/mnews/article/018/0006423111"
+      }
     },
     "207940": {
       "as_of": "2026-12-11",
       "close": 1447000.0,
       "change_pct": -0.89,
-      "currency": "KRW"
+      "currency": "KRW",
+      "headline": {
+        "date": "2026-12-10",
+        "title": "삼성바이오로직스 주가 1년 새 15.6% 하락…목표가 ‘하향’ [주가동향...",
+        "source": "조세일보",
+        "url": "https://n.news.naver.com/mnews/article/123/0002395823"
+      }
     },
     "NEE": {
       "as_of": "2026-12-11",
@@ -94,7 +118,13 @@
       "as_of": "2026-12-11",
       "close": 374000.0,
       "change_pct": -2.09,
-      "currency": "KRW"
+      "currency": "KRW",
+      "headline": {
+        "date": "2026-12-10",
+        "title": "전기차부품 적자탈출 기대…현대모비스, 달리나 [한국주식 원포인트 ...",
+        "source": "매일경제",
+        "url": "https://n.news.naver.com/mnews/article/009/0005776142"
+      }
     },
     "LRCX": {
       "as_of": "2026-12-11",
@@ -160,7 +190,13 @@
       "as_of": "2026-12-11",
       "close": 439.82,
       "change_pct": 0.16,
-      "currency": "USD"
+      "currency": "USD",
+      "headline": {
+        "date": "2026-12-10",
+        "title": "주요 사항 보고서 제출 (8-K)",
+        "source": "SEC 공시",
+        "url": "https://finance.yahoo.com/sec-filing/PANW/0001193125-26-492721_1327567"
+      }
     },
     "VCEL": {
       "as_of": "2026-12-11",
@@ -178,7 +214,13 @@
       "as_of": "2026-12-11",
       "close": 23800.0,
       "change_pct": -3.84,
-      "currency": "KRW"
+      "currency": "KRW",
+      "headline": {
+        "date": "2026-12-10",
+        "title": "에이치엠엠(주) 공정거래 자율준수프로그램 운영현황(안내공시)",
+        "source": "공시",
+        "url": "https://m.stock.naver.com/domestic/stock/011200/disclosure/221376507"
+      }
     },
     "489790": {
       "as_of": "2026-12-11",
@@ -220,7 +262,13 @@
       "as_of": "2026-12-11",
       "close": 4.0,
       "change_pct": -2.68,
-      "currency": "USD"
+      "currency": "USD",
+      "headline": {
+        "date": "2026-12-09",
+        "title": "주요 사항 보고서 제출 (8-K)",
+        "source": "SEC 공시",
+        "url": "https://finance.yahoo.com/sec-filing/ONDS/0001213900-26-127885_1646188"
+      }
     },
     "SNOW": {
       "as_of": "2026-12-11",
@@ -304,13 +352,25 @@
       "as_of": "2026-12-11",
       "close": 249500.0,
       "change_pct": -4.04,
-      "currency": "KRW"
+      "currency": "KRW",
+      "headline": {
+        "date": "2026-12-10",
+        "title": "이마트, 1조원 규모 부동산 지분 인수…신세계그룹 자산 재편",
+        "source": "디지털데일리",
+        "url": "https://n.news.naver.com/mnews/article/138/0002251724"
+      }
     },
     "011070": {
       "as_of": "2026-12-11",
       "close": 317000.0,
       "change_pct": -4.66,
-      "currency": "KRW"
+      "currency": "KRW",
+      "headline": {
+        "date": "2026-12-10",
+        "title": "엘지이노텍(주) 주식선물ㆍ주식옵션 2단계 가격제한폭 확대요건 도달(상승)",
+        "source": "공시",
+        "url": "https://m.stock.naver.com/domestic/stock/011070/disclosure/220661630"
+      }
     },
     "009150": {
       "as_of": "2026-12-11",
@@ -370,7 +430,13 @@
       "as_of": "2026-12-11",
       "close": 81400.0,
       "change_pct": -1.57,
-      "currency": "KRW"
+      "currency": "KRW",
+      "headline": {
+        "date": "2026-12-10",
+        "title": "에스티팜(주) 기업설명회(IR) 개최",
+        "source": "공시",
+        "url": "https://m.stock.naver.com/domestic/stock/237690/disclosure/221082801"
+      }
     },
     "005290": {
       "as_of": "2026-12-11",
@@ -472,7 +538,13 @@
       "as_of": "2026-12-11",
       "close": 28550.0,
       "change_pct": -1.04,
-      "currency": "KRW"
+      "currency": "KRW",
+      "headline": {
+        "date": "2026-12-09",
+        "title": "'K뷰티 수출 숨은 주역' 실리콘투, '8억불 수출의 탑' 수상",
+        "source": "아시아경제",
+        "url": "https://n.news.naver.com/mnews/article/277/0005853767"
+      }
     },
     "SHOP": {
       "as_of": "2026-12-11",
@@ -484,7 +556,13 @@
       "as_of": "2026-12-11",
       "close": 90.36,
       "change_pct": -2.27,
-      "currency": "USD"
+      "currency": "USD",
+      "headline": {
+        "date": "2026-12-10",
+        "title": "주요 사항 보고서 제출 (8-K)",
+        "source": "SEC 공시",
+        "url": "https://finance.yahoo.com/sec-filing/SCHW/0001193125-26-493280_316709"
+      }
     },
     "483650": {
       "as_of": "2026-12-11",
@@ -501,6 +579,6 @@
   },
   "errors": {},
   "news_errors": [],
-  "requested": 1,
-  "request_id": "dalba-20261212-retry"
+  "requested": 68,
+  "request_id": "news-3days-20261212"
 }

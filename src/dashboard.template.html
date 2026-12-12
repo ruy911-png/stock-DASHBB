@@ -333,7 +333,7 @@
                     <div class="stock-note">
                       <span style="flex-shrink:0;">{{ a.quoteDay }}</span>
                       <sc-if value="{{ a.newsTitle }}" hint-placeholder-val="{{ false }}">
-                        <a class="stock-news" href="{{ a.newsUrl }}" title="{{ a.newsTip }}" target="_blank" rel="noopener noreferrer">· {{ a.newsTitle }}</a>
+                        <a class="stock-news" href="{{ a.newsUrl }}" title="{{ a.newsTip }}" target="_blank" rel="noopener noreferrer">· {{ a.newsDate }}{{ a.newsTitle }}</a>
                       </sc-if>
                     </div>
                   </sc-if>
@@ -1964,14 +1964,17 @@ class Component extends DCLogic {
     }
     const pct = item.change_pct;
     const story = item.headline;
-    const linked = story?.date === item.as_of && story?.title &&
+    // Both dates are exchange-local calendar dates. Parse as UTC to avoid DST offsets.
+    const age = (Date.parse(item.as_of) - Date.parse(story?.date)) / 86400000;
+    const linked = [0,1,2].includes(age) && story?.title &&
       /^https:\/\/(n\.news\.naver\.com\/mnews\/article\/|m\.stock\.naver\.com\/domestic\/stock\/|finance\.yahoo\.com\/sec-filing\/)/.test(story.url);
     return {
       quotePrice: item.currency === 'USD' ? '$' + item.close.toFixed(2) : item.close.toLocaleString('ko-KR') + '원',
       quoteDay: item.as_of.slice(5).replace('-', '/') + ' 마감',
       newsTitle: linked ? story.title : '',
+      newsDate: linked && age > 0 ? story.date.slice(5).replace('-', '/') + (story.source?.includes('공시') ? ' 공시 ' : ' 뉴스 ') : '',
       newsUrl: linked ? story.url : '',
-      newsTip: linked ? story.source + ' · ' + story.title : '',
+      newsTip: linked ? story.date + ' · ' + story.source + ' · ' + story.title : '',
       quotePct: (pct > 0 ? '+' : '') + pct.toFixed(2) + '%',
       quoteColor: pct > 0 ? '#C8374E' : pct < 0 ? '#235FC3' : '#67687A',
       quoteBg: pct > 0 ? '#FFEEF1' : pct < 0 ? '#EBF3FF' : '#F3F3F8',

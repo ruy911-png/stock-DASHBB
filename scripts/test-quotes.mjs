@@ -72,21 +72,34 @@ test('missing GitHub token pauses without dispatching or losing scope', async()=
   await d.refreshQuotes('one',['NVDA'])
   assert.deepEqual(pending,{quoteMode:'one',codes:['NVDA']})
 })
-test('the only second-line text is a source-linked headline for the close date',()=>{
+test('headlines show their actual publication date within three calendar days of the close',()=>{
   const d=dashboard()
   const headline={date:'2026-12-11', title:'엔비디아, 신제품 출시', source:'언론사',
     url:'https://n.news.naver.com/mnews/article/123/0000000001'}
   d.state.quotes={NVDA:{as_of:'2026-12-11',close:127.53,change_pct:1.56,currency:'USD',headline}}
   assert.equal(d.quoteView('NVDA').newsTitle,headline.title)
   assert.equal(d.quoteView('NVDA').newsUrl,headline.url)
-  headline.date='2026-12-10'
-  assert.ok(!d.quoteView('NVDA').newsTitle)
+  assert.equal(d.quoteView('NVDA').newsDate,'')
+  for (const date of ['2026-12-10','2026-12-09']) {
+    headline.date=date
+    const row=d.quoteView('NVDA')
+    assert.equal(row.newsTitle,headline.title)
+    assert.equal(row.newsDate,date.slice(5).replace('-','/')+' 뉴스 ')
+    assert.equal(row.quoteDay,'12/11 마감')
+    assert.ok(row.newsTip.includes(date))
+  }
+  headline.source='SEC 공시'
+  assert.equal(d.quoteView('NVDA').newsDate,'12/09 공시 ')
+  for (const date of ['2026-12-08','2026-12-12','',undefined]) {
+    headline.date=date
+    assert.ok(!d.quoteView('NVDA').newsTitle)
+  }
   headline.date='2026-12-11'
   headline.url='javascript:alert(1)'
   assert.ok(!d.quoteView('NVDA').newsUrl)
   assert.ok(!d.quoteView('AMD').newsTitle)
   const row=src.slice(src.indexOf('<div class="stock-core">'),src.indexOf('<div class="stock-actions">'))
-  assert.ok(row.includes('a.newsTitle') && row.includes('a.newsUrl'))
+  assert.ok(row.includes('a.newsTitle') && row.includes('a.newsUrl') && row.includes('a.newsDate'))
   assert.doesNotMatch(row,/listSummary|listMeta/)
   assert.ok(row.includes('stockManage'))
 })
