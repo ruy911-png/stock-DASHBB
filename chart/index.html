@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>차트 분석 · 주식킹</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+<header><a href="../">‹ 주식킹</a><span>차트 분석</span></header>
+<main>
+<nav aria-label="분석 메뉴">
+<button aria-pressed="true">차트 분석</button><button>매매 전략</button><button>차트 사전</button><button>분석 기록</button>
+</nav>
+<section>
+<div id="intro">
+<h1>차트 한 장으로<br>추세를 확인해 보세요</h1>
+<p>가격과 거래량이 잘 보이는 차트를 올려 주세요.</p>
+<svg viewBox="0 0 320 112" role="img" aria-label="캔들 차트 예시">
+<path stroke="#e5e5f1" d="M0 24H320M0 57H320M0 90H320"/>
+<path stroke="#7161dd" stroke-width="3" fill="none" d="M0 91Q48 94 74 65T149 58T222 41T320 15"/>
+<g id="candles"></g></svg>
+</div>
+<img id="preview" alt="선택한 차트" hidden>
+<div id="upload">
+<input id="file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+<button id="pick" class="primary">캡처한 차트 올리기</button>
+<p>PNG · JPEG · WebP &nbsp; 최대 10MB</p>
+<button id="analyze" class="primary" hidden>분석 시작</button>
+<button id="clear" hidden>사진 지우기</button>
+<p id="notice">계좌번호와 잔액을 가려 주세요. 분석을 시작하기 전까지 사진은 기기에만 있어요.</p>
+</div>
+<p role="status" id="status"></p>
+<div id="result"></div>
+<button id="again" class="primary" hidden>다른 차트 분석하기</button>
+</section>
+<section hidden>
+<h1>손익비 계산</h1>
+<p>같은 통화로 직접 확인한 가격을 입력하세요. 매수 기준이며 세금과 수수료는 제외합니다.</p>
+<div id="levels"></div>
+<label>진입가<input type="number" min="0" step="any"></label>
+<label>손절가<input type="number" min="0" step="any"></label>
+<label>목표가<input type="number" min="0" step="any"></label>
+<output></output>
+</section>
+<section hidden>
+<h1>패턴과 지표 읽기</h1>
+<details><summary>지지와 저항</summary>하락이 여러 번 멈춘 구간을 지지, 상승이 막힌 구간을 저항이라고 해요. 한 가격보다 주변 범위를 함께 보세요.</details>
+<details><summary>추세와 채널</summary>고점과 저점이 함께 높아지면 상승 추세, 함께 낮아지면 하락 추세예요. 두 경계가 나란하면 채널로 볼 수 있어요.</details>
+<details><summary>이중 바닥</summary>비슷한 저점을 두 번 만든 뒤 중간 고점을 넘어서는지 확인해요. 저점 두 개만으로 반전을 확정하기는 어려워요.</details>
+<details><summary>거래량</summary>일정 기간 거래된 수량이에요. 돌파 시 최근 평균과 비교하고, 진행 중인 봉은 마감된 봉과 구분하세요.</details>
+<details><summary>이동평균선</summary>일정 개수의 봉에서 가격의 평균을 이어 그린 선이에요. 주봉의 20선은 20주 기준이에요.</details>
+<details><summary>RSI</summary>최근 상승과 하락의 상대적 강도를 0~100으로 나타내요. 강한 추세에서는 극단적인 값이 오래 이어질 수 있어요.</details>
+<details><summary>MACD</summary>짧은 기간과 긴 기간의 지수이동평균 차이예요. 신호선과의 교차는 횡보장에서 자주 반복될 수 있어요.</details>
+</section>
+<section hidden><h1>최근 분석</h1><p>이 브라우저에 결과만 최대 20건 보관해요.</p><div id="history"></div></section>
+<footer>이미지 판독에는 오류가 있을 수 있어요. 가격은 증권사 화면에서 다시 확인하세요.</footer>
+</main>
+</html>

@@ -3786,6 +3786,7 @@ SEPA + Trend + VCP + Pivot + Extension + Stop + **R/R ≥ 2** 모두 통과.
     const navDef = [
       { key: 'home', label: '홈', icon: '🏠', show: true },
       { key: 'ai', label: '종목분석', icon: '🤖', show: true },
+      { key: 'chartanalysis', label: '차트분석', icon: '📈', show: this.props.showChartAnalysis ?? false },
       { key: 'market', label: '시황분석', icon: '📊', show: true },
       { key: 'news', label: '뉴스', icon: '📰', show: showNews },
       { key: 'study', label: '주식공부', icon: '📚', show: showStudy },
@@ -3800,7 +3801,7 @@ SEPA + Trend + VCP + Pivot + Extension + Stop + **R/R ≥ 2** 모두 통과.
         bg: active ? (P + '1A') : 'transparent',
         col: active ? P : '#6A6A7C',
         weight: active ? '800' : '600',
-        onClick: () => this.go(n.key),
+        onClick: () => n.key === 'chartanalysis' ? window.location.assign('./chart/') : this.go(n.key),
       };
     });
 
