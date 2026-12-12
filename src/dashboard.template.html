@@ -46,8 +46,10 @@
   .stock-core .stock-tick {width:18px; height:18px; border:1.5px solid; color:white; border-radius:5px; font-size:12px; flex-shrink:0;}
   .stock-name {font-size:17px; font-weight:800; color:#212132; letter-spacing:-.3px; overflow-wrap:anywhere;}
   .stock-name .stock-code {font-size:13px; font-weight:600; color:#71748A; margin-left:3px; letter-spacing:.2px;}
-  .stock-note, .stock-summary {font-size:13px; color:#63667A; margin-top:4px; line-height:1.45;}
-  .stock-summary {display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden; color:#414459;}
+  .stock-note {display:flex; gap:4px; font-size:14px; font-weight:500; color:#626579; margin-top:5px; line-height:1.45;}
+  .stock-name {cursor:pointer; display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden;}
+  .stock-news:hover {text-decoration:underline;}
+  .stock-news {min-width:0; text-decoration:none; display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden; color:inherit;}
   .stock-core .stock-quote {text-align:right; font-variant-numeric:tabular-nums; flex-shrink:0; min-height:42px;}
   .stock-quote .stock-pct {display:inline-block; padding:2px 6px; border-radius:6px; font-size:13px; font-weight:750; margin:3px 0;}
   .stock-asof {color:#686B7E; font-size:11.5px;}
@@ -273,9 +275,12 @@
 
 
         <div class="stock-tools">
-          <div>가격 또는 미조회를 눌러 개별 갱신</div>
+          <div>종목명은 분석 보기 · 가격은 종가 갱신</div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button onclick="{{ onQuoteSelected }}">{{ quoteSelectedLabel }}</button>
+            <button onclick="{{ toggleStockManage }}">{{ manageLabel }}</button>
+            <sc-if value="{{ stockManage }}" hint-placeholder-val="{{ false }}">
+              <button onclick="{{ onQuoteSelected }}">{{ quoteSelectedLabel }}</button>
+            </sc-if>
             <button onclick="{{ onQuoteAll }}">전체 시세 갱신</button>
           </div>
         </div>
@@ -283,6 +288,7 @@
           <div role="status" style="margin-bottom:12px; line-height:1.5; font-size:13px; font-weight:600; color:#534CA9;">{{ quoteMsg }}</div>
         </sc-if>
         <div style="background:#fff; border-radius:16px; border:1px solid #EFEFF5; box-shadow:0 4px 16px rgba(40,40,90,.04); overflow:hidden;">
+          <sc-if value="{{ stockManage }}" hint-placeholder-val="{{ false }}">
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:10px 14px; background:#FAFAFD; border-bottom:1px solid #EFEFF5; font-size:12px; font-weight:800; color:#8C8C9E;">
             <div onclick="{{ onToggleSelAll }}" title="보이는 종목 전체 선택/해제" style="width:18px; height:18px; flex-shrink:0; border-radius:5px; border:1.5px solid {{ selAllBorder }}; background:{{ selAllBg }}; color:#fff; font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center; cursor:pointer;">{{ selAllMark }}</div>
             <div onclick="{{ onSortAiName }}" style="display:flex; align-items:center; gap:3px; cursor:pointer; padding:5px 9px; border-radius:8px; background:#fff; border:1px solid #E6E6EE;">종목명 <span style="font-size:10px; color:{{ aiSortNameCol }};">{{ aiSortNameIcon }}</span></div>
@@ -308,15 +314,22 @@
               </div>
             </sc-if>
           </div>
+          </sc-if>
           <sc-for list="{{ analyses }}" as="a" hint-placeholder-count="4">
             <div class="stock-line" style="background:{{ a.rowBg }};">
               <div class="stock-core">
-                <button class="stock-tick" onclick="{{ a.onToggleSel }}" title="종목 선택" style="border-color:{{ a.selBorder }}; background:{{ a.selBg }};">{{ a.selMark }}</button>
-                <div onclick="{{ a.onPeek }}" style="flex:1; min-width:0; cursor:pointer;">
-                  <div class="stock-name">{{ a.listName }} <span class="stock-code">{{ a.listCode }}</span></div>
-                  <div class="stock-note">{{ a.listMeta }}</div>
-                  <sc-if value="{{ a.listSummary }}" hint-placeholder-val="{{ false }}">
-                    <div class="stock-summary" title="{{ a.listSummary }}">{{ a.listSummary }}</div>
+                <sc-if value="{{ a.stockManage }}" hint-placeholder-val="{{ false }}">
+                  <button class="stock-tick" onclick="{{ a.onToggleSel }}" title="종목 선택" style="border-color:{{ a.selBorder }}; background:{{ a.selBg }};">{{ a.selMark }}</button>
+                </sc-if>
+                <div style="flex:1; min-width:0;">
+                  <div class="stock-name" onclick="{{ a.onPeek }}" title="{{ a.name }}">{{ a.listName }} <span class="stock-code">{{ a.listCode }}</span></div>
+                  <sc-if value="{{ a.quoteDay }}" hint-placeholder-val="{{ false }}">
+                    <div class="stock-note">
+                      <span style="flex-shrink:0;">{{ a.quoteDay }}</span>
+                      <sc-if value="{{ a.newsTitle }}" hint-placeholder-val="{{ false }}">
+                        <a class="stock-news" href="{{ a.newsUrl }}" title="{{ a.newsTip }}" target="_blank" rel="noopener noreferrer">· {{ a.newsTitle }}</a>
+                      </sc-if>
+                    </div>
                   </sc-if>
                 </div>
                 <button class="stock-quote" onclick="{{ a.onQuote }}" title="이 종목만 시세 갱신">
@@ -324,10 +337,11 @@
                   <sc-if value="{{ a.quotePct }}" hint-placeholder-val="{{ false }}">
                     <span class="stock-pct" style="color:{{ a.quoteColor }}; background:{{ a.quoteBg }};">{{ a.quotePct }}</span>
                   </sc-if>
-                  <div class="stock-asof">{{ a.quoteDay }}</div>
                   <sc-if value="{{ a.quoteRunning }}" hint-placeholder-val="{{ false }}"><div class="stock-asof">갱신 중…</div></sc-if>
                 </button>
-                <button class="stock-more" onclick="{{ a.onTools }}" title="종목 관리">•••</button>
+                <sc-if value="{{ a.stockManage }}" hint-placeholder-val="{{ false }}">
+                  <button class="stock-more" onclick="{{ a.onTools }}" title="종목 관리">•••</button>
+                </sc-if>
               </div>
               <sc-if value="{{ a.showTools }}" hint-placeholder-val="{{ false }}">
                 <div class="stock-actions">
@@ -1940,12 +1954,18 @@ class Component extends DCLogic {
   quoteView(code) {
     const item = this.state.quotes?.[code];
     if (!item || !Number.isFinite(item.close) || item.close <= 0 || !Number.isFinite(item.change_pct)) {
-      return {quotePrice:'미조회', quotePct:'', quoteDay:'', quoteColor:'#77788B', quoteBg:'transparent'};
+      return {quotePrice:'—', quotePct:'', quoteDay:'', quoteColor:'#77788B', quoteBg:'transparent'};
     }
     const pct = item.change_pct;
+    const story = item.headline;
+    const linked = story?.date === item.as_of && story?.title &&
+      /^https:\/\/(n\.news\.naver\.com\/mnews\/article\/|m\.stock\.naver\.com\/domestic\/stock\/|finance\.yahoo\.com\/sec-filing\/)/.test(story.url);
     return {
       quotePrice: item.currency === 'USD' ? '$' + item.close.toFixed(2) : item.close.toLocaleString('ko-KR') + '원',
-      quoteDay: item.as_of.slice(2).replaceAll('-', '.') + ' 종가',
+      quoteDay: item.as_of.slice(5).replace('-', '/') + ' 마감',
+      newsTitle: linked ? story.title : '',
+      newsUrl: linked ? story.url : '',
+      newsTip: linked ? story.source + ' · ' + story.title : '',
       quotePct: (pct > 0 ? '+' : '') + pct.toFixed(2) + '%',
       quoteColor: pct > 0 ? '#C8374E' : pct < 0 ? '#235FC3' : '#67687A',
       quoteBg: pct > 0 ? '#FFEEF1' : pct < 0 ? '#EBF3FF' : '#F3F3F8',
@@ -1987,8 +2007,9 @@ class Component extends DCLogic {
         const data = await this.loadQuotes(id);
         if (!data) throw Error('결과를 확인하지 못했습니다. 종목분석을 다시 열어 주세요.');
         const errors = Object.keys(data.errors);
+        const newsMsg = data.news_errors?.length ? ' · 뉴스 조회 실패 ' + data.news_errors.length + '건' : '';
         const msg = (data.requested - errors.length) + '종목 갱신 완료';
-        this.setState({quoteMsg:msg + (errors.length ? ' · 실패 ' + errors.length + '건 (기존 값 유지) ' + errors.join(', ') : '')});
+        this.setState({quoteMsg:msg + (errors.length ? ' · 실패 ' + errors.length + '건 (기존 값 유지) ' + errors.join(', ') : '') + newsMsg});
         return;
       }
       throw Error('시세 확인 시간 초과 · GitHub Actions에서 결과를 확인하세요.');
@@ -3619,8 +3640,7 @@ SEPA + Trend + VCP + Pivot + Extension + Stop + **R/R ≥ 2** 모두 통과.
         quoteRunning: this.state.quoteTargets === 'all' || this.state.quoteTargets?.includes(a.code),
         listName: a.name.endsWith('(' + a.code + ')') ? a.name.slice(0, -a.code.length - 2).trim() : a.name,
         listCode: /^N[0-9]{10,}$/.test(a.code) ? '' : a.code,
-        listMeta: [mktLabel, tags[0], a.ais[0]?.date && a.ais[0].date + ' 분석'].filter(Boolean).join(' · '),
-        listSummary: a.ais[0]?.summary || '',
+        stockManage: !!this.state.stockManage,
         onQuote: () => this.refreshQuotes('one', [a.code]),
         onTools: () => this.setState({stockTools:this.state.stockTools === a.code ? null : a.code}),
         showTools: this.state.stockTools === a.code,
@@ -4292,6 +4312,9 @@ SEPA + Trend + VCP + Pivot + Extension + Stop + **R/R ≥ 2** 모두 통과.
       stockCsvSampleHref: 'data:text/csv;charset=utf-8,' + encodeURIComponent('\uFEFF종목명,코드,현재가,태그\n삼성전자,005930,74200,반도체,HBM\nHOOD,HOOD,75,핀테크,CLARITY Act\n'),
       openAdd: () => this.openAdd(), closeAdd: () => this.closeAdd(), submitAdd: () => this.addAnalysis(),
       onReloadAnalyses: () => this.reloadAnalyses(), onRefreshToday: () => this.refreshToday(),
+      stockManage: !!this.state.stockManage,
+      manageLabel: this.state.stockManage ? '완료' : '선택·관리',
+      toggleStockManage: () => this.setState({stockManage:!this.state.stockManage, stockTools:null, selCodes:[], aiMarketFilterOpen:false}),
       quoteMsg: this.state.quoteMsg || '',
       quoteSelectedLabel: this.state.quoteBusy ? '갱신 중…' : (selSet.size ? '선택 ' + selSet.size + '개 시세 갱신' : '선택 시세 갱신'),
       onQuoteSelected: () => this.refreshQuotes('selected', [...selSet]),

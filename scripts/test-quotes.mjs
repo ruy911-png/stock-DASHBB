@@ -36,12 +36,12 @@ test('empty selection and double tap do not dispatch extra jobs, no AI',async()=
 })
 test('price, signed percentage and trading day stay together',()=>{
   const d=dashboard()
-  assert.equal(d.quoteView('AMD').quotePrice,'미조회')
+  assert.equal(d.quoteView('AMD').quotePrice,'—')
   d.state.quotes = {AMD:{as_of:'2026-12-11',close:420.28,change_pct:3.15,currency:'USD'}}
   const row=d.quoteView('AMD')
   assert.equal(row.quotePrice,'$420.28')
   assert.equal(row.quotePct,'+3.15%')
-  assert.match(row.quoteDay,/12\.11/)
+  assert.match(row.quoteDay,/12\/11/)
 })
 test('a completed request only reads matching results and reports partial failure',async()=>{
   let id
@@ -71,4 +71,22 @@ test('missing GitHub token pauses without dispatching or losing scope', async()=
   d.openGhTokenPanel=opts=>{pending=opts}
   await d.refreshQuotes('one',['NVDA'])
   assert.deepEqual(pending,{quoteMode:'one',codes:['NVDA']})
+})
+test('the only second-line text is a source-linked headline for the close date',()=>{
+  const d=dashboard()
+  const headline={date:'2026-12-11', title:'엔비디아, 신제품 출시', source:'언론사',
+    url:'https://n.news.naver.com/mnews/article/123/0000000001'}
+  d.state.quotes={NVDA:{as_of:'2026-12-11',close:127.53,change_pct:1.56,currency:'USD',headline}}
+  assert.equal(d.quoteView('NVDA').newsTitle,headline.title)
+  assert.equal(d.quoteView('NVDA').newsUrl,headline.url)
+  headline.date='2026-12-10'
+  assert.ok(!d.quoteView('NVDA').newsTitle)
+  headline.date='2026-12-11'
+  headline.url='javascript:alert(1)'
+  assert.ok(!d.quoteView('NVDA').newsUrl)
+  assert.ok(!d.quoteView('AMD').newsTitle)
+  const row=src.slice(src.indexOf('<div class="stock-core">'),src.indexOf('<div class="stock-actions">'))
+  assert.ok(row.includes('a.newsTitle') && row.includes('a.newsUrl'))
+  assert.doesNotMatch(row,/listSummary|listMeta/)
+  assert.ok(row.includes('stockManage'))
 })

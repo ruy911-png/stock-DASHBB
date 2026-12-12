@@ -395,6 +395,16 @@ async function main() {
           };
           await page.route(pattern, capture);
           const rows = page.locator('.stock-line');
+          assert.equal(await rows.locator('.stock-tick,.stock-more,.stock-summary').count(),0);
+          const quoteData=JSON.parse(fs.readFileSync(path.join(ROOT,'data/quotes.json'),'utf8'));
+          const first=await rows.first().locator('.stock-code').textContent();
+          const story=quoteData.items[first.trim()]?.headline;
+          if(story) {
+            const link=rows.first().locator('.stock-news');
+            assert.equal(await link.getAttribute('href'),story.url);
+            assert.ok((await link.textContent()).includes(story.title));
+          }
+          await page.getByText('선택·관리',{exact:true}).click();
           const codes = (await rows.locator('.stock-code').allTextContents()).slice(0,3).map(s=>s.trim());
           await page.getByText('선택 시세 갱신',{exact:true}).click();
           await page.getByText('갱신할 종목을 먼저 체크하세요.',{exact:true}).waitFor({timeout:3000});
