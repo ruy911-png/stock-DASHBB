@@ -46,7 +46,7 @@
 <div style="min-height:100vh; width:100%; display:flex; background:#EEEFF5; font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif; color:#16161D;">
 
   <!-- ===================== SIDEBAR ===================== -->
-  <div style="width:{{ sidebarWidth }}; flex-shrink:0; background:#fff; border-right:1px solid #E7E7EE; display:flex; flex-direction:column; padding:{{ sidebarPad }}; position:sticky; top:0; height:100vh; overflow:hidden; transition:width .18s, padding .18s;">
+  <div data-sidebar="true" style="width:{{ sidebarWidth }}; flex-shrink:0; background:#fff; border-right:1px solid #E7E7EE; display:flex; flex-direction:column; padding:{{ sidebarPad }}; position:sticky; top:0; height:100vh; overflow-x:hidden; overflow-y:auto; transition:width .18s, padding .18s;">
     <!-- 중복 실행 확인(화면 하단 고정): 돌고 있는 실행이 있을 때 "그래도 실행 / 아니오" -->
     <sc-if value="{{ hasDupPending }}" hint-placeholder-val="{{ false }}">
       <div style="position:fixed; left:50%; bottom:22px; transform:translateX(-50%); z-index:1000; width:min(92vw, 540px); background:#fff; border:1.5px solid #E3E3EC; box-shadow:0 12px 34px rgba(20,20,50,.22); border-radius:16px; padding:14px 16px;">
@@ -67,32 +67,38 @@
       </div>
     </div>
 
-    <div style="display:flex; flex-direction:column; gap:4px;">
-      <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="4">
-        <div onclick="{{ n.onClick }}" style="display:flex; align-items:center; gap:12px; padding:{{ navPad }}; border-radius:13px; cursor:pointer; background:{{ n.bg }};">
-          <div style="width:{{ navIconBox }}; height:{{ navIconBox }}; flex-shrink:0; color:{{ n.col }};">
-            <div style="font-size:{{ navIconSize }}; line-height:{{ navIconBox }}; text-align:center;">{{ n.icon }}</div>
+    <div style="display:flex; flex-direction:column; gap:4px; flex-shrink:0;">
+      <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="7">
+        <sc-if value="{{ n.group }}" hint-placeholder-val="">
+          <div style="display:flex; align-items:center; gap:12px; font-size:13px; font-weight:700; color:#74758A; margin:18px 12px 6px; white-space:nowrap;">
+            {{ n.group }}<div style="height:1px; background:#E3E3EF; flex:1;"></div>
           </div>
+        </sc-if>
+        <div onclick="{{ n.onClick }}" style="display:flex; align-items:center; gap:16px; padding:{{ navPad }}; border-radius:12px; cursor:pointer; background:{{ n.bg }}; box-shadow:{{ n.accent }};">
+          <div style="width:{{ navIconBox }}; height:{{ navIconBox }}; flex-shrink:0; background-image:url('{{ n.icon }}'); background-size:contain;"></div>
           <span style="font-size:{{ navFont }}; font-weight:{{ n.weight }}; color:{{ n.col }}; white-space:nowrap;">{{ n.label }}</span>
         </div>
       </sc-for>
     </div>
-
-    <div style="flex: 1; min-height: 14px; width: 217px; height: 119px"></div>
-
-    <image-slot id="sidebarArt" shape="rounded" radius="16" fit="cover" src="66e32e53-6ba3-4662-92d0-3ae17e9821fd" placeholder="이미지를 끌어다 놓으세요" style="display:block; flex-shrink:0; width:100%; height:210px; margin-bottom:12px; box-shadow:0 6px 18px rgba(40,40,90,.12); cursor:pointer;"></image-slot>
-
-    <sc-if value="{{ isSaved }}" hint-placeholder-val="{{ false }}">
-      <div onclick="{{ onReset }}" style="display:flex; align-items:center; gap:8px; padding:10px 13px; border-radius:11px; cursor:pointer; color:#9A9AAC;">
-        <span style="font-size:14px;">↺</span><span style="font-size:13px; font-weight:700;">저장 데이터 초기화</span>
+    <div style="flex:1; min-height:28px;"></div>
+    <div style="border-top:1px solid #E3E3EF; padding-top:12px; flex-shrink:0;">
+      <div onclick="{{ toggleSettings }}" style="display:flex; align-items:center; gap:16px; padding:12px 16px; cursor:pointer; font-weight:700; white-space:nowrap;">
+        <div style="width:22px; height:22px; background-image:url('{{ settingsIcon }}'); background-size:contain;"></div><span>설정</span>
       </div>
-    </sc-if>
-    
+      <sc-if value="{{ settingsOpen }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:10px 16px; background:#F6F6FC; border-radius:12px; font-size:13px; line-height:1.6;">
+          <sc-if value="{{ isSaved }}" hint-placeholder-val="{{ false }}">
+            <div onclick="{{ onReset }}" style="cursor:pointer; color:#AA3546; font-weight:700;">저장 데이터 초기화</div>
+          </sc-if>
+          <sc-if value="{{ noSaved }}" hint-placeholder-val="{{ false }}">초기화할 저장 데이터가 없습니다.</sc-if>
+        </div>
+      </sc-if>
+    </div>
   </div>
 
   <!-- ===================== MAIN ===================== -->
   <div style="flex:1; min-width:0; height:100vh; overflow:auto; padding-right:{{ mainPadRight }}; transition:padding-right .2s;" data-comment-anchor="675d666f3a-div">
-    <div style="max-width:1180px; margin:0 auto; padding:32px 40px 60px;">
+    <div style="max-width:1180px; margin:0 auto; padding:32px {{ pageGutter }} 60px;">
 
       <!-- ===================== HOME ===================== -->
       <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
@@ -101,7 +107,7 @@
           <div>
             <div style="font-size:28px; font-weight:800; letter-spacing:-.6px; white-space:nowrap;">한눈에 보기</div>
           </div>
-          <div style="font-size:13px; color:#8C8C9E; word-break:keep-all;">종목분석 · 매매일지 · 과거 사례를 한곳에</div>
+
         </div>
 
         <!-- 시황 요약을 카드 묶음 위로 (사용자 결정 2026-10-07) -->
@@ -110,16 +116,16 @@
             <div style="font-size:18px; font-weight:800; letter-spacing:-.3px;">시황 요약</div>
             <div onclick="{{ goMarket }}" style="font-size:13px; font-weight:700; color:#6B62F0; cursor:pointer;">시황분석 ›</div>
           </div>
-          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:16px;">
-            <sc-for list="{{ homeIndices }}" as="i" hint-placeholder-count="6">
-              <div onclick="{{ goMarket }}" style="background:#fff; border-radius:18px; box-shadow:0 6px 22px rgba(40,40,90,.05); border:1px solid #EFEFF5; padding:22px 20px; cursor:pointer;">
-                <div style="font-size:13px; font-weight:700; color:#8C8C9E;">{{ i.name }}</div>
-                <div style="font-size:25px; font-weight:800; letter-spacing:-.5px; margin-top:9px;">{{ i.value }}</div>
-                <div style="font-size:13px; font-weight:800; color:{{ i.col }}; margin-top:6px;">{{ i.change }}</div>
+          <div style="display:grid; grid-template-columns:{{ homeColumns }}; grid-auto-rows:1fr; gap:12px;">
+            <sc-for list="{{ homeIndices }}" as="i" hint-placeholder-count="8">
+              <div data-home-card="true" onclick="{{ goMarket }}" style="min-width:0; background:#fff; border-radius:16px; box-shadow:0 4px 14px rgba(55,45,115,.07); border:1px solid #EAE9F8; padding:{{ homeCardPad }}; cursor:pointer;">
+                <div style="font-size:13px; font-weight:700; color:#73758B;">{{ i.name }}</div>
+                <div style="font-size:{{ homeNumber }}; font-weight:800; letter-spacing:-.5px; margin-top:8px;">{{ i.value }}</div>
+                <div style="font-size:14px; font-weight:750; color:{{ i.col }}; margin-top:5px;">{{ i.change }}</div>
               </div>
             </sc-for>
           </div>
-          <div style="background:linear-gradient(150deg,#2A2740 0%,#3A3560 100%); border-radius:18px; padding:22px 26px; color:#fff; margin-top:16px; display:flex; gap:32px; row-gap:12px; align-items:center; flex-wrap:wrap;">
+          <div style="background:linear-gradient(150deg,#2A2740 0%,#3A3560 100%); border-radius:18px; padding:22px 26px; color:#fff; margin-top:16px; display:flex; justify-content:space-between; gap:16px; row-gap:12px; align-items:center; flex-wrap:wrap;">
             <div style="font-size:13px; opacity:.65; font-weight:600; white-space:nowrap;">투자자<br>수급<br><span style="font-size:9px; font-weight:500; opacity:.6;">코스피·억원</span></div>
             <sc-for list="{{ flows }}" as="f" hint-placeholder-count="3">
               <div>
@@ -764,7 +770,7 @@
       <div data-screen-label="예측">
         <div style="display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:18px; flex-wrap:wrap; row-gap:12px; column-gap:16px;">
           <div>
-            <div style="font-size:28px; font-weight:800; letter-spacing:-.6px; white-space:nowrap;">과거사례 Study</div>
+            <div style="font-size:28px; font-weight:800; letter-spacing:-.6px; white-space:nowrap;">과거사례 분석</div>
             <div style="font-size:13px; color:#8C8C9E; margin-top:5px;">비슷했던 과거의 뉴스와 그 뒤 주가 흐름</div>
           </div>
           <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:flex-end;">
@@ -2548,7 +2554,7 @@ SEPA + Trend + VCP + Pivot + Extension + Stop + **R/R ≥ 2** 모두 통과.
       { cat: '기본기', catCol: '#6B62F0', catBg: '#EFEDFE', title: 'PER · PBR 빠르게 읽기', body: 'PER는 주가가 이익의 몇 배인지(주가÷EPS), PBR은 순자산 대비 배수(주가÷BPS)예요. 같은 업종끼리 비교해야 의미가 있어요. 적자면 PER이 없고, 사이클 업종은 이익 고점에서 PER이 가장 낮아 보이니 낮다고 곧 저평가는 아니에요. PBR 1 미만은 시가총액이 장부상 순자산보다 작다는 뜻이에요.' },
       { cat: '매매원칙', catCol: '#1E8E5A', catBg: '#E7F6EE', title: '분할매수 · 분할매도', body: '한 번에 다 사지 않고 몇 번에 나눠 담으면 한 번의 판단에 거는 위험이 줄어요. 추가로 살 때는 \'떨어져서\'가 아니라 미리 정한 조건(가격·시점)이 맞을 때만 사세요. 팔 때도 목표가에 닿으면 절반씩 나눠 팔면 한 번에 결정하는 부담이 줄어요.' },
       { cat: '리스크', catCol: '#C0392B', catBg: '#FCEBEC', title: '손절 라인 먼저 정하기', body: '사기 전에 \'어디서 내 판단이 틀렸다고 볼지\'를 먼저 정해두세요. 기준은 -7% 같은 비율이든 지지선 이탈 같은 차트 자리든 상관없지만, 사기 전에 정하고 바꾸지 않는 게 핵심이에요. 감정이 개입되기 전에 미리 정한 규칙이 패닉셀을 막아줘요.' },
-      { cat: '시황', catCol: '#E0922B', catBg: '#FFF3E0', title: '금리와 주가의 관계', body: '금리가 오르면 미래 이익의 현재가치가 줄어 성장주가 더 크게 눌려요. 인하기엔 반대로 위험자산 선호가 살아납니다. 단 인하가 경기침체 때문이면(2001·2007년) 인하기에도 주가가 내렸어요. 과거사례 Study에서 시기별로 확인해 보세요.' },
+      { cat: '시황', catCol: '#E0922B', catBg: '#FFF3E0', title: '금리와 주가의 관계', body: '금리가 오르면 미래 이익의 현재가치가 줄어 성장주가 더 크게 눌려요. 인하기엔 반대로 위험자산 선호가 살아납니다. 단 인하가 경기침체 때문이면(2001·2007년) 인하기에도 주가가 내렸어요. 과거사례 분석에서 시기별로 확인해 보세요.' },
       { cat: '심리', catCol: '#3B72E0', catBg: '#EAF1FD', title: '공포 정점이 바닥이었나', body: '코로나(2020년 3월)·금융위기(2009년 3월)처럼 모두가 패닉일 때가 바닥인 경우가 있었어요. 반대로 2000년·2008년은 공포 뒤에도 바닥까지 1년 넘게 걸렸어요. 공포 정점은 바닥의 신호가 아니라 사례마다 달랐던 조건이에요.' },
       { cat: '기본기', catCol: '#6B62F0', catBg: '#EFEDFE', title: '수급 — 누가 사고 파는가', body: '외국인·기관의 순매수가 이어지는 종목은 추세가 살아 있을 확률이 높아요. 개인만 사는 종목은 신중하게 봐요.' },
       { cat: '시황', catCol: '#E0922B', catBg: '#FFF3E0', title: '잭슨홀 미팅과 통화정책 시그널링', body: `## 1. 잭슨홀 미팅의 성격과 역사적 의미
@@ -3373,7 +3379,7 @@ SEPA + Trend + VCP + Pivot + Extension + Stop + **R/R ≥ 2** 모두 통과.
     // 종목분석 리스트의 5칸 표는 실제 본문에 남는 폭(뷰포트 - 왼쪽 사이드바 248px)으로 판단한다.
     // 갤럭시 폴드 펼친 화면(~670~720px)은 뷰포트만 보면 넉넉해 보이지만 사이드바가 기본으로
     // 열려있어 실제 본문 폭은 420px대로 좁아서, 뷰포트만 기준 삼으면 5칸 표가 여전히 찌부러진다.
-    const sidebarW = this.sidebarShown() ? 220 : 0; // 2026-10-07 사용자 요청: 왼쪽 메뉴 폭 248 → 200 → 220(조금 더 넓게). 좁은 화면은 접힘(sidebarShown)
+    const sidebarW = this.sidebarShown() ? Math.max(248, Math.min(268, Math.round((this.state.viewportWidth || 1200) * .26))) : 0;
     const mainContentWidth = (this.state.viewportWidth || 1200) - sidebarW;
     // 상세 패널이 옆에 열려 있으면 목록 폭은 그만큼 더 좁다(2026-10-08 사용자 보고: 아이패드 세로에서 패널 열면 5칸 표가 찌부러짐)
     const peekPanelWidthPx = Math.max(440, Math.min(560, Math.round((this.state.viewportWidth || 1200) * 0.28)));
@@ -3783,23 +3789,38 @@ SEPA + Trend + VCP + Pivot + Extension + Stop + **R/R ≥ 2** 모두 통과.
     const showChartReview = this.props.showChartReview ?? false;
     const showStudy = this.props.showStudy ?? true;
     const showPredict = this.props.showPredict ?? true;
+    const icons = {
+      home: ['#6451EC','M3 10 12 3 21 10V21H15V14H9V21H3Z'],
+      market: ['#337CF4','M5 20V15M12 20V10M19 20V4'],
+      ai: ['#089DA6','M18 10A8 8 0 1 1 2 10A8 8 0 1 1 18 10M16 16L22 22'],
+      chartanalysis: ['#6844DF','M5 5V8M5 17V21M2.5 8H7.5V17H2.5ZM12 2V5M12 13V18M10 5H14V13H10ZM19 5V9M19 16V20M17 9H21V16H17Z'],
+      journal: ['#E88805','M5 3H20V21H5ZM2 7H8M2 12H8M2 17H8M12 8H16'],
+      study: ['#3472EA','M12 6Q8 3 2 5V20Q8 18 12 21Q16 18 22 20V5Q16 3 12 6V21'],
+      predict: ['#E88805','M3 11A9 9 0 1 1 6 19M1 8L3 12 7 9M12 7V12L16 14'],
+      settings: ['#656782','M9 4L10 2H14L15 4L18 5L20 5L22 9L20 11V13L22 15L20 19H17L15 20L14 22H10L9 20L6 19H4L2 15L4 13V11L2 9L4 5H6ZM16 12A4 4 0 1 1 8 12A4 4 0 1 1 16 12']
+    };
+    const lineIcon = key => {
+      const [color, path] = icons[key] || icons.study;
+      return 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="'+color+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="'+path+'"/></svg>');
+    };
     const navDef = [
-      { key: 'home', label: '홈', icon: '🏠', show: true },
-      { key: 'ai', label: '종목분석', icon: '🤖', show: true },
-      { key: 'chartanalysis', label: '차트분석', icon: '📈', show: this.props.showChartAnalysis ?? true },
-      { key: 'market', label: '시황분석', icon: '📊', show: true },
-      { key: 'news', label: '뉴스', icon: '📰', show: showNews },
-      { key: 'study', label: '주식공부', icon: '📚', show: showStudy },
-      { key: 'journal', label: '매매일지', icon: '📒', show: true },
-      { key: 'chartreview', label: '차트 복기 노트', icon: '🖼️', show: showChartReview },
-      { key: 'predict', label: '과거사례 Study', icon: '🔮', show: showPredict },
+      { key: 'home', label: '홈', show: true },
+      { key: 'market', label: '시황분석', show: true, group: '분석' },
+      { key: 'ai', label: '종목분석', show: true },
+      { key: 'chartanalysis', label: '차트분석', show: this.props.showChartAnalysis ?? true },
+      { key: 'news', label: '뉴스', show: showNews },
+      { key: 'journal', label: '매매일지', show: true, group: '투자 관리' },
+      { key: 'study', label: '주식공부', show: showStudy },
+      { key: 'chartreview', label: '차트 복기 노트', show: showChartReview },
+      { key: 'predict', label: '과거사례 분석', show: showPredict },
     ].filter(n => n.show);
     const navItems = navDef.map(n => {
       const active = tab === n.key;
       return {
-        label: n.label, icon: n.icon,
-        bg: active ? (P + '1A') : 'transparent',
-        col: active ? P : '#6A6A7C',
+        label: n.label, icon: lineIcon(n.key), group: n.group || '',
+        bg: active ? '#EEE9FF' : 'transparent',
+        accent: active ? 'inset 4px 0 #7243F0' : 'none',
+        col: active ? '#6035DC' : '#292939',
         weight: active ? '800' : '600',
         onClick: () => n.key === 'chartanalysis' ? window.location.assign('./chart/') : this.go(n.key),
       };
@@ -3839,7 +3860,7 @@ SEPA + Trend + VCP + Pivot + Extension + Stop + **R/R ≥ 2** 모두 통과.
         onEdit: rawIdx >= 0 ? () => this.editIndexValue(rawIdx) : () => {},
       };
     });
-    const homeIndices = indices.slice(0, 6);
+    const homeIndices = indices;
     // amount=null = 미확인(네이버 브리핑에 수급 카드가 없던 날, 2026-11-22) → 회색 '미확인', 막대 없음
     const flowKnown = f => f.amount !== null && f.amount !== undefined && f.amount !== '' && Number.isFinite(Number(f.amount));
     const flowMax = Math.max(...mk.flows.filter(flowKnown).map(f => Math.abs(Number(f.amount))), 1);
@@ -4053,14 +4074,22 @@ SEPA + Trend + VCP + Pivot + Extension + Stop + **R/R ≥ 2** 모두 통과.
       navItems,
       // 터치 기기만 크게(PC는 그대로): 글씨 14.5→16.5px, 아이콘 18→21px, 줄 높이 약 44→52px
       navFont: this.state.isTouch ? '16.5px' : '14.5px',
-      navIconSize: this.state.isTouch ? '21px' : '18px',
+      homeColumns: 'repeat(' + (mainContentWidth >= 460 ? 3 : mainContentWidth >= 335 ? 2 : 1) + ', minmax(0,1fr))',
+      homeCardPad: mainContentWidth < 635 ? '14px 10px' : '18px 20px',
+      homeNumber: mainContentWidth < 530 ? '18px' : mainContentWidth < 680 ? '22px' : '26px',
+      settingsIcon: lineIcon('settings'),
+      settingsOpen: !!this.state.settingsOpen,
+      noSaved: !(this.state.analyses || this.state.trades),
+      toggleSettings: () => this.setState({ settingsOpen: !this.state.settingsOpen }),
       navIconBox: this.state.isTouch ? '26px' : '22px',
       navPad: this.state.isTouch ? '13px 13px' : '11px 13px',
       logoTitleSize: this.state.isTouch ? '17px' : '15.5px',
       logoSubSize: this.state.isTouch ? '12px' : '11px',
-      sidebarWidth: this.sidebarShown() ? '220px' : '0px',
+      // Preserve the original list width (220px sidebar + two 40px gutters).
+      pageGutter: (tab === 'home' || !sidebarW ? 40 : (300 - sidebarW) / 2) + 'px',
+      sidebarWidth: sidebarW + 'px',
       sidebarPad: this.sidebarShown() ? '22px 14px' : '20px 0px',
-      sidebarToggleLeft: this.sidebarShown() ? '208px' : '10px',
+      sidebarToggleLeft: sidebarW ? (sidebarW - 12) + 'px' : '10px',
       sidebarToggleIcon: this.sidebarShown() ? '‹' : '›',
       toggleSidebar: () => this.setState({ sidebarOpen: !this.sidebarShown() }),
 
@@ -4105,7 +4134,7 @@ SEPA + Trend + VCP + Pivot + Extension + Stop + **R/R ≥ 2** 모두 통과.
         { icon: '🤖', bg: '#EFEDFE', title: '종목분석 모음', sub: '종목별 분석 모아보기', stat: analysesData.length + '종목', statLabel: '보관됨', statCol: '#6B62F0', onClick: () => this.go('ai') },
         { icon: '📒', bg: '#FFF0E8', title: '매매일지', sub: '보유 평가 + 매매 회고·특이사항', stat: new Set(tradesData.map(t => (t.name || '').trim())).size + '종목', statLabel: '이번 달 매매', statCol: '#E07B2B', onClick: () => this.go('journal') },
         { icon: '🖼️', bg: '#FCEFFB', title: '차트 복기 노트', sub: '매매 기록을 차트와 함께 복기', stat: (this.state.chartReviews || []).length + '건', statLabel: '작성됨', statCol: '#B24FA0', onClick: () => this.go('chartreview'), show: showChartReview },
-        { icon: '🔮', bg: '#E8F4FF', title: '과거사례 Study', sub: '비슷한 사례의 뉴스와 주가 흐름', stat: allCases.length + '사례', statLabel: '참고용', statCol: '#3B72E0', onClick: () => this.go('predict') },
+        { icon: '🔮', bg: '#E8F4FF', title: '과거사례 분석', sub: '비슷한 사례의 뉴스와 주가 흐름', stat: allCases.length + '사례', statLabel: '참고용', statCol: '#3B72E0', onClick: () => this.go('predict') },
       ].filter(c => c.show !== false),
       homeAlert: '삼성전자에 대한 3개 AI 의견이 엇갈려요 (매수 2 · 관망 1). 카카오는 제미나이가 매도 의견을 냈어요.',
       recent: [
