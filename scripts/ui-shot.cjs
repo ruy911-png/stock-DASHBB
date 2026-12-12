@@ -5,7 +5,7 @@
  * UI(템플릿) 수정을 푸시하기 전에 반드시 돌리고 PNG를 직접 본다 — CLAUDE.md '화면 확인' 절차, tester 에이전트 담당.
  *
  * 사용: npm run shot -- [--screen home,ai] [--width 1180,940,600] [--click "글자,글자"] [--full] [--height 900] [--font noto|none] [--out .cache/ui-shots] [--busy] [--no-token] [--touch]
- *   --screen   화면 키 또는 메뉴 이름(기본 home). home·ai(종목분석)·market(시황분석)·news(뉴스)·study(주식공부)·journal(매매일지)·chart(차트 복기 노트)·predict(과거사례 Study)
+ *   --screen   화면 키 또는 메뉴 이름(기본 home). home·ai(종목분석)·market(시황분석)·news(뉴스)·study(주식공부)·journal(매매일지)·chart(차트 복기 노트)·predict(과거사례 분석)
  *   --width    뷰포트 폭 목록(기본 1180,940,600 = PC·갤럭시 폴드 펼침·좁은 폭)
  *   --click    화면에 들어간 뒤 차례로 누를 글자(정확히 일치). 예: --click "찰스 슈왑"(카드 열기), --click "새로고침"
  *   --full     화면 전체 높이로 캡처(본문이 안쪽 스크롤이라 뷰포트를 내용 높이만큼 늘려 찍는다). 블록 순서·하단 확인용. 기본은 뷰포트 높이(900)만
@@ -41,7 +41,7 @@ const SCREENS = {
   study: { label: '주식공부', marker: '주식공부' },
   journal: { label: '매매일지', marker: '매매일지' },
   chart: { label: '차트 복기 노트', marker: '차트복기' },
-  predict: { label: '과거사례 Study', marker: '예측' },
+  predict: { label: '과거사례 분석', marker: '예측' },
 };
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.js': 'application/javascript; charset=utf-8', '.mjs': 'application/javascript; charset=utf-8',
@@ -311,6 +311,25 @@ async function main() {
       for (const key of opts.screens) {
         const def = SCREENS[key];
         await goScreen(page, def);
+        if (key === 'home' && !opts.clicks.length) {
+          const cards = await page.locator('[data-home-card]').evaluateAll(nodes =>
+            nodes.map(el => {
+              const {x,y,width,height}=el.getBoundingClientRect();
+              return {x,y,width,height};
+            }));
+          const assert = require('node:assert/strict');
+          assert.equal(cards.length,8);
+          assert.ok(cards.every(c => Math.abs(c.width-cards[0].width)<1 && c.height===cards[0].height));
+          if (width >= 600) {
+            assert.deepEqual(cards.map(c=>Math.round(c.x)),[0,1,2,0,1,2,0,1].map(i=>Math.round(cards[i].x)));
+            assert.equal(new Set(cards.map(c=>Math.round(c.y))).size,3);
+          }
+          if (width >= 720) {
+            const side = await page.locator('[data-sidebar]').boundingBox();
+            const last = await page.getByText('과거사례 분석',{exact:true}).first().boundingBox();
+            assert.ok(side.width >= 248 && side.width - last.x - last.width > 24);
+          }
+        }
         for (const t of opts.clicks) {
           await page.getByText(t, { exact: true }).first().click({ timeout: 8000 })
             .catch(e => { throw new Error(`[${width}px ${def.label}] "${t}" 클릭 실패: ${String(e.message).split('\n')[0]}`); });
