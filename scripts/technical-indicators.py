@@ -19,6 +19,8 @@ from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 
+from listing_exchange import listing_exchange
+
 ROOT = Path(__file__).resolve().parents[1]
 BACKUP = ROOT / "data" / "analyses-backup.json"
 OUT = ROOT / "data" / "technical" / "latest.json"
@@ -222,19 +224,19 @@ def fetch(targets: list[dict], period: str = "2y") -> dict[str, tuple[pd.DataFra
     return out
 
 
-def name_hint(symbol: str) -> str | None:
-    """신규 종목의 회사명 참고값(야후). 못 받으면 None — 정식 이름은 Claude가 웹검색으로 확인한다."""
+def listing_hint(symbol: str) -> tuple[str | None, str | None]:
+    """신규 종목의 회사명과 거래소(야후). 못 받으면 각각 None — 정식 이름은 Claude가 웹검색으로 확인한다."""
     try:
         import yfinance as yf
 
         info = yf.Ticker(symbol).info or {}
-        return info.get("longName") or info.get("shortName") or None
+        return info.get("longName") or info.get("shortName") or None, listing_exchange(info.get("exchange"))
     except Exception:  # noqa: BLE001 — 참고값이라 실패해도 계속
-        return None
+        return None, None
 
 
 def build(targets: list[dict], frames: dict[str, tuple[pd.DataFrame, str]], now: datetime | None = None,
-          names: dict[str, str | None] | None = None) -> dict:
+          listings: dict[str, tuple[str | None, str | None]] | None = None) -> dict:
     items, failed = {}, []
     for t in targets:
         got = frames.get(t["code"])
@@ -252,7 +254,9 @@ def build(targets: list[dict], frames: dict[str, tuple[pd.DataFrame, str]], now:
         item["score"], item["heat"] = tech_score(item), heat(item)
         if t.get("new"):
             item["new"] = True  # 목록에 없던 종목 — Claude가 새 항목을 만든다
-            item["name_hint"] = (names or {}).get(t["code"])
+            item["name_hint"], exchange = (listings or {}).get(t["code"], (None, None))
+            if market == "us" and exchange:
+                item["exchange"] = exchange
         items[t["code"]] = item
     return {"generated_at": (now or datetime.now(timezone.utc)).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "source": "yfinance 일봉(분할 보정 종가), 코드 계산 — 판단 없음", "failed": failed, "items": items}
@@ -268,7 +272,12 @@ def merge_into(out_path: Path, fresh: dict) -> dict:
             merged["failed"] = [c for c in old.get("failed", []) if c not in fresh["items"]]
         except (json.JSONDecodeError, OSError):
             pass
-    merged["items"].update(fresh["items"])
+    # 정기 재분석은 신규 종목의 회사 정보를 다시 조회하지 않는다.
+    for code, item in fresh["items"].items():
+        previous = merged["items"].get(code, {}).get("exchange")
+        if item["market"] == "us" and not item.get("new") and previous:
+            item = {"exchange": previous, **item}
+        merged["items"][code] = item
     merged["failed"] = sorted(set(merged["failed"]) | set(fresh["failed"]))
     return merged
 
@@ -300,7 +309,7 @@ def selftest() -> int:
     built = build([{"code": "AAA", "name": "a", "market": "us"}, {"code": "BBB", "name": "b", "market": "us"},
                    {"code": "035720", "name": "", "market": "auto", "new": True}],
                   {"AAA": (df, "AAA"), "035720": (df, "035720.KQ")}, datetime(2026, 10, 5, 12, 0, tzinfo=timezone.utc),
-                  names={"035720": "Kakao Corp."})
+                  listings={"035720": ("Kakao Corp.", None)})
     assert built["failed"] == ["BBB"] and set(built["items"]) == {"AAA", "035720"}
     assert built["items"]["035720"]["market"] == "kosdaq" and built["items"]["035720"]["new"] is True
     assert built["items"]["035720"]["name_hint"] == "Kakao Corp." and "new" not in built["items"]["AAA"]
@@ -327,6 +336,22 @@ def selftest() -> int:
     built2 = build([{"code": "AAA", "name": "a", "market": "us"}], {"AAA": (df, "AAA")}, datetime(2026, 10, 5, 12, 0, tzinfo=timezone.utc))
     it = built2["items"]["AAA"]
     assert {"stoch_k14", "score", "heat"} <= set(it) and it["score"]["total"] == 5 and it["heat"]["total"] == 3
+    from tempfile import TemporaryDirectory
+    from unittest.mock import patch
+    with patch("yfinance.Ticker") as ticker:
+        ticker.return_value.info = {"longName": "Example", "exchange": "NYQ"}
+        assert listing_hint("AAA") == ("Example", "NYSE")
+        ticker.return_value.info = {"exchange": "NMS"}
+        assert listing_hint("AAA") == (None, "NASDAQ")
+        ticker.side_effect = TimeoutError
+        assert listing_hint("AAA") == (None, None)
+    new = build([{"code":"AAA","market":"auto","name":"","new":True}], {"AAA":(df,"AAA")},
+                listings={"AAA":("Example","NYSE")})
+    assert new["items"]["AAA"]["exchange"] == "NYSE"
+    with TemporaryDirectory() as tmp:
+        path = Path(tmp) / "latest.json"
+        path.write_text(json.dumps(new))
+        assert merge_into(path, built)["items"]["AAA"]["exchange"] == "NYSE"
     print("selftest ok")
     return 0
 
@@ -344,8 +369,8 @@ def main() -> int:
         print("대상 종목 없음", file=sys.stderr)
         return 1
     frames = fetch(targets)
-    names = {t["code"]: name_hint(frames[t["code"]][1]) for t in targets if t.get("new") and t["code"] in frames}
-    fresh = build(targets, frames, names=names)
+    listings = {t["code"]: listing_hint(frames[t["code"]][1]) for t in targets if t.get("new") and t["code"] in frames}
+    fresh = build(targets, frames, listings=listings)
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     merged = merge_into(out_path, fresh)

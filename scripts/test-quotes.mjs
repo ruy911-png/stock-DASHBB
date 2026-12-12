@@ -145,3 +145,13 @@ test('stock exchange filters keep domestic stocks and unknown US listings separa
     assert.equal(d.stockExchange({code,market}),key)
   }
 })
+
+test('new US tickers use analysis metadata before first quote, then follow confirmed quotes',()=>{
+  const d=dashboard()
+  d.state.techItems={AAPL:{exchange:'NASDAQ'},IBM:{exchange:'NYSE'},XYZ:{}}
+  assert.equal(d.stockExchange({code:'AAPL',market:'us'}),'nasdaq')
+  assert.equal(d.stockExchange({code:'IBM',market:'us'}),'nyse')
+  assert.equal(d.stockExchange({code:'XYZ',market:'us'}),'etc')
+  d.state.quotes={IBM:{exchange:'NASDAQ'}}
+  assert.equal(d.stockExchange({code:'IBM',market:'us'}),'nasdaq')
+})
