@@ -10,6 +10,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import quote_news as news
+from listing_exchange import listing_exchange
 
 ROOT = Path(__file__).resolve().parents[1] / "data"
 MARKETS = {
@@ -40,10 +41,6 @@ def quote(bars, market, now):
             raise ValueError("종가 오류")
     return dict(as_of=latest, close=round(close, 4), previous_close=round(previous, 4),
                 change_pct=round((close / previous - 1) * 100, 2), currency=currency)
-
-
-def listing_exchange(raw):
-    return {"NMS":"NASDAQ", "NGM":"NASDAQ", "NCM":"NASDAQ", "NYQ":"NYSE"}.get(raw)
 
 
 def history(symbol):

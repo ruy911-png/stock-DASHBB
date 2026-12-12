@@ -1963,7 +1963,7 @@ class Component extends DCLogic {
   stockExchange(stock) {
     const market = stock.market || (this.isUS(stock.code) ? 'us' : 'kospi');
     if (market !== 'us') return market === 'kospi' || market === 'kosdaq' ? market : 'etc';
-    const exchange = this.state.quotes?.[stock.code]?.exchange;
+    const exchange = this.state.quotes?.[stock.code]?.exchange || this.state.techItems?.[stock.code]?.exchange;
     return exchange === 'NASDAQ' ? 'nasdaq' : exchange === 'NYSE' ? 'nyse' : 'etc';
   }
 
