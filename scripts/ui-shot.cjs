@@ -316,10 +316,19 @@ async function main() {
           const cards = await page.locator('[data-home-card]').evaluateAll(nodes =>
             nodes.map(el => {
               const {x,y,width,height}=el.getBoundingClientRect();
-              return {x,y,width,height};
+              const value=el.children[1];
+              return {x,y,width,height, font:parseFloat(getComputedStyle(value).fontSize),
+                fits:value.scrollWidth<=value.clientWidth+1 && value.getClientRects().length===1};
             }));
           const assert = require('node:assert/strict');
           assert.equal(cards.length,8);
+          const body=await page.locator('[data-screen-label="홈"]').boundingBox();
+          console.log(width+'px 홈 본문 '+body.width+'px, 카드 '+cards[0].width.toFixed(1)+'px, 지수 '+cards[0].font+'px');
+          assert.ok(cards.every(c=>c.fits),'지수 값이 카드 폭을 초과함');
+          if (width>=720 && width<=900) {
+            assert.ok(body.width>=width-290,'태블릿 본문 폭 부족');
+            assert.ok(cards.every(c=>c.font>=22),'태블릿 지수 글자가 너무 작음');
+          }
           assert.ok(cards.every(c => Math.abs(c.width-cards[0].width)<1 && c.height===cards[0].height));
           if (width >= 600) {
             assert.deepEqual(cards.map(c=>Math.round(c.x)),[0,1,2,0,1,2,0,1].map(i=>Math.round(cards[i].x)));
