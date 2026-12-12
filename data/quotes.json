@@ -3,12 +3,14 @@
     "005930": {
       "as_of": "2026-12-11",
       "close": 175900.0,
+      "previous_close": 186900.0,
       "change_pct": -5.89,
       "currency": "KRW"
     },
     "035420": {
       "as_of": "2026-12-11",
       "close": 159000.0,
+      "previous_close": 164500.0,
       "change_pct": -3.34,
       "currency": "KRW",
       "headline": {
@@ -21,18 +23,14 @@
     "036930": {
       "as_of": "2026-12-11",
       "close": 137100.0,
+      "previous_close": 151200.0,
       "change_pct": -9.33,
-      "currency": "KRW",
-      "headline": {
-        "date": "2026-12-11",
-        "title": "주성엔지니어링(주) 주식선물 3단계 가격제한폭 확대요건 도달(하락)",
-        "source": "공시",
-        "url": "https://m.stock.naver.com/domestic/stock/036930/disclosure/223550661"
-      }
+      "currency": "KRW"
     },
     "NVDA": {
       "as_of": "2026-12-11",
       "close": 127.53,
+      "previous_close": 125.57,
       "change_pct": 1.56,
       "currency": "USD",
       "headline": {
@@ -45,66 +43,87 @@
     "AMD": {
       "as_of": "2026-12-11",
       "close": 420.28,
+      "previous_close": 407.45,
       "change_pct": 3.15,
-      "currency": "USD"
+      "currency": "USD",
+      "headline": {
+        "date": "2026-12-09",
+        "title": "중동 ‘AI 특수’ 잡아라… 두바이서 수주전 나선 엔비디아·AMD·인텔",
+        "source": "조선비즈",
+        "url": "https://n.news.naver.com/mnews/article/366/0001210625"
+      }
     },
     "GOOGL": {
       "as_of": "2026-12-11",
       "close": 268.85,
+      "previous_close": 271.98,
       "change_pct": -1.15,
-      "currency": "USD"
+      "currency": "USD",
+      "headline": {
+        "date": "2026-12-09",
+        "title": "이메일 계정 가진 ‘AI 직원’ 등장…구글, 제미나이 에이전트 출시",
+        "source": "이데일리",
+        "url": "https://n.news.naver.com/mnews/article/018/0006423111"
+      }
     },
     "207940": {
       "as_of": "2026-12-11",
       "close": 1447000.0,
+      "previous_close": 1460000.0,
       "change_pct": -0.89,
-      "currency": "KRW"
+      "currency": "KRW",
+      "headline": {
+        "date": "2026-12-10",
+        "title": "삼성바이오로직스 주가 1년 새 15.6% 하락…목표가 ‘하향’ [주가동향...",
+        "source": "조세일보",
+        "url": "https://n.news.naver.com/mnews/article/123/0002395823"
+      }
     },
     "NEE": {
       "as_of": "2026-12-11",
       "close": 80.04,
+      "previous_close": 82.43,
       "change_pct": -2.9,
       "currency": "USD"
     },
     "010120": {
       "as_of": "2026-12-11",
       "close": 142900.0,
+      "previous_close": 153500.0,
       "change_pct": -6.91,
-      "currency": "KRW",
-      "headline": {
-        "date": "2026-12-11",
-        "title": "엘에스일렉트릭 주식회사 주주명부폐쇄기간 또는 기준일 설정",
-        "source": "공시",
-        "url": "https://m.stock.naver.com/domestic/stock/010120/disclosure/223067268"
-      }
+      "currency": "KRW"
     },
     "439090": {
       "as_of": "2026-12-11",
       "close": 17690.0,
+      "previous_close": 17010.0,
       "change_pct": 4.0,
-      "currency": "KRW",
-      "headline": {
-        "date": "2026-12-11",
-        "title": "(주)마녀공장 주주명부폐쇄기간 또는 기준일 설정",
-        "source": "공시",
-        "url": "https://m.stock.naver.com/domestic/stock/439090/disclosure/223418598"
-      }
+      "currency": "KRW"
     },
     "012330": {
       "as_of": "2026-12-11",
       "close": 374000.0,
+      "previous_close": 382000.0,
       "change_pct": -2.09,
-      "currency": "KRW"
+      "currency": "KRW",
+      "headline": {
+        "date": "2026-12-10",
+        "title": "전기차부품 적자탈출 기대…현대모비스, 달리나 [한국주식 원포인트 ...",
+        "source": "매일경제",
+        "url": "https://n.news.naver.com/mnews/article/009/0005776142"
+      }
     },
     "LRCX": {
       "as_of": "2026-12-11",
       "close": 182.15,
+      "previous_close": 177.87,
       "change_pct": 2.41,
       "currency": "USD"
     },
     "006360": {
       "as_of": "2026-12-11",
       "close": 30300.0,
+      "previous_close": 32600.0,
       "change_pct": -7.06,
       "currency": "KRW",
       "headline": {
@@ -117,36 +136,35 @@
     "BBY": {
       "as_of": "2026-12-11",
       "close": 97.54,
+      "previous_close": 99.23,
       "change_pct": -1.7,
-      "currency": "USD",
-      "headline": {
-        "date": "2026-12-11",
-        "title": "주요 사항 보고서 제출 (8-K)",
-        "source": "SEC 공시",
-        "url": "https://finance.yahoo.com/sec-filing/BBY/0000764478-26-000052_764478"
-      }
+      "currency": "USD"
     },
     "TOL": {
       "as_of": "2026-12-11",
       "close": 137.76,
+      "previous_close": 138.51,
       "change_pct": -0.54,
       "currency": "USD"
     },
     "DUOL": {
       "as_of": "2026-12-11",
       "close": 166.38,
+      "previous_close": 157.59,
       "change_pct": 5.58,
       "currency": "USD"
     },
     "FSLR": {
       "as_of": "2026-12-11",
       "close": 144.56,
+      "previous_close": 140.74,
       "change_pct": 2.71,
       "currency": "USD"
     },
     "222800": {
       "as_of": "2026-12-11",
       "close": 97400.0,
+      "previous_close": 106000.0,
       "change_pct": -8.11,
       "currency": "KRW",
       "headline": {
@@ -159,90 +177,98 @@
     "PANW": {
       "as_of": "2026-12-11",
       "close": 439.82,
+      "previous_close": 439.12,
       "change_pct": 0.16,
       "currency": "USD"
     },
     "VCEL": {
       "as_of": "2026-12-11",
       "close": 61.55,
+      "previous_close": 59.52,
       "change_pct": 3.41,
       "currency": "USD"
     },
     "WKC": {
       "as_of": "2026-12-11",
       "close": 35.16,
+      "previous_close": 35.43,
       "change_pct": -0.76,
       "currency": "USD"
     },
     "011200": {
       "as_of": "2026-12-11",
       "close": 23800.0,
+      "previous_close": 24750.0,
       "change_pct": -3.84,
       "currency": "KRW"
     },
     "489790": {
       "as_of": "2026-12-11",
       "close": 43850.0,
+      "previous_close": 47750.0,
       "change_pct": -8.17,
       "currency": "KRW"
     },
     "MRNA": {
       "as_of": "2026-12-11",
       "close": 235.11,
+      "previous_close": 238.7,
       "change_pct": -1.5,
       "currency": "USD"
     },
     "MU": {
       "as_of": "2026-12-11",
       "close": 756.75,
+      "previous_close": 709.77,
       "change_pct": 6.62,
       "currency": "USD"
     },
     "BE": {
       "as_of": "2026-12-11",
       "close": 175.94,
+      "previous_close": 180.31,
       "change_pct": -2.42,
       "currency": "USD"
     },
     "LLY": {
       "as_of": "2026-12-11",
       "close": 1374.86,
+      "previous_close": 1369.98,
       "change_pct": 0.36,
       "currency": "USD"
     },
     "WM": {
       "as_of": "2026-12-11",
       "close": 240.53,
+      "previous_close": 242.45,
       "change_pct": -0.79,
       "currency": "USD"
     },
     "ONDS": {
       "as_of": "2026-12-11",
       "close": 4.0,
+      "previous_close": 4.11,
       "change_pct": -2.68,
       "currency": "USD"
     },
     "SNOW": {
       "as_of": "2026-12-11",
       "close": 265.0,
+      "previous_close": 279.39,
       "change_pct": -5.15,
       "currency": "USD"
     },
     "010950": {
       "as_of": "2026-12-11",
       "close": 99100.0,
+      "previous_close": 103300.0,
       "change_pct": -4.07,
-      "currency": "KRW",
-      "headline": {
-        "date": "2026-12-11",
-        "title": "S-Oil(주) 단일판매ㆍ공급계약체결",
-        "source": "공시",
-        "url": "https://m.stock.naver.com/domestic/stock/010950/disclosure/223197751"
-      }
+      "currency": "KRW"
     },
     "035720": {
       "as_of": "2026-12-11",
       "close": 30350.0,
+      "previous_close": 32000.0,
       "change_pct": -5.16,
       "currency": "KRW",
       "headline": {
@@ -255,42 +281,49 @@
     "001450": {
       "as_of": "2026-12-11",
       "close": 36750.0,
+      "previous_close": 38950.0,
       "change_pct": -5.65,
       "currency": "KRW"
     },
     "FTNT": {
       "as_of": "2026-12-11",
       "close": 173.11,
+      "previous_close": 171.39,
       "change_pct": 1.0,
       "currency": "USD"
     },
     "PCG": {
       "as_of": "2026-12-11",
       "close": 13.59,
+      "previous_close": 14.0,
       "change_pct": -2.93,
       "currency": "USD"
     },
     "COIN": {
       "as_of": "2026-12-11",
       "close": 97.53,
+      "previous_close": 100.59,
       "change_pct": -3.04,
       "currency": "USD"
     },
     "353200": {
       "as_of": "2026-12-11",
       "close": 84600.0,
+      "previous_close": 90000.0,
       "change_pct": -6.0,
       "currency": "KRW"
     },
     "PLTR": {
       "as_of": "2026-12-11",
       "close": 179.83,
+      "previous_close": 180.87,
       "change_pct": -0.57,
       "currency": "USD"
     },
     "139480": {
       "as_of": "2026-12-11",
       "close": 73300.0,
+      "previous_close": 74900.0,
       "change_pct": -2.14,
       "currency": "KRW",
       "headline": {
@@ -303,18 +336,33 @@
     "004170": {
       "as_of": "2026-12-11",
       "close": 249500.0,
+      "previous_close": 260000.0,
       "change_pct": -4.04,
-      "currency": "KRW"
+      "currency": "KRW",
+      "headline": {
+        "date": "2026-12-10",
+        "title": "이마트, 1조원 규모 부동산 지분 인수…신세계그룹 자산 재편",
+        "source": "디지털데일리",
+        "url": "https://n.news.naver.com/mnews/article/138/0002251724"
+      }
     },
     "011070": {
       "as_of": "2026-12-11",
       "close": 317000.0,
+      "previous_close": 332500.0,
       "change_pct": -4.66,
-      "currency": "KRW"
+      "currency": "KRW",
+      "headline": {
+        "date": "2026-12-10",
+        "title": "[특징주] 반도체 강세에 기판주 상승…LG이노텍 8.1%↑(종합)",
+        "source": "연합뉴스",
+        "url": "https://n.news.naver.com/mnews/article/001/0016492056"
+      }
     },
     "009150": {
       "as_of": "2026-12-11",
       "close": 895000.0,
+      "previous_close": 975000.0,
       "change_pct": -8.21,
       "currency": "KRW",
       "headline": {
@@ -327,132 +375,147 @@
     "KO": {
       "as_of": "2026-12-11",
       "close": 94.18,
+      "previous_close": 95.18,
       "change_pct": -1.05,
       "currency": "USD"
     },
     "WMT": {
       "as_of": "2026-12-11",
       "close": 124.17,
+      "previous_close": 124.62,
       "change_pct": -0.36,
       "currency": "USD"
     },
     "MS": {
       "as_of": "2026-12-11",
       "close": 162.16,
+      "previous_close": 162.37,
       "change_pct": -0.13,
       "currency": "USD"
     },
     "BAC": {
       "as_of": "2026-12-11",
       "close": 45.33,
+      "previous_close": 45.32,
       "change_pct": 0.02,
       "currency": "USD"
     },
     "ARM": {
       "as_of": "2026-12-11",
       "close": 156.95,
+      "previous_close": 152.12,
       "change_pct": 3.18,
       "currency": "USD"
     },
     "AMAT": {
       "as_of": "2026-12-11",
       "close": 309.87,
+      "previous_close": 296.9,
       "change_pct": 4.37,
       "currency": "USD"
     },
     "240810": {
       "as_of": "2026-12-11",
       "close": 67700.0,
+      "previous_close": 70900.0,
       "change_pct": -4.51,
       "currency": "KRW"
     },
     "237690": {
       "as_of": "2026-12-11",
       "close": 81400.0,
+      "previous_close": 82700.0,
       "change_pct": -1.57,
       "currency": "KRW"
     },
     "005290": {
       "as_of": "2026-12-11",
       "close": 33000.0,
+      "previous_close": 35900.0,
       "change_pct": -8.08,
-      "currency": "KRW",
-      "headline": {
-        "date": "2026-12-11",
-        "title": "(주)동진쎄미켐 주식선물 2단계 가격제한폭 확대요건 도달(하락)",
-        "source": "공시",
-        "url": "https://m.stock.naver.com/domestic/stock/005290/disclosure/223395334"
-      }
+      "currency": "KRW"
     },
     "028260": {
       "as_of": "2026-12-11",
       "close": 296500.0,
+      "previous_close": 311000.0,
       "change_pct": -4.66,
       "currency": "KRW"
     },
     "298040": {
       "as_of": "2026-12-11",
       "close": 2080000.0,
+      "previous_close": 2219000.0,
       "change_pct": -6.26,
       "currency": "KRW"
     },
     "CVS": {
       "as_of": "2026-12-11",
       "close": 80.16,
+      "previous_close": 82.05,
       "change_pct": -2.3,
       "currency": "USD"
     },
     "ONON": {
       "as_of": "2026-12-11",
       "close": 29.46,
+      "previous_close": 29.56,
       "change_pct": -0.34,
       "currency": "USD"
     },
     "MRK": {
       "as_of": "2026-12-11",
       "close": 139.17,
+      "previous_close": 139.48,
       "change_pct": -0.22,
       "currency": "USD"
     },
     "CRSP": {
       "as_of": "2026-12-11",
       "close": 42.98,
+      "previous_close": 44.62,
       "change_pct": -3.68,
       "currency": "USD"
     },
     "DLB": {
       "as_of": "2026-12-11",
       "close": 54.97,
+      "previous_close": 55.53,
       "change_pct": -1.01,
       "currency": "USD"
     },
     "090460": {
       "as_of": "2026-12-11",
       "close": 16080.0,
+      "previous_close": 16320.0,
       "change_pct": -1.47,
       "currency": "KRW"
     },
     "ISRG": {
       "as_of": "2026-12-11",
       "close": 402.67,
+      "previous_close": 395.64,
       "change_pct": 1.78,
       "currency": "USD"
     },
     "095610": {
       "as_of": "2026-12-11",
       "close": 84300.0,
+      "previous_close": 90300.0,
       "change_pct": -6.64,
       "currency": "KRW"
     },
     "FROG": {
       "as_of": "2026-12-11",
       "close": 103.68,
+      "previous_close": 106.75,
       "change_pct": -2.88,
       "currency": "USD"
     },
     "241710": {
       "as_of": "2026-12-11",
       "close": 116800.0,
+      "previous_close": 118700.0,
       "change_pct": -1.6,
       "currency": "KRW",
       "headline": {
@@ -465,42 +528,53 @@
     "096530": {
       "as_of": "2026-12-11",
       "close": 25150.0,
+      "previous_close": 25900.0,
       "change_pct": -2.9,
       "currency": "KRW"
     },
     "257720": {
       "as_of": "2026-12-11",
       "close": 28550.0,
+      "previous_close": 28850.0,
       "change_pct": -1.04,
-      "currency": "KRW"
+      "currency": "KRW",
+      "headline": {
+        "date": "2026-12-09",
+        "title": "'K뷰티 수출 숨은 주역' 실리콘투, '8억불 수출의 탑' 수상",
+        "source": "아시아경제",
+        "url": "https://n.news.naver.com/mnews/article/277/0005853767"
+      }
     },
     "SHOP": {
       "as_of": "2026-12-11",
       "close": 161.28,
+      "previous_close": 146.2,
       "change_pct": 10.31,
       "currency": "USD"
     },
     "SCHW": {
       "as_of": "2026-12-11",
       "close": 90.36,
+      "previous_close": 92.46,
       "change_pct": -2.27,
       "currency": "USD"
     },
     "483650": {
       "as_of": "2026-12-11",
       "close": 141000.0,
+      "previous_close": 133600.0,
       "change_pct": 5.54,
       "currency": "KRW",
       "headline": {
         "date": "2026-12-11",
-        "title": "(주)달바글로벌 주식선물 2단계 가격제한폭 확대요건 도달(상승)",
-        "source": "공시",
-        "url": "https://m.stock.naver.com/domestic/stock/483650/disclosure/223018442"
+        "title": "“영업이익 73% 증가 예상, PER은 10배에 그쳐… 달바글로벌 저평가”",
+        "source": "주간동아",
+        "url": "https://n.news.naver.com/mnews/article/037/0000039298"
       }
     }
   },
   "errors": {},
   "news_errors": [],
-  "requested": 1,
-  "request_id": "dalba-20261212-retry"
+  "requested": 14,
+  "request_id": "news-only-20261212"
 }

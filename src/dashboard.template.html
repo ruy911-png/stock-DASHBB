@@ -40,6 +40,12 @@
   #__study_peek_body hr { border: none; border-top: 1px solid #E6E6EE; margin: 14px 0; }
   #__study_peek_body code { background: #F3F3F8; padding: 1px 4px; border-radius: 4px; font-size: 12px; }
   #__study_peek_body ul, #__study_peek_body ol { padding-left: 18px; margin: 8px 0; }
+  .market-record {display:flex; align-items:center; gap:16px;}
+  @media (max-width:540px) {
+    .market-record {display:grid; grid-template-columns:1fr auto auto; gap:8px;}
+    .market-record > div:nth-child(2) {display:none;}
+    .market-record > div:nth-child(3) {grid-row:2; grid-column:1/-1;}
+  }
   .stock-line {border-bottom:1px solid #ECECF2; padding:13px 14px;}
   .stock-core, .stock-actions, .stock-tools {display:flex; align-items:center; gap:10px;}
   .stock-core button, .stock-actions button, .stock-tools button {cursor:pointer; font:inherit; background:none; color:inherit; border:0; padding:0;}
@@ -49,7 +55,7 @@
   .stock-note {display:flex; gap:4px; font-size:14px; font-weight:500; color:#626579; margin-top:5px; line-height:1.45;}
   .stock-name {cursor:pointer; display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden;}
   .stock-news:hover {text-decoration:underline;}
-  .stock-news {min-width:0; text-decoration:none; display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden; color:inherit;}
+  .stock-news, .stock-move {min-width:0; text-decoration:none; display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden; color:inherit;}
   .stock-core .stock-quote {text-align:right; font-variant-numeric:tabular-nums; flex-shrink:0; min-height:42px;}
   .stock-quote .stock-pct {display:inline-block; padding:2px 6px; border-radius:6px; font-size:13px; font-weight:750; margin:3px 0;}
   .stock-asof {color:#686B7E; font-size:11.5px;}
@@ -106,7 +112,7 @@
       </sc-for>
     </div>
     <div style="margin-top:28px; border-top:1px solid #E3E3EF; padding-top:16px; flex-shrink:0;">
-      <div onclick="{{ toggleSettings }}" style="display:flex; align-items:center; gap:10px; height:42px; box-sizing:border-box; padding:{{ navPad }}; cursor:pointer; font-size:{{ navFont }}; font-weight:500; letter-spacing:-.3px; white-space:nowrap; color:#292939;">
+      <div onclick="{{ toggleSettings }}" style="display:flex; align-items:center; gap:10px; height:42px; box-sizing:border-box; padding:{{ navPad }}; cursor:pointer; font-size:{{ navFont }}; font-weight:700; letter-spacing:-.3px; white-space:nowrap; color:#292939;">
         <div style="width:{{ navIconBox }}; height:{{ navIconBox }}; background-image:url('{{ settingsIcon }}'); background-size:contain;"></div><span>설정</span>
       </div>
       <sc-if value="{{ settingsOpen }}" hint-placeholder-val="{{ false }}">
@@ -135,7 +141,7 @@
       <div data-screen-label="홈">
         <div style="display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:24px; flex-wrap:wrap; gap:6px 16px;">
           <div>
-            <div style="font-size:28px; font-weight:800; letter-spacing:-.6px; white-space:nowrap; margin-left:{{ homeTitleOffset }};">한눈에 보기</div>
+            <div style="font-size:28px; font-weight:800; letter-spacing:-.6px; white-space:nowrap; margin-left:{{ pageTitleOffset }};">한눈에 보기</div>
           </div>
 
         </div>
@@ -146,11 +152,11 @@
             <div style="font-size:18px; font-weight:800; letter-spacing:-.3px;">시황 요약</div>
             <div onclick="{{ goMarket }}" style="font-size:13px; font-weight:700; color:#6B62F0; cursor:pointer;">시황분석 ›</div>
           </div>
-          <div style="display:grid; grid-template-columns:{{ homeColumns }}; grid-auto-rows:1fr; gap:12px;">
+          <div style="display:grid; grid-template-columns:{{ indexColumns }}; grid-auto-rows:1fr; gap:12px;">
             <sc-for list="{{ homeIndices }}" as="i" hint-placeholder-count="8">
-              <div data-home-card="true" onclick="{{ goMarket }}" style="min-width:0; background:#fff; border-radius:16px; box-shadow:0 4px 14px rgba(55,45,115,.07); border:1px solid #EAE9F8; padding:{{ homeCardPad }}; cursor:pointer;">
+              <div data-home-card="true" onclick="{{ goMarket }}" style="min-width:0; background:#fff; border-radius:16px; box-shadow:0 4px 14px rgba(55,45,115,.07); border:1px solid #EAE9F8; padding:{{ indexCardPad }}; cursor:pointer;">
                 <div style="font-size:13px; font-weight:700; color:#73758B;">{{ i.name }}</div>
-                <div style="font-size:{{ homeNumber }}; font-weight:800; letter-spacing:-.5px; margin-top:8px;">{{ i.value }}</div>
+                <div style="font-size:{{ indexNumber }}; font-weight:800; letter-spacing:-.5px; margin-top:8px;">{{ i.value }}</div>
                 <div style="font-size:14px; font-weight:750; color:{{ i.col }}; margin-top:5px;">{{ i.change }}</div>
               </div>
             </sc-for>
@@ -220,8 +226,8 @@
         </sc-if>
         <div style="display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:18px; flex-wrap:wrap; row-gap:12px; column-gap:16px;">
           <div>
-            <div style="font-size:28px; font-weight:800; letter-spacing:-.6px; margin-left:{{ homeTitleOffset }}; white-space:nowrap;">종목분석 모음</div>
-            <div style="font-size:13px; margin-left:{{ homeTitleOffset }}; color:#76768A; margin-top:5px;">{{ aiCountText }}</div>
+            <div style="font-size:28px; font-weight:800; letter-spacing:-.6px; margin-left:{{ pageTitleOffset }}; white-space:nowrap;">종목분석 모음</div>
+            <div style="font-size:13px; margin-left:{{ pageTitleOffset }}; color:#76768A; margin-top:5px;">{{ aiCountText }}</div>
           </div>
           <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:flex-end;">
             <div onclick="{{ onGhTokenChipAi }}" title="⚡ 버튼용 GitHub 토큰 — 이 브라우저에만 저장. 누르면 확인·입력·지우기" style="font-size:12px; font-weight:700; color:#9A9AAC; cursor:pointer; white-space:nowrap;">{{ ghTokenChip }}</div>
@@ -326,8 +332,11 @@
                   <sc-if value="{{ a.quoteDay }}" hint-placeholder-val="{{ false }}">
                     <div class="stock-note">
                       <span style="flex-shrink:0;">{{ a.quoteDay }}</span>
+                      <sc-if value="{{ a.quoteMove }}" hint-placeholder-val="{{ false }}">
+                        <span class="stock-move">· {{ a.quoteMove }}</span>
+                      </sc-if>
                       <sc-if value="{{ a.newsTitle }}" hint-placeholder-val="{{ false }}">
-                        <a class="stock-news" href="{{ a.newsUrl }}" title="{{ a.newsTip }}" target="_blank" rel="noopener noreferrer">· {{ a.newsTitle }}</a>
+                        <a class="stock-news" href="{{ a.newsUrl }}" title="{{ a.newsTip }}" target="_blank" rel="noopener noreferrer">· {{ a.newsDate }}{{ a.newsTitle }}</a>
                       </sc-if>
                     </div>
                   </sc-if>
@@ -939,8 +948,8 @@
       <div data-screen-label="시황분석">
         <div style="display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:18px; flex-wrap:wrap; row-gap:12px; column-gap:16px;">
           <div>
-            <div style="font-size:28px; font-weight:800; letter-spacing:-.6px; white-space:nowrap;">시황분석</div>
-            <div style="font-size:13px; color:#8C8C9E; margin-top:5px;">{{ marketDateLabel }} · 국장·미장 각각 정규장 마감 기준</div>
+            <div style="font-size:28px; font-weight:800; letter-spacing:-.6px; white-space:nowrap; margin-left:{{ pageTitleOffset }};">시황분석</div>
+            <div style="font-size:13px; color:#6D7085; margin-top:5px; line-height:1.5; word-break:keep-all;">{{ marketDateLabel }} · 국장·미장 각각 정규장 마감 기준</div>
           </div>
           <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:flex-end;">
             <sc-if value="{{ marketSaved }}" hint-placeholder-val="{{ false }}">
@@ -968,22 +977,22 @@
           </div>
         </sc-if>
 
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:16px;">
+        <div style="display:grid; grid-template-columns:{{ indexColumns }}; grid-auto-rows:1fr; gap:12px;">
           <sc-for list="{{ indices }}" as="i" hint-placeholder-count="8">
-            <div onclick="{{ i.onEdit }}" style="background:#fff; border-radius:20px; box-shadow:0 6px 22px rgba(40,40,90,.05); border:1px solid #EFEFF5; padding:18px 20px; cursor:pointer;">
-              <div style="font-size:13px; font-weight:700; color:#8C8C9E;">{{ i.name }}</div>
-              <div style="font-size:24px; font-weight:800; letter-spacing:-.6px; margin-top:8px;">{{ i.value }}</div>
-              <div style="font-size:13px; font-weight:800; color:{{ i.col }}; margin-top:4px;">{{ i.change }}</div>
-              <div style="font-size:10.5px; color:#C4C4D2; margin-top:6px;">✏️ 탭하여 수정</div>
+            <div data-market-card="true" onclick="{{ i.onEdit }}" title="지표 값 수정" style="min-width:0; background:#fff; border-radius:16px; box-shadow:0 4px 14px rgba(55,45,115,.07); border:1px solid #EAE9F8; padding:{{ indexCardPad }}; cursor:pointer;">
+              <div style="font-size:13px; font-weight:700; color:#73758B;">{{ i.name }}</div>
+              <div style="font-size:{{ indexNumber }}; font-weight:800; letter-spacing:-.5px; margin-top:8px;">{{ i.value }}</div>
+              <div style="font-size:14px; font-weight:750; color:{{ i.col }}; margin-top:5px;">{{ i.change }}</div>
             </div>
           </sc-for>
         </div>
 
+        <div style="margin-top:8px; font-size:12px; color:#686A81;">지표를 누르면 값을 수정할 수 있어요.</div>
         <div style="margin-top:18px;">
           <div style="background:#fff; border-radius:22px; box-shadow:0 6px 22px rgba(40,40,90,.05); border:1px solid #EFEFF5; padding:22px;">
             <div style="font-size:15px; font-weight:800; letter-spacing:-.2px;">투자자 수급 (코스피)</div>
             <div style="font-size:11.5px; color:#A0A0B0; margin-top:3px;">순매수 (억원)</div>
-            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:24px; margin-top:18px;">
+            <div style="display:grid; grid-template-columns:{{ flowColumns }}; gap:18px; margin-top:18px;">
               <sc-for list="{{ flows }}" as="f" hint-placeholder-count="3">
                 <div onclick="{{ f.onEdit }}" style="cursor:pointer;">
                   <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:7px;">
@@ -1014,12 +1023,12 @@
           <sc-if value="{{ marketHasHistory }}" hint-placeholder-val="{{ false }}">
           <div style="display:flex; flex-direction:column; gap:10px;">
             <sc-for list="{{ marketList }}" as="m" hint-placeholder-count="3">
-              <div onclick="{{ m.onClick }}" style="display:flex; align-items:center; gap:16px; background:{{ m.bg }}; border:1.5px solid {{ m.border }}; border-radius:16px; padding:15px 18px; cursor:pointer;">
+              <div class="market-record" onclick="{{ m.onClick }}" style="background:{{ m.bg }}; border:1.5px solid {{ m.border }}; border-radius:16px; padding:15px 18px; cursor:pointer;">
                 <div style="width:54px; flex-shrink:0; text-align:center;">
                   <div style="font-size:16px; font-weight:800; letter-spacing:-.3px;">{{ m.date }}</div>
                 </div>
                 <div style="width:1px; height:30px; background:#E8E8EF; flex-shrink:0;"></div>
-                <div style="flex:1; min-width:0; font-size:13.5px; color:#56566A; line-height:1.5; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ m.summary }}</div>
+                <div style="flex:1; min-width:0; font-size:13.5px; color:#56566A; line-height:1.5; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">{{ m.summary }}</div>
                 <div style="font-size:13.5px; font-weight:800; color:{{ m.kospiCol }}; flex-shrink:0; white-space:nowrap;">{{ m.kospi }}</div>
                 <div onclick="{{ m.onDel }}" style="font-size:13px; color:#C4C4D2; flex-shrink:0; cursor:pointer; padding:2px 4px;">✕</div>
               </div>
@@ -1951,6 +1960,18 @@ class Component extends DCLogic {
     return null;
   }
 
+  quoteMovement(item) {
+    const hasPrevious = Number.isFinite(item.previous_close) && item.previous_close > 0;
+    // Older snapshots only have the percentage. Keep it instead of inferring a price.
+    const change = hasPrevious ? Number((item.close - item.previous_close).toFixed(4)) : item.change_pct;
+    if (!change) return '전일 대비 보합';
+    const amount = Math.abs(change);
+    const digits = amount < 0.01 ? 4 : 2;
+    const label = !hasPrevious ? amount.toFixed(2) + '%' :
+      item.currency === 'USD' ? '$' + amount.toFixed(digits) : amount.toLocaleString('ko-KR') + '원';
+    return '전일 대비 ' + label + (change > 0 ? ' 상승' : ' 하락');
+  }
+
   quoteView(code) {
     const item = this.state.quotes?.[code];
     if (!item || !Number.isFinite(item.close) || item.close <= 0 || !Number.isFinite(item.change_pct)) {
@@ -1958,14 +1979,19 @@ class Component extends DCLogic {
     }
     const pct = item.change_pct;
     const story = item.headline;
-    const linked = story?.date === item.as_of && story?.title &&
-      /^https:\/\/(n\.news\.naver\.com\/mnews\/article\/|m\.stock\.naver\.com\/domestic\/stock\/|finance\.yahoo\.com\/sec-filing\/)/.test(story.url);
+    // Both dates are exchange-local calendar dates. Parse as UTC to avoid DST offsets.
+    const age = (Date.parse(item.as_of) - Date.parse(story?.date)) / 86400000;
+    const linked = [0,1,2].includes(age) && story?.title &&
+      !story.title.includes('공시') && !story.source?.includes('공시') &&
+      /^https:\/\/n\.news\.naver\.com\/mnews\/article\/[0-9]{3}\/[0-9]{10}$/.test(story.url);
     return {
       quotePrice: item.currency === 'USD' ? '$' + item.close.toFixed(2) : item.close.toLocaleString('ko-KR') + '원',
       quoteDay: item.as_of.slice(5).replace('-', '/') + ' 마감',
+      quoteMove: linked ? '' : this.quoteMovement(item),
       newsTitle: linked ? story.title : '',
+      newsDate: linked && age > 0 ? story.date.slice(5).replace('-', '/') + ' 뉴스 ' : '',
       newsUrl: linked ? story.url : '',
-      newsTip: linked ? story.source + ' · ' + story.title : '',
+      newsTip: linked ? story.date + ' · ' + story.source + ' · ' + story.title : '',
       quotePct: (pct > 0 ? '+' : '') + pct.toFixed(2) + '%',
       quoteColor: pct > 0 ? '#C8374E' : pct < 0 ? '#235FC3' : '#67687A',
       quoteBg: pct > 0 ? '#FFEEF1' : pct < 0 ? '#EBF3FF' : '#F3F3F8',
@@ -3917,7 +3943,7 @@ SEPA + Trend + VCP + Pivot + Extension + Stop + **R/R ≥ 2** 모두 통과.
         bg: active ? '#EEE9FF' : 'transparent',
         accent: active ? 'inset 4px 0 #7243F0' : 'none',
         col: active ? '#6035DC' : '#292939',
-        weight: active ? '700' : '500',
+        weight: active ? '800' : '700',
         onClick: () => this.go(n.key),
       };
     });
@@ -3958,10 +3984,10 @@ SEPA + Trend + VCP + Pivot + Extension + Stop + **R/R ≥ 2** 모두 통과.
     });
     const homeIndices = indices;
     // Keep the menu toggle clear of the title while freeing space for three quotes.
-    const homeGutter = Math.min(40, Math.max(16, Math.round((mainContentWidth - 400) / 10)));
-    const homeWidth = Math.min(mainContentWidth, 1180) - 2 * homeGutter;
-    const homeCols = homeWidth >= 420 ? 3 : homeWidth >= 280 ? 2 : 1;
-    const cardWidth = (homeWidth - 12 * (homeCols - 1)) / homeCols;
+    const dashboardGutter = Math.min(40, Math.max(16, Math.round((mainContentWidth - 400) / 10)));
+    const dashboardWidth = Math.min(mainContentWidth, 1180) - 2 * dashboardGutter;
+    const indexCols = dashboardWidth >= 420 ? 3 : dashboardWidth >= 280 ? 2 : 1;
+    const cardWidth = (dashboardWidth - 12 * (indexCols - 1)) / indexCols;
     const cardInset = Math.min(20, Math.max(10, Math.floor((cardWidth - 116) / 2)));
     // amount=null = 미확인(네이버 브리핑에 수급 카드가 없던 날, 2026-11-22) → 회색 '미확인', 막대 없음
     const flowKnown = f => f.amount !== null && f.amount !== undefined && f.amount !== '' && Number.isFinite(Number(f.amount));
@@ -4178,10 +4204,11 @@ SEPA + Trend + VCP + Pivot + Extension + Stop + **R/R ≥ 2** 모두 통과.
       goNews: () => this.go('news'),
       navItems,
       navFont: '15.5px',
-      homeTitleOffset: Math.max(0, (sidebarW ? 24 : 44) - homeGutter) + 'px',
-      homeColumns: 'repeat(' + homeCols + ', minmax(0,1fr))',
-      homeCardPad: '18px ' + cardInset + 'px',
-      homeNumber: Math.min(26, Math.max(22, Math.floor((cardWidth - cardInset * 2 - 4) / 4.8))) + 'px',
+      pageTitleOffset: Math.max(0, (sidebarW ? 24 : 44) - dashboardGutter) + 'px',
+      flowColumns: indexCols === 3 ? 'repeat(3, minmax(0,1fr))' : '1fr',
+      indexColumns: 'repeat(' + indexCols + ', minmax(0,1fr))',
+      indexCardPad: '18px ' + cardInset + 'px',
+      indexNumber: Math.min(26, Math.max(22, Math.floor((cardWidth - cardInset * 2 - 4) / 4.8))) + 'px',
       settingsIcon: lineIcon('settings'),
       settingsOpen: !!this.state.settingsOpen,
       noSaved: !(this.state.analyses || this.state.trades),
@@ -4190,8 +4217,8 @@ SEPA + Trend + VCP + Pivot + Extension + Stop + **R/R ≥ 2** 모두 통과.
       navPad: '0 12px',
       logoTitleSize: this.state.isTouch ? '17px' : '15.5px',
       logoSubSize: this.state.isTouch ? '12px' : '11px',
-      // Preserve the original list width (220px sidebar + two 40px gutters).
-      pageGutter: ((tab === 'home' || tab === 'ai') ? homeGutter : !sidebarW ? 40 : (300 - sidebarW) / 2) + 'px',
+      // Keep the other pages at their original content width.
+      pageGutter: (['home','market','ai'].includes(tab) ? dashboardGutter : !sidebarW ? 40 : (300 - sidebarW) / 2) + 'px',
       sidebarWidth: sidebarW + 'px',
       sidebarPad: this.sidebarShown() ? '22px 14px' : '20px 0px',
       sidebarToggleLeft: sidebarW ? (sidebarW - 12) + 'px' : '10px',
