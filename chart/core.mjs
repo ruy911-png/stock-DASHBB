@@ -20,7 +20,7 @@ export function report(value) {
   const fields = Object.keys(labels)
   if (!value || Object.keys(value).length !== fields.length ||
       fields.some(k => !(k !== 'summary' && value[k] === null) &&
-        !(typeof value[k] === 'string' && value[k].trim() && value[k].length <= 400))) {
+        !(typeof value[k] === 'string' && value[k].trim() && value[k].length <= 400 && !/data:image\//i.test(value[k])))) {
     throw Error('차트나 결과를 확인할 수 없어요. 가격 축과 봉이 선명한 차트로 다시 시도해 주세요.')
   }
   return value
@@ -30,7 +30,7 @@ export function historyOf(json) {
   try {
     return JSON.parse(json).flatMap(row => {
       try {
-        return Number.isFinite(row.at) ? [{at:row.at, report:report(row.report)}] : []
+        return Number.isSafeInteger(row.at) && row.at >= 0 && row.at <= 8640000000000000 ? [{at:row.at, report:report(row.report)}] : []
       } catch { return [] }
     }).slice(0,20)
   } catch { return [] }
