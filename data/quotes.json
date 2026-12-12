@@ -38,7 +38,8 @@
         "title": "美 증시, 반도체주 반등에 나스닥 1.1%↑…엔비디아 'AI 반도체 임대'...",
         "source": "디지털데일리",
         "url": "https://n.news.naver.com/mnews/article/138/0002251874"
-      }
+      },
+      "exchange": "NASDAQ"
     },
     "AMD": {
       "as_of": "2026-12-11",
@@ -51,7 +52,8 @@
         "title": "중동 ‘AI 특수’ 잡아라… 두바이서 수주전 나선 엔비디아·AMD·인텔",
         "source": "조선비즈",
         "url": "https://n.news.naver.com/mnews/article/366/0001210625"
-      }
+      },
+      "exchange": "NASDAQ"
     },
     "GOOGL": {
       "as_of": "2026-12-11",
@@ -64,7 +66,8 @@
         "title": "이메일 계정 가진 ‘AI 직원’ 등장…구글, 제미나이 에이전트 출시",
         "source": "이데일리",
         "url": "https://n.news.naver.com/mnews/article/018/0006423111"
-      }
+      },
+      "exchange": "NASDAQ"
     },
     "207940": {
       "as_of": "2026-12-11",
@@ -84,7 +87,8 @@
       "close": 80.04,
       "previous_close": 82.43,
       "change_pct": -2.9,
-      "currency": "USD"
+      "currency": "USD",
+      "exchange": "NYSE"
     },
     "010120": {
       "as_of": "2026-12-11",
@@ -118,7 +122,8 @@
       "close": 182.15,
       "previous_close": 177.87,
       "change_pct": 2.41,
-      "currency": "USD"
+      "currency": "USD",
+      "exchange": "NASDAQ"
     },
     "006360": {
       "as_of": "2026-12-11",
@@ -138,28 +143,32 @@
       "close": 97.54,
       "previous_close": 99.23,
       "change_pct": -1.7,
-      "currency": "USD"
+      "currency": "USD",
+      "exchange": "NYSE"
     },
     "TOL": {
       "as_of": "2026-12-11",
       "close": 137.76,
       "previous_close": 138.51,
       "change_pct": -0.54,
-      "currency": "USD"
+      "currency": "USD",
+      "exchange": "NYSE"
     },
     "DUOL": {
       "as_of": "2026-12-11",
       "close": 166.38,
       "previous_close": 157.59,
       "change_pct": 5.58,
-      "currency": "USD"
+      "currency": "USD",
+      "exchange": "NASDAQ"
     },
     "FSLR": {
       "as_of": "2026-12-11",
       "close": 144.56,
       "previous_close": 140.74,
       "change_pct": 2.71,
-      "currency": "USD"
+      "currency": "USD",
+      "exchange": "NASDAQ"
     },
     "222800": {
       "as_of": "2026-12-11",
@@ -179,21 +188,24 @@
       "close": 439.82,
       "previous_close": 439.12,
       "change_pct": 0.16,
-      "currency": "USD"
+      "currency": "USD",
+      "exchange": "NASDAQ"
     },
     "VCEL": {
       "as_of": "2026-12-11",
       "close": 61.55,
       "previous_close": 59.52,
       "change_pct": 3.41,
-      "currency": "USD"
+      "currency": "USD",
+      "exchange": "NASDAQ"
     },
     "WKC": {
       "as_of": "2026-12-11",
       "close": 35.16,
       "previous_close": 35.43,
       "change_pct": -0.76,
-      "currency": "USD"
+      "currency": "USD",
+      "exchange": "NYSE"
     },
     "011200": {
       "as_of": "2026-12-11",
@@ -214,49 +226,56 @@
       "close": 235.11,
       "previous_close": 238.7,
       "change_pct": -1.5,
-      "currency": "USD"
+      "currency": "USD",
+      "exchange": "NASDAQ"
     },
     "MU": {
       "as_of": "2026-12-11",
       "close": 756.75,
       "previous_close": 709.77,
       "change_pct": 6.62,
-      "currency": "USD"
+      "currency": "USD",
+      "exchange": "NASDAQ"
     },
     "BE": {
       "as_of": "2026-12-11",
       "close": 175.94,
       "previous_close": 180.31,
       "change_pct": -2.42,
-      "currency": "USD"
+      "currency": "USD",
+      "exchange": "NYSE"
     },
     "LLY": {
       "as_of": "2026-12-11",
       "close": 1374.86,
       "previous_close": 1369.98,
       "change_pct": 0.36,
-      "currency": "USD"
+      "currency": "USD",
+      "exchange": "NYSE"
     },
     "WM": {
       "as_of": "2026-12-11",
       "close": 240.53,
       "previous_close": 242.45,
       "change_pct": -0.79,
-      "currency": "USD"
+      "currency": "USD",
+      "exchange": "NYSE"
     },
     "ONDS": {
       "as_of": "2026-12-11",
       "close": 4.0,
       "previous_close": 4.11,
       "change_pct": -2.68,
-      "currency": "USD"
+      "currency": "USD",
+      "exchange": "NASDAQ"
     },
     "SNOW": {
       "as_of": "2026-12-11",
       "close": 265.0,
       "previous_close": 279.39,
       "change_pct": -5.15,
-      "currency": "USD"
+      "currency": "USD",
+      "exchange": "NYSE"
     },
     "010950": {
       "as_of": "2026-12-11",
@@ -290,21 +309,24 @@
       "close": 173.11,
       "previous_close": 171.39,
       "change_pct": 1.0,
-      "currency": "USD"
+      "currency": "USD",
+      "exchange": "NASDAQ"
     },
     "PCG": {
       "as_of": "2026-12-11",
       "close": 13.59,
       "previous_close": 14.0,
       "change_pct": -2.93,
-      "currency": "USD"
+      "currency": "USD",
+      "exchange": "NYSE"
     },
     "COIN": {
       "as_of": "2026-12-11",
       "close": 97.53,
       "previous_close": 100.59,
       "change_pct": -3.04,
-      "currency": "USD"
+      "currency": "USD",
+      "exchange": "NASDAQ"
     },
     "353200": {
       "as_of": "2026-12-11",
@@ -318,7 +340,8 @@
       "close": 179.83,
       "previous_close": 180.87,
       "change_pct": -0.57,
-      "currency": "USD"
+      "currency": "USD",
+      "exchange": "NASDAQ"
     },
     "139480": {
       "as_of": "2026-12-11",
@@ -377,42 +400,48 @@
       "close": 94.18,
       "previous_close": 95.18,
       "change_pct": -1.05,
-      "currency": "USD"
+      "currency": "USD",
+      "exchange": "NYSE"
     },
     "WMT": {
       "as_of": "2026-12-11",
       "close": 124.17,
       "previous_close": 124.62,
       "change_pct": -0.36,
-      "currency": "USD"
+      "currency": "USD",
+      "exchange": "NASDAQ"
     },
     "MS": {
       "as_of": "2026-12-11",
       "close": 162.16,
       "previous_close": 162.37,
       "change_pct": -0.13,
-      "currency": "USD"
+      "currency": "USD",
+      "exchange": "NYSE"
     },
     "BAC": {
       "as_of": "2026-12-11",
       "close": 45.33,
       "previous_close": 45.32,
       "change_pct": 0.02,
-      "currency": "USD"
+      "currency": "USD",
+      "exchange": "NYSE"
     },
     "ARM": {
       "as_of": "2026-12-11",
       "close": 156.95,
       "previous_close": 152.12,
       "change_pct": 3.18,
-      "currency": "USD"
+      "currency": "USD",
+      "exchange": "NASDAQ"
     },
     "AMAT": {
       "as_of": "2026-12-11",
       "close": 309.87,
       "previous_close": 296.9,
       "change_pct": 4.37,
-      "currency": "USD"
+      "currency": "USD",
+      "exchange": "NASDAQ"
     },
     "240810": {
       "as_of": "2026-12-11",
@@ -454,35 +483,40 @@
       "close": 80.16,
       "previous_close": 82.05,
       "change_pct": -2.3,
-      "currency": "USD"
+      "currency": "USD",
+      "exchange": "NYSE"
     },
     "ONON": {
       "as_of": "2026-12-11",
       "close": 29.46,
       "previous_close": 29.56,
       "change_pct": -0.34,
-      "currency": "USD"
+      "currency": "USD",
+      "exchange": "NYSE"
     },
     "MRK": {
       "as_of": "2026-12-11",
       "close": 139.17,
       "previous_close": 139.48,
       "change_pct": -0.22,
-      "currency": "USD"
+      "currency": "USD",
+      "exchange": "NYSE"
     },
     "CRSP": {
       "as_of": "2026-12-11",
       "close": 42.98,
       "previous_close": 44.62,
       "change_pct": -3.68,
-      "currency": "USD"
+      "currency": "USD",
+      "exchange": "NASDAQ"
     },
     "DLB": {
       "as_of": "2026-12-11",
       "close": 54.97,
       "previous_close": 55.53,
       "change_pct": -1.01,
-      "currency": "USD"
+      "currency": "USD",
+      "exchange": "NYSE"
     },
     "090460": {
       "as_of": "2026-12-11",
@@ -496,7 +530,8 @@
       "close": 402.67,
       "previous_close": 395.64,
       "change_pct": 1.78,
-      "currency": "USD"
+      "currency": "USD",
+      "exchange": "NASDAQ"
     },
     "095610": {
       "as_of": "2026-12-11",
@@ -510,7 +545,8 @@
       "close": 103.68,
       "previous_close": 106.75,
       "change_pct": -2.88,
-      "currency": "USD"
+      "currency": "USD",
+      "exchange": "NASDAQ"
     },
     "241710": {
       "as_of": "2026-12-11",
@@ -550,14 +586,16 @@
       "close": 161.28,
       "previous_close": 146.2,
       "change_pct": 10.31,
-      "currency": "USD"
+      "currency": "USD",
+      "exchange": "NASDAQ"
     },
     "SCHW": {
       "as_of": "2026-12-11",
       "close": 90.36,
       "previous_close": 92.46,
       "change_pct": -2.27,
-      "currency": "USD"
+      "currency": "USD",
+      "exchange": "NYSE"
     },
     "483650": {
       "as_of": "2026-12-11",

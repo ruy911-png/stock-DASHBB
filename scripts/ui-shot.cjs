@@ -426,6 +426,13 @@ async function main() {
             assert.ok(text.includes(story.title) && tip.includes(story.date),code);
             if(story.date!==quote.as_of) assert.ok(text.includes(story.date.slice(5).replace('-','/')),code);
           }
+          for (const exchange of ['NASDAQ','NYSE']) {
+            await page.getByText(exchange,{exact:true}).first().click({timeout:3000});
+            const actual=(await rows.locator('.stock-code').allTextContents()).map(s=>s.trim());
+            assert.deepEqual(actual, stories.filter(s=>quoteData.items[s.code]?.exchange===exchange).map(s=>s.code));
+          }
+          await page.getByText('전체',{exact:true}).first().click({timeout:3000});
+          assert.equal(await rows.count(),stories.length);
           await page.getByText('선택·관리',{exact:true}).click();
           const codes = (await rows.locator('.stock-code').allTextContents()).slice(0,3).map(s=>s.trim());
           await page.getByText('선택 시세 갱신',{exact:true}).click();
