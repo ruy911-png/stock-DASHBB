@@ -38,25 +38,21 @@ server.listen(0,'127.0.0.1',async()=>{
     await page.getByText('사진 파일을 읽지 못했어요.').waitFor()
     await file.setInputFiles('.cache/chart-390.png')
     await page.locator('#preview').waitFor()
-    await page.locator('#analyze').click()
-    await page.getByText(/사진 전송이 꺼져/).waitFor()
+    assert.ok(await page.locator('#analyze').isHidden())
     await page.locator('#clear').click()
     assert.equal(await page.locator('#preview').getAttribute('src'),null)
     // Exercise the browser transport with a local runner, never contact GitHub.
     const {processChart}=await import('../../scripts/chart/runner.mjs')
-    const keys=await crypto.subtle.generateKey({name:'ECDH',namedCurve:'P-256'},true,['deriveKey'])
-    const pub=await crypto.subtle.exportKey('jwk',keys.publicKey)
-    const priv=await crypto.subtle.exportKey('jwk',keys.privateKey)
     const demo={summary:'저점이 높아져요.',support:null,resistance:null,pattern:null,indicators:null,bull:'직전 고점 돌파',bear:'직전 저점 이탈'}
-    await page.route('**/public-key.mjs',route=>route.fulfill({contentType:'text/javascript',body:'export const publicKey='+JSON.stringify(pub)}))
-    let calls=0, title, summary
+    let calls=0, title, summary, sent
     await page.route('https://api.github.com/**',async route=>{
       const request=route.request()
       if(request.method()==='POST') {
         const {inputs}=request.postDataJSON()
+        sent=inputs.payload
         calls++
         title='chart-'+inputs.id
-        summary=await processChart(inputs.payload,priv,async()=>JSON.stringify(demo))
+        summary=await processChart(inputs.payload,async()=>JSON.stringify(demo))
         return route.fulfill({status:204})
       }
       const json=request.url().includes('/runs?') ?
@@ -67,11 +63,37 @@ server.listen(0,'127.0.0.1',async()=>{
     await page.evaluate(()=>localStorage.setItem('stockking_gh_token','test-only'))
     await page.reload()
     await page.setViewportSize({width:390,height:830})
-    await file.setInputFiles('.cache/chart-390.png')
+    const fixture=await page.evaluate(()=>{
+      const c=document.createElement('canvas')
+      c.width=800; c.height=800
+      const g=c.getContext('2d')
+      g.fillStyle='red'; g.fillRect(0,0,800,800)
+      g.fillStyle='green'; g.fillRect(160,160,480,480)
+      return c.toDataURL().split(',')[1]
+    })
+    await file.setInputFiles({name:'private.png',mimeType:'image/png',buffer:Buffer.from(fixture,'base64')})
+    await page.locator('#preview').waitFor()
+    const box=await page.locator('#preview').boundingBox()
+    await page.mouse.move(box.x+box.width*.25,box.y+box.height*.25)
+    await page.mouse.down()
+    await page.mouse.move(box.x+box.width*.75,box.y+box.height*.75)
+    await page.mouse.up()
+    await page.locator('#crop').click()
+    const preview=await page.locator('#preview').getAttribute('src')
+    assert.match(preview,/^data:image\/(webp|jpeg);/)
+    assert.equal(calls,0)
+    assert.ok(await page.locator('#preview').evaluate(img=>{
+      const c=document.createElement('canvas')
+      c.width=img.naturalWidth; c.height=img.naturalHeight
+      const g=c.getContext('2d')
+      g.drawImage(img,0,0)
+      return Math.abs(c.width-400)<8 && g.getImageData(0,0,c.width,c.height).data.every((v,i)=>i%4!==0||v<20)
+    }))
     await page.locator('#analyze').click()
     await page.locator('#result article').first().waitFor({timeout:12000})
     assert.equal(await page.locator('#result article').count(),7)
     assert.equal(calls,1)
+    assert.equal(sent,preview)
     assert.ok(!(await page.evaluate(()=>JSON.stringify(localStorage))).includes('data:image'))
     await page.reload()
     await page.getByText('분석 기록',{exact:true}).click()
