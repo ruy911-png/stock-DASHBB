@@ -35,3 +35,9 @@ summary{cursor:pointer;font-weight:700}
 #warning{background:#fff5e3;color:#783d00;padding:14px;border-radius:14px}
 #crop:disabled{cursor:default}
 #frame:not([hidden]) + #upload #pick + p{display:none}
+body.embedded{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;background:#eeeff5}
+.embedded header{display:none}
+.embedded main{padding:0 20px;margin:44px auto 28px}
+.embedded nav button{font-size:14px;font-weight:500;letter-spacing:-.3px}
+.embedded nav button[aria-pressed=true]{font-weight:700}
+@media(max-width:380px){.embedded main{padding:0 10px}.embedded nav button{font-size:12px}}

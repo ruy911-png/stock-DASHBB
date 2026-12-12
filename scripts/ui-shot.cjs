@@ -40,6 +40,7 @@ const SCREENS = {
   news: { label: '뉴스', marker: '뉴스' },
   study: { label: '주식공부', marker: '주식공부' },
   journal: { label: '매매일지', marker: '매매일지' },
+  analysis: { label: '차트분석', marker: '차트분석' },
   chart: { label: '차트 복기 노트', marker: '차트복기' },
   predict: { label: '과거사례 분석', marker: '예측' },
 };
@@ -312,6 +313,36 @@ async function main() {
         const def = SCREENS[key];
         await goScreen(page, def);
         if (await page.locator('#__bundler_err').count()) throw Error('번들 리소스 로드 오류');
+        if (width >= 720 && !opts.clicks.length) {
+          const assert = require('node:assert/strict');
+          const sidebar = page.locator('[data-sidebar]');
+          const metrics = await sidebar.evaluate(el => {
+            const label = text => Array.from(el.querySelectorAll('span')).find(s => s.textContent.trim()===text);
+            const normal = label('종목분석'), row = normal.parentElement;
+            const last = label('과거사례 분석').parentElement.getBoundingClientRect();
+            const settings = label('설정').parentElement.getBoundingClientRect();
+            return [el.getBoundingClientRect().width, getComputedStyle(normal).fontSize,
+              row.getBoundingClientRect().height, row.firstElementChild.getBoundingClientRect().width,
+              Math.round(settings.top-last.bottom), getComputedStyle(label('설정')).fontSize];
+          });
+          assert.deepEqual(metrics,[205,'14px',42,20,45,'14px']);
+        }
+        if (key === 'analysis') {
+          const frame = page.frameLocator('iframe[title="차트분석"]');
+          await frame.locator('#pick').waitFor({timeout:5000});
+          const fixture = await page.evaluate(() => document.createElement('canvas').toDataURL().split(',')[1]);
+          await frame.locator('#file').setInputFiles({name:'local.png',mimeType:'image/png',buffer:Buffer.from(fixture,'base64')});
+          await frame.locator('#preview').waitFor({timeout:5000});
+          const preview = await frame.locator('#preview').getAttribute('src');
+          await frame.getByText('매매 전략',{exact:true}).click();
+          await frame.locator('input[type=number]').first().fill('123');
+          await goScreen(page, SCREENS.home);
+          await goScreen(page, def);
+          require('node:assert/strict').equal(await frame.locator('input[type=number]').first().inputValue(),'123');
+          await frame.locator('nav button').first().click();
+          require('node:assert/strict').equal(await frame.locator('#preview').getAttribute('src'),preview);
+          await frame.locator('#clear').click();
+        }
         if (key === 'home' && !opts.clicks.length) {
           const cards = await page.locator('[data-home-card]').evaluateAll(nodes =>
             nodes.map(el => {
@@ -340,7 +371,7 @@ async function main() {
           if (width >= 720) {
             const side = await page.locator('[data-sidebar]').boundingBox();
             const last = await page.getByText('과거사례 분석',{exact:true}).first().boundingBox();
-            assert.ok(side.width >= 248 && side.width - last.x - last.width > 24);
+            assert.ok(side.width === 205 && side.width - last.x - last.width > 24);
           }
         }
         for (const t of opts.clicks) {

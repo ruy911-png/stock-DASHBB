@@ -9,7 +9,9 @@ import {processChart} from './chart/runner.mjs'
 test('sidebar gated behind chart feature flag',()=>{
   const src=readFileSync('src/dashboard.template.html','utf8')
   assert.ok(src.includes('showChartAnalysis ?? true'))
-  assert.ok(src.includes("window.location.assign('./chart/')"))
+  assert.ok(!src.includes("window.location.assign('./chart/')"))
+  assert.ok(src.includes('src="./chart/index.html"'))
+  assert.ok(src.includes('onClick: () => this.go(n.key)'))
 })
 test('send confirmed crop and recover matching result without token disclosure',async()=>{
   const sample={summary:'약세',support:null,resistance:null,pattern:null,indicators:null,bull:null,bear:null}
