@@ -67,23 +67,22 @@
       </div>
     </div>
 
-    <div style="display:flex; flex-direction:column; gap:4px; flex-shrink:0;">
+    <div style="display:flex; flex-direction:column; gap:2px; flex-shrink:0;">
       <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="7">
         <sc-if value="{{ n.group }}" hint-placeholder-val="">
-          <div style="display:flex; align-items:center; gap:12px; font-size:13px; font-weight:700; color:#74758A; margin:18px 12px 6px; white-space:nowrap;">
+          <div style="display:flex; align-items:center; gap:12px; font-size:12px; font-weight:600; letter-spacing:-.3px; color:#74758A; margin:12px 12px 2px; white-space:nowrap;">
             {{ n.group }}<div style="height:1px; background:#E3E3EF; flex:1;"></div>
           </div>
         </sc-if>
-        <div onclick="{{ n.onClick }}" style="display:flex; align-items:center; gap:16px; padding:{{ navPad }}; border-radius:12px; cursor:pointer; background:{{ n.bg }}; box-shadow:{{ n.accent }};">
+        <div onclick="{{ n.onClick }}" style="display:flex; align-items:center; gap:10px; height:42px; box-sizing:border-box; padding:{{ navPad }}; border-radius:12px; cursor:pointer; background:{{ n.bg }}; box-shadow:{{ n.accent }};">
           <div style="width:{{ navIconBox }}; height:{{ navIconBox }}; flex-shrink:0; background-image:url('{{ n.icon }}'); background-size:contain;"></div>
-          <span style="font-size:{{ navFont }}; font-weight:{{ n.weight }}; color:{{ n.col }}; white-space:nowrap;">{{ n.label }}</span>
+          <span style="font-size:{{ navFont }}; letter-spacing:-.3px; font-weight:{{ n.weight }}; color:{{ n.col }}; white-space:nowrap;">{{ n.label }}</span>
         </div>
       </sc-for>
     </div>
-    <div style="flex:1; min-height:28px;"></div>
-    <div style="border-top:1px solid #E3E3EF; padding-top:12px; flex-shrink:0;">
-      <div onclick="{{ toggleSettings }}" style="display:flex; align-items:center; gap:16px; padding:12px 16px; cursor:pointer; font-weight:700; white-space:nowrap;">
-        <div style="width:22px; height:22px; background-image:url('{{ settingsIcon }}'); background-size:contain;"></div><span>설정</span>
+    <div style="margin-top:28px; border-top:1px solid #E3E3EF; padding-top:16px; flex-shrink:0;">
+      <div onclick="{{ toggleSettings }}" style="display:flex; align-items:center; gap:10px; height:42px; box-sizing:border-box; padding:{{ navPad }}; cursor:pointer; font-size:{{ navFont }}; font-weight:500; letter-spacing:-.3px; white-space:nowrap; color:#292939;">
+        <div style="width:{{ navIconBox }}; height:{{ navIconBox }}; background-image:url('{{ settingsIcon }}'); background-size:contain;"></div><span>설정</span>
       </div>
       <sc-if value="{{ settingsOpen }}" hint-placeholder-val="{{ false }}">
         <div style="padding:10px 16px; background:#F6F6FC; border-radius:12px; font-size:13px; line-height:1.6;">
@@ -98,7 +97,13 @@
 
   <!-- ===================== MAIN ===================== -->
   <div style="flex:1; min-width:0; height:100vh; overflow:auto; padding-right:{{ mainPadRight }}; transition:padding-right .2s;" data-comment-anchor="675d666f3a-div">
-    <div style="max-width:1180px; margin:0 auto; padding:32px {{ pageGutter }} 60px;">
+    <!-- Keep the chart document mounted so navigation doesn't lose an upload or a pending response. -->
+    <sc-if value="{{ chartMounted }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="차트분석" style="display:{{ chartDisplay }}; height:100%;">
+        <iframe title="차트분석" src="./chart/index.html" style="display:block; width:100%; height:100%; border:0;"></iframe>
+      </div>
+    </sc-if>
+    <div style="display:{{ contentDisplay }}; max-width:1180px; margin:0 auto; padding:32px {{ pageGutter }} 60px;">
 
       <!-- ===================== HOME ===================== -->
       <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
@@ -1740,7 +1745,7 @@ class Component extends DCLogic {
     const resume = () => { if (document.visibilityState === 'visible') this.resumeWatch(); };
     document.addEventListener('visibilitychange', resume);
     window.addEventListener('focus', resume);
-    // 터치 기기(아이패드·휴대폰)는 왼쪽 메뉴 글씨·아이콘·누르는 칸을 키운다(2026-10-16 사용자 요청: 아이패드에서 메뉴가 작음)
+    // 로고의 터치 기기 크기는 유지한다.
     let isTouch = false;
     try { isTouch = window.matchMedia('(pointer: coarse)').matches; } catch (e) {}
     this.setState({ viewportWidth: window.innerWidth, isTouch });
@@ -2707,7 +2712,9 @@ SEPA + Trend + VCP + Pivot + Extension + Stop + **R/R ≥ 2** 모두 통과.
   fmt(n) { return Math.round(n).toLocaleString('ko-KR'); }
   sign(n) { return (n > 0 ? '+' : n < 0 ? '−' : '') + this.fmt(Math.abs(n)); }
 
-  go(tab) { this.setState({ tab }); }
+  go(tab) {
+    this.setState({ tab, chartMounted: this.state.chartMounted || tab === 'chartanalysis' });
+  }
 
   componentDidUpdate() {
     if (window.marked) {
@@ -3379,7 +3386,7 @@ SEPA + Trend + VCP + Pivot + Extension + Stop + **R/R ≥ 2** 모두 통과.
     // 종목분석 리스트의 5칸 표는 실제 본문에 남는 폭(뷰포트 - 왼쪽 사이드바 248px)으로 판단한다.
     // 갤럭시 폴드 펼친 화면(~670~720px)은 뷰포트만 보면 넉넉해 보이지만 사이드바가 기본으로
     // 열려있어 실제 본문 폭은 420px대로 좁아서, 뷰포트만 기준 삼으면 5칸 표가 여전히 찌부러진다.
-    const sidebarW = this.sidebarShown() ? Math.max(248, Math.min(268, Math.round((this.state.viewportWidth || 1200) * .26))) : 0;
+    const sidebarW = this.sidebarShown() ? 205 : 0;
     const mainContentWidth = (this.state.viewportWidth || 1200) - sidebarW;
     // 상세 패널이 옆에 열려 있으면 목록 폭은 그만큼 더 좁다(2026-10-08 사용자 보고: 아이패드 세로에서 패널 열면 5칸 표가 찌부러짐)
     const peekPanelWidthPx = Math.max(440, Math.min(560, Math.round((this.state.viewportWidth || 1200) * 0.28)));
@@ -3821,8 +3828,8 @@ SEPA + Trend + VCP + Pivot + Extension + Stop + **R/R ≥ 2** 모두 통과.
         bg: active ? '#EEE9FF' : 'transparent',
         accent: active ? 'inset 4px 0 #7243F0' : 'none',
         col: active ? '#6035DC' : '#292939',
-        weight: active ? '800' : '600',
-        onClick: () => n.key === 'chartanalysis' ? window.location.assign('./chart/') : this.go(n.key),
+        weight: active ? '700' : '500',
+        onClick: () => this.go(n.key),
       };
     });
 
@@ -4072,14 +4079,16 @@ SEPA + Trend + VCP + Pivot + Extension + Stop + **R/R ≥ 2** 모두 통과.
     };
 
     return {
+      chartMounted: !!this.state.chartMounted || tab === 'chartanalysis',
+      chartDisplay: tab === 'chartanalysis' ? 'block' : 'none',
+      contentDisplay: tab === 'chartanalysis' ? 'none' : 'block',
       isHome: tab === 'home', isAi: tab === 'ai', isMarket: tab === 'market', isStudy: tab === 'study', isJournal: tab === 'journal', isPredict: tab === 'predict', isNews: tab === 'news',
       goAi: () => this.go('ai'),
       goStudy: () => this.go('study'),
       goMarket: () => this.go('market'),
       goNews: () => this.go('news'),
       navItems,
-      // 터치 기기만 크게(PC는 그대로): 글씨 14.5→16.5px, 아이콘 18→21px, 줄 높이 약 44→52px
-      navFont: this.state.isTouch ? '16.5px' : '14.5px',
+      navFont: '14px',
       homeTitleOffset: Math.max(0, (sidebarW ? 24 : 44) - homeGutter) + 'px',
       homeColumns: 'repeat(' + homeCols + ', minmax(0,1fr))',
       homeCardPad: '18px ' + cardInset + 'px',
@@ -4088,8 +4097,8 @@ SEPA + Trend + VCP + Pivot + Extension + Stop + **R/R ≥ 2** 모두 통과.
       settingsOpen: !!this.state.settingsOpen,
       noSaved: !(this.state.analyses || this.state.trades),
       toggleSettings: () => this.setState({ settingsOpen: !this.state.settingsOpen }),
-      navIconBox: this.state.isTouch ? '26px' : '22px',
-      navPad: this.state.isTouch ? '13px 13px' : '11px 13px',
+      navIconBox: '20px',
+      navPad: '0 12px',
       logoTitleSize: this.state.isTouch ? '17px' : '15.5px',
       logoSubSize: this.state.isTouch ? '12px' : '11px',
       // Preserve the original list width (220px sidebar + two 40px gutters).

@@ -330,12 +330,18 @@ async function main() {
         if (key === 'analysis') {
           const frame = page.frameLocator('iframe[title="차트분석"]');
           await frame.locator('#pick').waitFor({timeout:5000});
+          const fixture = await page.evaluate(() => document.createElement('canvas').toDataURL().split(',')[1]);
+          await frame.locator('#file').setInputFiles({name:'local.png',mimeType:'image/png',buffer:Buffer.from(fixture,'base64')});
+          await frame.locator('#preview').waitFor({timeout:5000});
+          const preview = await frame.locator('#preview').getAttribute('src');
           await frame.getByText('매매 전략',{exact:true}).click();
           await frame.locator('input[type=number]').first().fill('123');
           await goScreen(page, SCREENS.home);
           await goScreen(page, def);
           require('node:assert/strict').equal(await frame.locator('input[type=number]').first().inputValue(),'123');
           await frame.locator('nav button').first().click();
+          require('node:assert/strict').equal(await frame.locator('#preview').getAttribute('src'),preview);
+          await frame.locator('#clear').click();
         }
         if (key === 'home' && !opts.clicks.length) {
           const cards = await page.locator('[data-home-card]').evaluateAll(nodes =>

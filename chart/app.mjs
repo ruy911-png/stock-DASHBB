@@ -3,6 +3,7 @@ import {risk, report, historyOf, labels, validateFile} from './core.mjs'
 
 const $ = selector => document.querySelector(selector)
 const all = selector => [...document.querySelectorAll(selector)]
+if (window.parent !== window) document.body.classList.add('embedded')
 const buttons = all('nav button')
 const historyKey = 'stockking.chart.v1'
 let records = []
