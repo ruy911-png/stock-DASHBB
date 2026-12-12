@@ -28,3 +28,10 @@ details,#history div{border-bottom:1px solid #ececf3}
 summary{cursor:pointer;font-weight:700}
 #history div{display:flex;justify-content:space-between;align-items:center}
 #history button:first-child{text-align:left;flex:1}
+#frame{position:relative;width:fit-content;max-width:100%;margin:0 auto 16px;overflow:hidden}
+#frame #preview{margin:0;max-width:100%;border-radius:0}
+.editing #preview{cursor:crosshair;touch-action:none;user-select:none;-webkit-touch-callout:none}
+#selection{position:absolute;pointer-events:none;border:2px solid #fff;box-shadow:0 0 0 2px #6854f4,0 0 0 2000px #13153399}
+#warning{background:#fff5e3;color:#783d00;padding:14px;border-radius:14px}
+#crop:disabled{cursor:default}
+#frame:not([hidden]) + #upload #pick + p{display:none}

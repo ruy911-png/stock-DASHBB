@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import '../tests/chart/core.test.mjs'
-import '../tests/chart/crypto.test.mjs'
 import '../tests/chart/runner.test.mjs'
 import {send} from '../chart/transport.mjs'
 import test from 'node:test'

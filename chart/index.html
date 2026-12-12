@@ -19,12 +19,16 @@
 <path stroke="#7161dd" stroke-width="3" fill="none" d="M0 91Q48 94 74 65T149 58T222 41T320 15"/>
 <g id="candles"></g></svg>
 </div>
-<img id="preview" alt="선택한 차트" hidden>
+<div id="frame" hidden><img id="preview" alt="선택한 차트" hidden><div id="selection" hidden></div></div>
 <div id="upload">
 <input id="file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
 <button id="pick" class="primary">캡처한 차트 올리기</button>
 <p>PNG · JPEG · WebP &nbsp; 최대 10MB</p>
-<button id="analyze" class="primary" hidden>분석 시작</button>
+<p id="guide" hidden>차트의 한쪽 모서리부터 반대쪽까지 드래그하세요. 계좌번호와 보유 내역은 제외하세요.</p>
+<button id="crop" class="primary" disabled hidden>선택한 영역 확인</button>
+<p id="warning" hidden>위 사진만 Claude에 전달합니다. 사진과 분석 결과가 GitHub에 공개될 수 있어요. 개인정보가 없는지 확인하세요.</p>
+<button id="analyze" class="primary" hidden>이 영역만 보내고 분석하기</button>
+<button id="retry" hidden>영역 다시 선택</button>
 <button id="clear" hidden>사진 지우기</button>
 <p id="notice">계좌번호와 잔액을 가려 주세요. 분석을 시작하기 전까지 사진은 기기에만 있어요.</p>
 </div>
