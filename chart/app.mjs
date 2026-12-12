@@ -1,3 +1,4 @@
+import {cropPicker} from './crop.mjs'
 import {risk, report, historyOf, labels, validateFile} from './core.mjs'
 
 const $ = selector => document.querySelector(selector)
@@ -7,6 +8,7 @@ const historyKey = 'stockking.chart.v1'
 let records = []
 try { records = historyOf(localStorage.getItem(historyKey)) } catch {}
 let selected, busy = false
+const picker = cropPicker($)
 
 function tab(index) {
   buttons.forEach((b,i)=> b.setAttribute('aria-pressed', String(i===index)))
@@ -38,6 +40,7 @@ calculate()
 function reset() {
   if (selected) URL.revokeObjectURL(selected.url)
   selected = undefined
+  picker.reset()
   $('#file').value = ''
   $('#preview').removeAttribute('src')
   $('#preview').hidden = $('#again').hidden = $('#clear').hidden = $('#analyze').hidden = true
@@ -83,27 +86,29 @@ $('#file').onchange = async e=>{
   reset()
   try {
     validateFile(file)
-    selected = {url:URL.createObjectURL(file),file}
+    selected = {url:URL.createObjectURL(file)}
     const preview = $('#preview')
     preview.src = selected.url
     $('#pick').disabled = true
     await preview.decode()
     $('#intro').hidden = true
-    preview.hidden = $('#clear').hidden = $('#analyze').hidden = false
+    preview.hidden = $('#clear').hidden = false
+    picker.start(selected.url)
   } catch (error) {
     reset()
     $('#status').textContent = error.name==='EncodingError' ? '사진 파일을 읽지 못했어요.' : error.message
   } finally { $('#pick').disabled = false }
 }
 $('#analyze').onclick = async ()=>{
-  if (!selected || busy) return
+  const crop = picker.value()
+  if (!crop || busy) return
   busy = true
   renderHistory()
   $('#upload').hidden = true
   $('#status').textContent='차트를 읽고 있어요. 이 탭을 열어 두세요.'
   try {
     const {analyze} = await import('./transport.mjs')
-    const data = report(await analyze($('#preview')))
+    const data = report(await analyze(crop))
     $('#status').textContent=''
     show(data)
     records = [{at:Date.now(),report:data},...records].slice(0,20)
