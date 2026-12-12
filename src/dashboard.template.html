@@ -55,7 +55,7 @@
   .stock-note {display:flex; gap:4px; font-size:14px; font-weight:500; color:#626579; margin-top:5px; line-height:1.45;}
   .stock-name {cursor:pointer; display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden;}
   .stock-news:hover {text-decoration:underline;}
-  .stock-news {min-width:0; text-decoration:none; display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden; color:inherit;}
+  .stock-news, .stock-move {min-width:0; text-decoration:none; display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden; color:inherit;}
   .stock-core .stock-quote {text-align:right; font-variant-numeric:tabular-nums; flex-shrink:0; min-height:42px;}
   .stock-quote .stock-pct {display:inline-block; padding:2px 6px; border-radius:6px; font-size:13px; font-weight:750; margin:3px 0;}
   .stock-asof {color:#686B7E; font-size:11.5px;}
@@ -332,6 +332,9 @@
                   <sc-if value="{{ a.quoteDay }}" hint-placeholder-val="{{ false }}">
                     <div class="stock-note">
                       <span style="flex-shrink:0;">{{ a.quoteDay }}</span>
+                      <sc-if value="{{ a.quoteMove }}" hint-placeholder-val="{{ false }}">
+                        <span class="stock-move">· {{ a.quoteMove }}</span>
+                      </sc-if>
                       <sc-if value="{{ a.newsTitle }}" hint-placeholder-val="{{ false }}">
                         <a class="stock-news" href="{{ a.newsUrl }}" title="{{ a.newsTip }}" target="_blank" rel="noopener noreferrer">· {{ a.newsDate }}{{ a.newsTitle }}</a>
                       </sc-if>
@@ -1957,6 +1960,18 @@ class Component extends DCLogic {
     return null;
   }
 
+  quoteMovement(item) {
+    const hasPrevious = Number.isFinite(item.previous_close) && item.previous_close > 0;
+    // Older snapshots only have the percentage. Keep it instead of inferring a price.
+    const change = hasPrevious ? Number((item.close - item.previous_close).toFixed(4)) : item.change_pct;
+    if (!change) return '전일 대비 보합';
+    const amount = Math.abs(change);
+    const digits = amount < 0.01 ? 4 : 2;
+    const label = !hasPrevious ? amount.toFixed(2) + '%' :
+      item.currency === 'USD' ? '$' + amount.toFixed(digits) : amount.toLocaleString('ko-KR') + '원';
+    return '전일 대비 ' + label + (change > 0 ? ' 상승' : ' 하락');
+  }
+
   quoteView(code) {
     const item = this.state.quotes?.[code];
     if (!item || !Number.isFinite(item.close) || item.close <= 0 || !Number.isFinite(item.change_pct)) {
@@ -1972,6 +1987,7 @@ class Component extends DCLogic {
     return {
       quotePrice: item.currency === 'USD' ? '$' + item.close.toFixed(2) : item.close.toLocaleString('ko-KR') + '원',
       quoteDay: item.as_of.slice(5).replace('-', '/') + ' 마감',
+      quoteMove: linked ? '' : this.quoteMovement(item),
       newsTitle: linked ? story.title : '',
       newsDate: linked && age > 0 ? story.date.slice(5).replace('-', '/') + ' 뉴스 ' : '',
       newsUrl: linked ? story.url : '',

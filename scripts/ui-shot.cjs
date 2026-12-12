@@ -411,11 +411,17 @@ async function main() {
           const stories=await rows.evaluateAll(nodes=>nodes.map(row=>{
             const link=row.querySelector('.stock-news');
             return {code:row.querySelector('.stock-code').textContent.trim(),
+              move:row.querySelector('.stock-move')?.textContent,
               url:link?.getAttribute('href'), text:link?.textContent, tip:link?.title};
           }));
-          for(const {code,url,text,tip} of stories) {
+          for(const {code,url,text,tip,move} of stories) {
             const quote=quoteData.items[code], story=quote?.headline;
-            if(!story) { assert.equal(url,undefined); continue; }
+            if(!story) {
+              assert.equal(url,undefined);
+              if(quote) assert.match(move,/상승|하락|보합/,code);
+              continue;
+            }
+            assert.equal(move,undefined,code);
             assert.equal(url,story.url);
             assert.ok(text.includes(story.title) && tip.includes(story.date),code);
             if(story.date!==quote.as_of) assert.ok(text.includes(story.date.slice(5).replace('-','/')),code);

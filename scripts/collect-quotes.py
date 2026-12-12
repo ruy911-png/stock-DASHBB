@@ -38,7 +38,7 @@ def quote(bars, market, now):
     for price in (previous, close):
         if not isinstance(price, (float, int)) or not math.isfinite(price) or price <= 0:
             raise ValueError("종가 오류")
-    return dict(as_of=latest, close=round(close, 4),
+    return dict(as_of=latest, close=round(close, 4), previous_close=round(previous, 4),
                 change_pct=round((close / previous - 1) * 100, 2), currency=currency)
 
 

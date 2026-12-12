@@ -112,3 +112,28 @@ test('headlines show their actual publication date within three calendar days of
   assert.doesNotMatch(row,/listSummary|listMeta/)
   assert.ok(row.includes('stockManage'))
 })
+test('missing news shows movement from the two actual closes, with the right currency',()=>{
+  const d=dashboard()
+  const kr={as_of:'2026-12-11',close:175900,previous_close:186900,change_pct:-5.89,currency:'KRW'}
+  const us={as_of:'2026-12-11',close:420.28,previous_close:407.45,change_pct:3.15,currency:'USD'}
+  d.state.quotes={'005930':kr, AMD:us}
+  assert.equal(d.quoteView('005930').quoteMove,'전일 대비 11,000원 하락')
+  assert.equal(d.quoteView('AMD').quoteMove,'전일 대비 $12.83 상승')
+  assert.ok(!d.quoteView('NONE').quoteMove)
+  Object.assign(us,{previous_close:420.28,change_pct:0})
+  assert.equal(d.quoteView('AMD').quoteMove,'전일 대비 보합')
+  delete kr.previous_close
+  assert.equal(d.quoteView('005930').quoteMove,'전일 대비 5.89% 하락')
+})
+test('a valid article takes precedence, stale headlines and disclosures fall back to price',()=>{
+  const d=dashboard()
+  const headline={date:'2026-12-09',title:'신제품 출시',source:'언론사',
+    url:'https://n.news.naver.com/mnews/article/123/0000000001'}
+  d.state.quotes={AMD:{as_of:'2026-12-11',close:105,previous_close:100,change_pct:5,currency:'USD',headline}}
+  assert.equal(d.quoteView('AMD').quoteMove,'')
+  headline.date='2026-12-08'
+  assert.equal(d.quoteView('AMD').quoteMove,'전일 대비 $5.00 상승')
+  Object.assign(headline,{date:'2026-12-11',source:'SEC 공시'})
+  assert.equal(d.quoteView('AMD').quoteMove,'전일 대비 $5.00 상승')
+  assert.ok(!d.quoteView('AMD').newsUrl)
+})

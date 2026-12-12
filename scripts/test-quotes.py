@@ -157,11 +157,11 @@ class Quotes(unittest.TestCase):
 
     def test_closes(self):
         self.assertEqual(q.quote(BARS, "us", NOW),
-                         dict(as_of="2026-12-11", close=110, change_pct=10, currency="USD"))
+                         dict(as_of="2026-12-11", close=110, previous_close=100, change_pct=10, currency="USD"))
         # 14:00 Seoul, 15:00 New York
         for market, hour in [("kospi", 5), ("us", 20)]:
             bar = q.quote(BARS, market, NOW.replace(day=11, hour=hour))
-            self.assertEqual((bar["as_of"], bar["change_pct"]), ("2026-12-10", -20))
+            self.assertEqual((bar["as_of"], bar["previous_close"], bar["change_pct"]), ("2026-12-10", 125, -20))
         self.assertEqual(q.quote(BARS, "kosdaq", NOW)["currency"], "KRW")
 
     def test_bad_price(self):
