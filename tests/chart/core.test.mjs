@@ -25,3 +25,14 @@ test('history drops invalid entries, keeps latest 20 without raw images',()=>{
   assert.equal(saved.length,20)
   assert.deepEqual(saved[0],{at:123,report:sample})
 })
+
+test('reject embedded image data even inside a permitted report field',()=>{
+  const polluted={...sample, indicators:'차트 DATA:image/png;base64,AAAA'}
+  assert.throws(()=>report(polluted))
+  assert.deepEqual(historyOf(JSON.stringify([{at:123,report:polluted}])),[])
+})
+
+test('reject impossible timestamps but preserve adjacent valid history',()=>{
+  const rows=[-1,1e20,123].map(at=>({at,report:sample}))
+  assert.deepEqual(historyOf(JSON.stringify(rows)),[rows[2]])
+})

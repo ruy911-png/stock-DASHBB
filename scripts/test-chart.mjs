@@ -31,3 +31,11 @@ test('send only ciphertext and recover matching result without token disclosure'
   }
   assert.deepEqual(await send(image,pub,api,async()=>{}),sample)
 })
+
+test('reject oversized encrypted requests before dispatch',async()=>{
+  const pair=await crypto.subtle.generateKey({name:'ECDH',namedCurve:'P-256'},true,['deriveKey'])
+  const pub=await crypto.subtle.exportKey('jwk',pair.publicKey)
+  let calls=0
+  await assert.rejects(send('x'.repeat(50000),pub,async()=>{calls++;throw Error('unexpected dispatch')}),/차트 영역/)
+  assert.equal(calls,0)
+})
