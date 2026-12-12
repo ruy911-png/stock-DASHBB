@@ -53,10 +53,444 @@
       "close": 268.85,
       "change_pct": -1.15,
       "currency": "USD"
+    },
+    "207940": {
+      "as_of": "2026-12-11",
+      "close": 1447000.0,
+      "change_pct": -0.89,
+      "currency": "KRW"
+    },
+    "NEE": {
+      "as_of": "2026-12-11",
+      "close": 80.04,
+      "change_pct": -2.9,
+      "currency": "USD"
+    },
+    "010120": {
+      "as_of": "2026-12-11",
+      "close": 142900.0,
+      "change_pct": -6.91,
+      "currency": "KRW",
+      "headline": {
+        "date": "2026-12-11",
+        "title": "엘에스일렉트릭 주식회사 주주명부폐쇄기간 또는 기준일 설정",
+        "source": "공시",
+        "url": "https://m.stock.naver.com/domestic/stock/010120/disclosure/223067268"
+      }
+    },
+    "439090": {
+      "as_of": "2026-12-11",
+      "close": 17690.0,
+      "change_pct": 4.0,
+      "currency": "KRW",
+      "headline": {
+        "date": "2026-12-11",
+        "title": "(주)마녀공장 주주명부폐쇄기간 또는 기준일 설정",
+        "source": "공시",
+        "url": "https://m.stock.naver.com/domestic/stock/439090/disclosure/223418598"
+      }
+    },
+    "012330": {
+      "as_of": "2026-12-11",
+      "close": 374000.0,
+      "change_pct": -2.09,
+      "currency": "KRW"
+    },
+    "LRCX": {
+      "as_of": "2026-12-11",
+      "close": 182.15,
+      "change_pct": 2.41,
+      "currency": "USD"
+    },
+    "006360": {
+      "as_of": "2026-12-11",
+      "close": 30300.0,
+      "change_pct": -7.06,
+      "currency": "KRW",
+      "headline": {
+        "date": "2026-12-11",
+        "title": "[위기 속 기회 K건설]GS건설, 11년 만에 도시정비 최대 실적…연내 11...",
+        "source": "아시아경제",
+        "url": "https://n.news.naver.com/mnews/article/277/0005855214"
+      }
+    },
+    "BBY": {
+      "as_of": "2026-12-11",
+      "close": 97.54,
+      "change_pct": -1.7,
+      "currency": "USD",
+      "headline": {
+        "date": "2026-12-11",
+        "title": "주요 사항 보고서 제출 (8-K)",
+        "source": "SEC 공시",
+        "url": "https://finance.yahoo.com/sec-filing/BBY/0000764478-26-000052_764478"
+      }
+    },
+    "TOL": {
+      "as_of": "2026-12-11",
+      "close": 137.76,
+      "change_pct": -0.54,
+      "currency": "USD"
+    },
+    "DUOL": {
+      "as_of": "2026-12-11",
+      "close": 166.38,
+      "change_pct": 5.58,
+      "currency": "USD"
+    },
+    "FSLR": {
+      "as_of": "2026-12-11",
+      "close": 144.56,
+      "change_pct": 2.71,
+      "currency": "USD"
+    },
+    "222800": {
+      "as_of": "2026-12-11",
+      "close": 97400.0,
+      "change_pct": -8.11,
+      "currency": "KRW",
+      "headline": {
+        "date": "2026-12-11",
+        "title": "태성, 심텍에 46억원 규모 Via Fill 동도금장비 공급계약",
+        "source": "아시아경제",
+        "url": "https://n.news.naver.com/mnews/article/277/0005855353"
+      }
+    },
+    "PANW": {
+      "as_of": "2026-12-11",
+      "close": 439.82,
+      "change_pct": 0.16,
+      "currency": "USD"
+    },
+    "VCEL": {
+      "as_of": "2026-12-11",
+      "close": 61.55,
+      "change_pct": 3.41,
+      "currency": "USD"
+    },
+    "WKC": {
+      "as_of": "2026-12-11",
+      "close": 35.16,
+      "change_pct": -0.76,
+      "currency": "USD"
+    },
+    "011200": {
+      "as_of": "2026-12-11",
+      "close": 23800.0,
+      "change_pct": -3.84,
+      "currency": "KRW"
+    },
+    "489790": {
+      "as_of": "2026-12-11",
+      "close": 43850.0,
+      "change_pct": -8.17,
+      "currency": "KRW"
+    },
+    "MRNA": {
+      "as_of": "2026-12-11",
+      "close": 235.11,
+      "change_pct": -1.5,
+      "currency": "USD"
+    },
+    "MU": {
+      "as_of": "2026-12-11",
+      "close": 756.75,
+      "change_pct": 6.62,
+      "currency": "USD"
+    },
+    "BE": {
+      "as_of": "2026-12-11",
+      "close": 175.94,
+      "change_pct": -2.42,
+      "currency": "USD"
+    },
+    "LLY": {
+      "as_of": "2026-12-11",
+      "close": 1374.86,
+      "change_pct": 0.36,
+      "currency": "USD"
+    },
+    "WM": {
+      "as_of": "2026-12-11",
+      "close": 240.53,
+      "change_pct": -0.79,
+      "currency": "USD"
+    },
+    "ONDS": {
+      "as_of": "2026-12-11",
+      "close": 4.0,
+      "change_pct": -2.68,
+      "currency": "USD"
+    },
+    "SNOW": {
+      "as_of": "2026-12-11",
+      "close": 265.0,
+      "change_pct": -5.15,
+      "currency": "USD"
+    },
+    "010950": {
+      "as_of": "2026-12-11",
+      "close": 99100.0,
+      "change_pct": -4.07,
+      "currency": "KRW",
+      "headline": {
+        "date": "2026-12-11",
+        "title": "S-Oil(주) 단일판매ㆍ공급계약체결",
+        "source": "공시",
+        "url": "https://m.stock.naver.com/domestic/stock/010950/disclosure/223197751"
+      }
+    },
+    "035720": {
+      "as_of": "2026-12-11",
+      "close": 30350.0,
+      "change_pct": -5.16,
+      "currency": "KRW",
+      "headline": {
+        "date": "2026-12-11",
+        "title": "[카카오모빌리티 지배력 재편] 美 상장에 미칠 영향은",
+        "source": "블로터",
+        "url": "https://n.news.naver.com/mnews/article/293/0000094667"
+      }
+    },
+    "001450": {
+      "as_of": "2026-12-11",
+      "close": 36750.0,
+      "change_pct": -5.65,
+      "currency": "KRW"
+    },
+    "FTNT": {
+      "as_of": "2026-12-11",
+      "close": 173.11,
+      "change_pct": 1.0,
+      "currency": "USD"
+    },
+    "PCG": {
+      "as_of": "2026-12-11",
+      "close": 13.59,
+      "change_pct": -2.93,
+      "currency": "USD"
+    },
+    "COIN": {
+      "as_of": "2026-12-11",
+      "close": 97.53,
+      "change_pct": -3.04,
+      "currency": "USD"
+    },
+    "353200": {
+      "as_of": "2026-12-11",
+      "close": 84600.0,
+      "change_pct": -6.0,
+      "currency": "KRW"
+    },
+    "PLTR": {
+      "as_of": "2026-12-11",
+      "close": 179.83,
+      "change_pct": -0.57,
+      "currency": "USD"
+    },
+    "139480": {
+      "as_of": "2026-12-11",
+      "close": 73300.0,
+      "change_pct": -2.14,
+      "currency": "KRW",
+      "headline": {
+        "date": "2026-12-11",
+        "title": "이마트, 배당 20% 올렸다…'고배당기업' 요건 셈법",
+        "source": "블로터",
+        "url": "https://n.news.naver.com/mnews/article/293/0000094649"
+      }
+    },
+    "004170": {
+      "as_of": "2026-12-11",
+      "close": 249500.0,
+      "change_pct": -4.04,
+      "currency": "KRW"
+    },
+    "011070": {
+      "as_of": "2026-12-11",
+      "close": 317000.0,
+      "change_pct": -4.66,
+      "currency": "KRW"
+    },
+    "009150": {
+      "as_of": "2026-12-11",
+      "close": 895000.0,
+      "change_pct": -8.21,
+      "currency": "KRW",
+      "headline": {
+        "date": "2026-12-11",
+        "title": "[ET특징주]삼성전기, 엔스케일 美 데이터센터 공사 중단에 하락세",
+        "source": "전자신문",
+        "url": "https://n.news.naver.com/mnews/article/030/0003496077"
+      }
+    },
+    "KO": {
+      "as_of": "2026-12-11",
+      "close": 94.18,
+      "change_pct": -1.05,
+      "currency": "USD"
+    },
+    "WMT": {
+      "as_of": "2026-12-11",
+      "close": 124.17,
+      "change_pct": -0.36,
+      "currency": "USD"
+    },
+    "MS": {
+      "as_of": "2026-12-11",
+      "close": 162.16,
+      "change_pct": -0.13,
+      "currency": "USD"
+    },
+    "BAC": {
+      "as_of": "2026-12-11",
+      "close": 45.33,
+      "change_pct": 0.02,
+      "currency": "USD"
+    },
+    "ARM": {
+      "as_of": "2026-12-11",
+      "close": 156.95,
+      "change_pct": 3.18,
+      "currency": "USD"
+    },
+    "AMAT": {
+      "as_of": "2026-12-11",
+      "close": 309.87,
+      "change_pct": 4.37,
+      "currency": "USD"
+    },
+    "240810": {
+      "as_of": "2026-12-11",
+      "close": 67700.0,
+      "change_pct": -4.51,
+      "currency": "KRW"
+    },
+    "237690": {
+      "as_of": "2026-12-11",
+      "close": 81400.0,
+      "change_pct": -1.57,
+      "currency": "KRW"
+    },
+    "005290": {
+      "as_of": "2026-12-11",
+      "close": 33000.0,
+      "change_pct": -8.08,
+      "currency": "KRW",
+      "headline": {
+        "date": "2026-12-11",
+        "title": "(주)동진쎄미켐 주식선물 2단계 가격제한폭 확대요건 도달(하락)",
+        "source": "공시",
+        "url": "https://m.stock.naver.com/domestic/stock/005290/disclosure/223395334"
+      }
+    },
+    "028260": {
+      "as_of": "2026-12-11",
+      "close": 296500.0,
+      "change_pct": -4.66,
+      "currency": "KRW"
+    },
+    "298040": {
+      "as_of": "2026-12-11",
+      "close": 2080000.0,
+      "change_pct": -6.26,
+      "currency": "KRW"
+    },
+    "CVS": {
+      "as_of": "2026-12-11",
+      "close": 80.16,
+      "change_pct": -2.3,
+      "currency": "USD"
+    },
+    "ONON": {
+      "as_of": "2026-12-11",
+      "close": 29.46,
+      "change_pct": -0.34,
+      "currency": "USD"
+    },
+    "MRK": {
+      "as_of": "2026-12-11",
+      "close": 139.17,
+      "change_pct": -0.22,
+      "currency": "USD"
+    },
+    "CRSP": {
+      "as_of": "2026-12-11",
+      "close": 42.98,
+      "change_pct": -3.68,
+      "currency": "USD"
+    },
+    "DLB": {
+      "as_of": "2026-12-11",
+      "close": 54.97,
+      "change_pct": -1.01,
+      "currency": "USD"
+    },
+    "090460": {
+      "as_of": "2026-12-11",
+      "close": 16080.0,
+      "change_pct": -1.47,
+      "currency": "KRW"
+    },
+    "ISRG": {
+      "as_of": "2026-12-11",
+      "close": 402.67,
+      "change_pct": 1.78,
+      "currency": "USD"
+    },
+    "095610": {
+      "as_of": "2026-12-11",
+      "close": 84300.0,
+      "change_pct": -6.64,
+      "currency": "KRW"
+    },
+    "FROG": {
+      "as_of": "2026-12-11",
+      "close": 103.68,
+      "change_pct": -2.88,
+      "currency": "USD"
+    },
+    "241710": {
+      "as_of": "2026-12-11",
+      "close": 116800.0,
+      "change_pct": -1.6,
+      "currency": "KRW",
+      "headline": {
+        "date": "2026-12-11",
+        "title": "코스메카코리아, 분기 매출 2000억 넘긴 韓법인…증설 효과 주목",
+        "source": "파이낸셜뉴스",
+        "url": "https://n.news.naver.com/mnews/article/014/0005617867"
+      }
+    },
+    "096530": {
+      "as_of": "2026-12-11",
+      "close": 25150.0,
+      "change_pct": -2.9,
+      "currency": "KRW"
+    },
+    "257720": {
+      "as_of": "2026-12-11",
+      "close": 28550.0,
+      "change_pct": -1.04,
+      "currency": "KRW"
+    },
+    "SHOP": {
+      "as_of": "2026-12-11",
+      "close": 161.28,
+      "change_pct": 10.31,
+      "currency": "USD"
+    },
+    "SCHW": {
+      "as_of": "2026-12-11",
+      "close": 90.36,
+      "change_pct": -2.27,
+      "currency": "USD"
     }
   },
-  "errors": {},
+  "errors": {
+    "483650": "IntegrityError"
+  },
   "news_errors": [],
-  "requested": 6,
-  "request_id": "manual"
+  "requested": 68,
+  "request_id": "all-20261212-market-refresh"
 }
