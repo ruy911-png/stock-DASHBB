@@ -2,6 +2,90 @@
   "version": 1,
   "entries": [
     {
+      "date": "12.11",
+      "krDate": "2026-12-11",
+      "usDate": "2026-12-11",
+      "wtiDate": "2026-12-11",
+      "collectedAt": "2026-12-12T00:09:22.637Z",
+      "indices": [
+        {
+          "name": "KOSPI",
+          "value": "5,064.32",
+          "chg": -5.36
+        },
+        {
+          "name": "KOSDAQ",
+          "value": "707.88",
+          "chg": -3.53
+        },
+        {
+          "name": "원/달러",
+          "value": "1,327.00",
+          "chg": -0.41
+        },
+        {
+          "name": "S&P500",
+          "value": "7,066.17",
+          "chg": 0.28
+        },
+        {
+          "name": "나스닥",
+          "value": "23,587.96",
+          "chg": 1.09
+        },
+        {
+          "name": "VIX",
+          "value": "23.25",
+          "chg": -11.36
+        },
+        {
+          "name": "미국채 10년",
+          "value": "4.883",
+          "chg": -0.046,
+          "unit": "%p"
+        },
+        {
+          "name": "WTI",
+          "value": "77.20",
+          "chg": -5.75
+        }
+      ],
+      "flows": [
+        {
+          "name": "외국인",
+          "amount": -26647
+        },
+        {
+          "name": "기관",
+          "amount": -5203
+        },
+        {
+          "name": "개인",
+          "amount": 23093
+        }
+      ],
+      "comment": "AI 투자 불안에 반도체주 하락, 코스피 매도 사이드카 발동",
+      "keywords": [
+        "AI 투자 불안",
+        "반도체주 하락",
+        "코스피 매도 사이드카"
+      ],
+      "mood": "약세 · 위험회피",
+      "moodUp": false,
+      "sources": {
+        "kr": "https://m.stock.naver.com/domestic/index/KOSPI/total",
+        "us": "https://m.stock.naver.com/worldstock/index/.INX/total",
+        "vix": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
+        "wti": "https://m.stock.naver.com/marketindex/energy/CLcv1",
+        "briefing": {
+          "provider": "네이버페이 증권 AI 브리핑",
+          "publishedAt": "2026-12-11T20:01:53+09:00",
+          "url": "https://m.stock.naver.com/briefing/market/posts/6172",
+          "keywordsFrom": "title"
+        }
+      }
+    },
+    {
       "date": "12.8",
       "krDate": "2026-12-08",
       "usDate": "2026-12-08",
