@@ -1967,12 +1967,13 @@ class Component extends DCLogic {
     // Both dates are exchange-local calendar dates. Parse as UTC to avoid DST offsets.
     const age = (Date.parse(item.as_of) - Date.parse(story?.date)) / 86400000;
     const linked = [0,1,2].includes(age) && story?.title &&
-      /^https:\/\/(n\.news\.naver\.com\/mnews\/article\/|m\.stock\.naver\.com\/domestic\/stock\/|finance\.yahoo\.com\/sec-filing\/)/.test(story.url);
+      !story.title.includes('공시') && !story.source?.includes('공시') &&
+      /^https:\/\/n\.news\.naver\.com\/mnews\/article\/[0-9]{3}\/[0-9]{10}$/.test(story.url);
     return {
       quotePrice: item.currency === 'USD' ? '$' + item.close.toFixed(2) : item.close.toLocaleString('ko-KR') + '원',
       quoteDay: item.as_of.slice(5).replace('-', '/') + ' 마감',
       newsTitle: linked ? story.title : '',
-      newsDate: linked && age > 0 ? story.date.slice(5).replace('-', '/') + (story.source?.includes('공시') ? ' 공시 ' : ' 뉴스 ') : '',
+      newsDate: linked && age > 0 ? story.date.slice(5).replace('-', '/') + ' 뉴스 ' : '',
       newsUrl: linked ? story.url : '',
       newsTip: linked ? story.date + ' · ' + story.source + ' · ' + story.title : '',
       quotePct: (pct > 0 ? '+' : '') + pct.toFixed(2) + '%',

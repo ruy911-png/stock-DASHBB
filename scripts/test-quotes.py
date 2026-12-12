@@ -20,40 +20,48 @@ BARS = [("2026-12-09", 125), ("2026-12-10", 100), ("2026-12-11", 110)]
 class Quotes(unittest.TestCase):
     def test_fallback_is_three_calendar_days_newest_first(self):
         stock = dict(code="005930", market="kospi", name="삼성전자")
-        def filing(day):
-            return dict(datetime=day+"T09:00",itemCode="005930",title="삼성전자 공시",disclosureId=101)
         def article(ts):
             return dict(datetime=ts, title="삼성전자 출시", officeId="123",articleId="0000000001")
-        def select(filings, rows):
-            def feed(path, page=1):
-                return filings if path.endswith("disclosure") else [dict(items=rows)]
-            with patch.object(q.news, "naver", feed):
-                return q.news.lookup(stock, "2027-01-01", None)
+        def select(rows):
+            with patch.object(q.news,"naver",return_value=[dict(items=rows)]) as feed:
+                story = q.news.lookup(stock, "2027-01-01", None)
+                feed.assert_called_once_with("news/stock/005930",1)
+                return story
         friday = article("202701011200")
         thursday = article("202612311100")
         wednesday = article("202612301130")
-        self.assertEqual(select([filing("2026-12-31")],[friday])["date"], "2027-01-01")
-        self.assertEqual(select([filing("2027-01-01")],[friday])["source"],"공시")
-        self.assertEqual(select([], [wednesday,thursday])["date"],"2026-12-31")
-        self.assertEqual(select([filing("2026-12-31")],[thursday])["source"],"공시")
-        self.assertEqual(select([], [wednesday])["date"],"2026-12-30")
-        self.assertIsNone(select([filing("2026-12-29")],[article("202612292359"),article("202701020000")]))
+        self.assertEqual(select([thursday,friday])["date"], "2027-01-01")
+        self.assertEqual(select([wednesday,thursday])["date"],"2026-12-31")
+        self.assertEqual(select([wednesday])["date"],"2026-12-30")
+        self.assertIsNone(select([article("202612292359"),article("202701020000")]))
+        self.assertIsNone(select([dict(friday,title="[공시] 삼성전자 공급계약 체결")]))
 
-    def test_fallback_uses_new_york_day_and_keeps_source_date(self):
+    def test_fallback_uses_new_york_day_without_requesting_sec_filings(self):
         stock = dict(code="NVDA",market="us",name="엔비디아")
         article = dict(datetime="202612101359", title="엔비디아 매출 증가",
                        officeId="123",articleId="0000000001")
-        with patch.dict(sys.modules, {"yfinance":MagicMock()}) as modules:
-            modules["yfinance"].Ticker.return_value.get_sec_filings.return_value = []
+        yf = MagicMock()
+        with patch.dict(sys.modules, {"yfinance":yf}):
             with patch.object(q.news, "naver", return_value=[dict(items=[article])]):
                 self.assertEqual(q.news.lookup(stock,"2026-12-11","NMS")["date"],"2026-12-09")
                 self.assertIsNone(q.news.lookup(stock,"2026-12-12","NMS"))
+            yf.Ticker.assert_not_called()
 
-    def test_previous_filing_survives_news_outage(self):
-        stock = dict(code="005930",market="kospi",name="삼성전자")
-        filing = dict(datetime="2026-12-10T09:00",itemCode="005930",title="삼성전자 공시",disclosureId=101)
-        with patch.object(q.news,"naver",side_effect=[[filing],TimeoutError()]):
-            self.assertEqual(q.news.lookup(stock,"2026-12-11",None)["date"],"2026-12-10")
+    def test_failed_refresh_never_restores_a_legacy_filing(self):
+        previous = q.quote(BARS,"us",NOW)
+        legacy = dict(date=previous["as_of"], source="SEC 공시", title="보고서",
+                      url="https://finance.yahoo.com/sec-filing/AMD/123")
+        old = {"AMD":dict(previous, headline=legacy)}
+        def broken(*args):
+            raise TimeoutError()
+        for prices in (broken,lambda s:(BARS,None)):
+            result = q.refresh(REG,old,"one","AMD",prices,NOW,broken)
+            self.assertEqual(result["items"]["AMD"],previous)
+        self.assertIn("headline",old["AMD"])
+        old["AMD"]["headline"] = dict(date=previous["as_of"], source="언론사",title="AMD 신제품 출시",
+                                        url="https://n.news.naver.com/mnews/article/123/0000000001")
+        result = q.refresh(REG,old,"one","AMD",lambda s:(BARS,None),NOW,broken)
+        self.assertEqual(result["items"],old)
 
     def test_news_date_name_and_priority(self):
         def article(ts, title):
@@ -73,16 +81,6 @@ class Quotes(unittest.TestCase):
         kr = dict(code="005930", name="삼성전자", market="kospi")
         self.assertIsNone(q.news.pick_article(kr, day, [article("202612120001", "삼성전자 실적 발표")]))
         self.assertIsNone(q.news.pick_article(kr, day, [article("202612110001", "삼성전자 회장 자녀 근황")]))
-
-    def test_filings_have_correct_day_and_issuer(self):
-        day = "2026-12-11"
-        kr = dict(itemCode="005930", title="삼성전자 공급계약체결", datetime=day+"T10:00:00", disclosureId=123)
-        self.assertIsNone(q.news.kr_filing("035420", day, [kr]))
-        self.assertIsNone(q.news.kr_filing("005930", "2026-12-10", [kr]))
-        self.assertEqual(q.news.kr_filing("005930", day, [kr])["title"],kr["title"])
-        us = dict(type="10-Q",date=day,edgarUrl="https://finance.yahoo.com/sec-filing/NVDA/0000-26-123")
-        self.assertIn("분기", q.news.us_filing("NVDA", day, [us])["title"])
-        self.assertIsNone(q.news.us_filing("AMD", day, [us]))
 
     def test_news_failure_is_independent_of_prices(self):
         def broken(*args):

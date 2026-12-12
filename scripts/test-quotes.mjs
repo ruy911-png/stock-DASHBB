@@ -88,8 +88,17 @@ test('headlines show their actual publication date within three calendar days of
     assert.equal(row.quoteDay,'12/11 마감')
     assert.ok(row.newsTip.includes(date))
   }
+  const articleUrl=headline.url
+  for (const url of ['https://m.stock.naver.com/domestic/stock/005930/disclosure/123',
+                     'https://finance.yahoo.com/sec-filing/NVDA/123']) {
+    headline.url=url
+    assert.ok(!d.quoteView('NVDA').newsTitle)
+    assert.ok(!d.quoteView('NVDA').newsUrl)
+  }
+  headline.url=articleUrl
   headline.source='SEC 공시'
-  assert.equal(d.quoteView('NVDA').newsDate,'12/09 공시 ')
+  assert.ok(!d.quoteView('NVDA').newsTitle)
+  headline.source='언론사'
   for (const date of ['2026-12-08','2026-12-12','',undefined]) {
     headline.date=date
     assert.ok(!d.quoteView('NVDA').newsTitle)

@@ -106,7 +106,11 @@ def refresh(registry, old, mode, codes, fetch, now, headline=None, run=sequentia
     if not targets or any(not c or c not in stocks for c in targets):
         raise ValueError("저장소에 등록된 종목을 선택하세요")
 
-    items, errors, news_errors = old.copy(), {}, []
+    items = {code: entry.copy() for code, entry in old.items()}
+    for entry in items.values():
+        if not news.is_article(entry.get("headline")):
+            entry.pop("headline", None)
+    errors, news_errors = {}, []
     prices, stories = {}, {}
     for code in dict.fromkeys(targets):
         market = stocks[code]["market"]
@@ -144,7 +148,7 @@ def refresh(registry, old, mode, codes, fetch, now, headline=None, run=sequentia
             news_errors.append(code)
             print(code, "뉴스 조회 실패", type(story).__name__)
             previous = old.get(code, {})
-            if previous.get("as_of") == entry["as_of"] and previous.get("headline"):
+            if previous.get("as_of") == entry["as_of"] and news.is_article(previous.get("headline")):
                 entry["headline"] = previous["headline"]
         elif story:
             entry["headline"] = story
