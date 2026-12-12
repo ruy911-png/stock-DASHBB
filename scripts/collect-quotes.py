@@ -42,6 +42,10 @@ def quote(bars, market, now):
                 change_pct=round((close / previous - 1) * 100, 2), currency=currency)
 
 
+def listing_exchange(raw):
+    return {"NMS":"NASDAQ", "NGM":"NASDAQ", "NCM":"NASDAQ", "NYQ":"NYSE"}.get(raw)
+
+
 def history(symbol):
     import yfinance as yf
     ticker = yf.Ticker(symbol)
@@ -133,6 +137,10 @@ def refresh(registry, old, mode, codes, fetch, now, headline=None, run=sequentia
             entry = quote(bars, stocks[code]["market"], now)
             if entry["as_of"] < old.get(code, {}).get("as_of", ""):
                 raise ValueError("저장된 종가보다 과거")
+            if stocks[code]["market"] == "us":
+                listing = listing_exchange(exchange) if exchange else old.get(code, {}).get("exchange")
+                if listing in ("NASDAQ", "NYSE"):
+                    entry["exchange"] = listing
             items[code] = entry
             if headline:
                 stock = stocks[code]

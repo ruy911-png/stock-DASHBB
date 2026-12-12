@@ -18,6 +18,12 @@ BARS = [("2026-12-09", 125), ("2026-12-10", 100), ("2026-12-11", 110)]
 
 
 class Quotes(unittest.TestCase):
+    def test_listing_exchange(self):
+        for raw, expected in [('NMS','NASDAQ'),('NGM','NASDAQ'),('NCM','NASDAQ'),('NYQ','NYSE'),('ASE',None),(None,'NYSE')]:
+            old = {'AMD': {'exchange':'NYSE'}}
+            result = q.refresh(REG, old, 'one', 'AMD', lambda _: (BARS,raw), NOW)
+            self.assertEqual(result['items']['AMD'].get('exchange'),expected)
+
     def test_fallback_is_three_calendar_days_newest_first(self):
         stock = dict(code="005930", market="kospi", name="삼성전자")
         def article(ts):

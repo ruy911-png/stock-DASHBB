@@ -137,3 +137,11 @@ test('a valid article takes precedence, stale headlines and disclosures fall bac
   assert.equal(d.quoteView('AMD').quoteMove,'전일 대비 $5.00 상승')
   assert.ok(!d.quoteView('AMD').newsUrl)
 })
+
+test('stock exchange filters keep domestic stocks and unknown US listings separate',()=>{
+  const d=dashboard()
+  d.state.quotes={AMD:{exchange:'NASDAQ'},KO:{exchange:'NYSE'}}
+  for(const [code,market,key] of [['AMD','us','nasdaq'],['KO','us','nyse'],['XYZ','us','etc'],['005930','kospi','kospi'],['036930','kosdaq','kosdaq']]){
+    assert.equal(d.stockExchange({code,market}),key)
+  }
+})
