@@ -323,9 +323,12 @@ async function main() {
             const settings = label('설정').parentElement.getBoundingClientRect();
             return [el.getBoundingClientRect().width, getComputedStyle(normal).fontSize,
               row.getBoundingClientRect().height, row.firstElementChild.getBoundingClientRect().width,
-              Math.round(settings.top-last.bottom), getComputedStyle(label('설정')).fontSize];
+              Math.round(settings.top-last.bottom), getComputedStyle(label('설정')).fontSize,
+              getComputedStyle(label('설정')).fontWeight,
+              ['홈','종목분석','시황분석','차트분석','매매일지','주식공부','과거사례 분석']
+                .every(text=>Number(getComputedStyle(label(text)).fontWeight)>=700)];
           });
-          assert.deepEqual(metrics,[205,'15.5px',42,20,45,'15.5px']);
+          assert.deepEqual(metrics,[205,'15.5px',42,20,45,'15.5px','700',true]);
         }
         if (key === 'analysis') {
           const frame = page.frameLocator('iframe[title="차트분석"]');
@@ -343,8 +346,8 @@ async function main() {
           require('node:assert/strict').equal(await frame.locator('#preview').getAttribute('src'),preview);
           await frame.locator('#clear').click();
         }
-        if (key === 'home' && !opts.clicks.length) {
-          const cards = await page.locator('[data-home-card]').evaluateAll(nodes =>
+        if (['home','market'].includes(key) && !opts.clicks.length) {
+          const cards = await page.locator(key==='home' ? '[data-home-card]' : '[data-market-card]').evaluateAll(nodes =>
             nodes.map(el => {
               const {x,y,width,height}=el.getBoundingClientRect();
               const value=el.children[1];
@@ -353,17 +356,25 @@ async function main() {
             }));
           const assert = require('node:assert/strict');
           assert.equal(cards.length,8);
-          const heading=await page.getByText('한눈에 보기',{exact:true}).first().boundingBox();
+          const heading=await page.locator('[data-screen-label="'+def.marker+'"]').getByText(key==='home'?'한눈에 보기':'시황분석',{exact:true}).first().boundingBox();
           const toggle=await page.locator('[data-sidebar] div').filter({hasText:/^[‹›]$/}).first().boundingBox();
-          assert.ok(heading.x>=toggle.x+toggle.width+6, '메뉴 버튼과 홈 제목 간격 부족');
-          const body=await page.locator('[data-screen-label="홈"]').boundingBox();
-          console.log(width+'px 홈 본문 '+body.width+'px, 카드 '+cards[0].width.toFixed(1)+'px, 지수 '+cards[0].font+'px');
+          assert.ok(heading.x>=toggle.x+toggle.width+6, '메뉴 버튼과 제목 간격 부족');
+          const body=await page.locator('[data-screen-label="'+def.marker+'"]').boundingBox();
+          console.log(width+'px '+def.marker+' 본문 '+body.width+'px, 카드 '+cards[0].width.toFixed(1)+'px, 지수 '+cards[0].font+'px');
           assert.ok(cards.every(c=>c.fits),'지수 값이 카드 폭을 초과함');
           if (width>=720 && width<=900) {
             assert.ok(body.width>=width*0.60,'태블릿 본문 폭 부족');
             assert.ok(cards.every(c=>c.font>=22),'태블릿 지수 글자가 너무 작음');
           }
           assert.ok(cards.every(c => Math.abs(c.width-cards[0].width)<1 && c.height===cards[0].height));
+          if (key === 'market') {
+            const first=page.locator('[data-market-card]').first();
+            const name=(await first.locator('div').first().textContent()).trim();
+            let prompt;
+            page.once('dialog', async d=>{ prompt=d.message(); await d.dismiss(); });
+            await first.click({timeout:3500});
+            assert.equal(prompt,name+' 값');
+          }
           if (width >= 600) {
             assert.deepEqual(cards.map(c=>Math.round(c.x)),[0,1,2,0,1,2,0,1].map(i=>Math.round(cards[i].x)));
             assert.equal(new Set(cards.map(c=>Math.round(c.y))).size,3);
