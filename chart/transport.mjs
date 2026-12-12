@@ -1,5 +1,5 @@
 import {seal} from './crypto.mjs'
-import {report} from './core.mjs'
+import {maxPayloadChars, report} from './core.mjs'
 import {publicKey} from './public-key.mjs'
 
 const endpoint='https://api.github.com/repos/ruy911-png/stock-DASHBB'
@@ -27,7 +27,7 @@ export async function send(image,pub,api,wait=delay) {
   const id=crypto.randomUUID().replaceAll('-','')
   const title='chart-'+id
   const {payload,decode}=await seal(image,pub)
-  if (payload.length>65000) throw Error('차트 영역만 잘라 다시 올려 주세요.')
+  if (payload.length > maxPayloadChars) throw Error('차트 영역만 잘라 다시 올려 주세요.')
   await api({id,payload})
   for (let i=0;i<84;i++) {
     await wait()

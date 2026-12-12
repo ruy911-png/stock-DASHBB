@@ -16,22 +16,38 @@ export const labels = {
   pattern:'감지된 패턴', indicators:'주요 지표', bull:'강세 확인 조건', bear:'약세 확인 조건'
 }
 
+export const maxPayloadChars = 65000
+
+function validField(key, text) {
+  if (text === null) return key !== 'summary'
+  return typeof text === 'string' && text.trim().length > 0 &&
+    text.length <= 400 && !/data:image\//i.test(text)
+}
+
 export function report(value) {
   const fields = Object.keys(labels)
   if (!value || Object.keys(value).length !== fields.length ||
-      fields.some(k => !(k !== 'summary' && value[k] === null) &&
-        !(typeof value[k] === 'string' && value[k].trim() && value[k].length <= 400 && !/data:image\//i.test(value[k])))) {
+      !fields.every(key => validField(key, value[key]))) {
     throw Error('차트나 결과를 확인할 수 없어요. 가격 축과 봉이 선명한 차트로 다시 시도해 주세요.')
   }
   return value
 }
 
+function validTimestamp(at) {
+  return Number.isSafeInteger(at) && at >= 0 && Number.isFinite(new Date(at).getTime())
+}
+
 export function historyOf(json) {
-  try {
-    return JSON.parse(json).flatMap(row => {
-      try {
-        return Number.isSafeInteger(row.at) && row.at >= 0 && row.at <= 8640000000000000 ? [{at:row.at, report:report(row.report)}] : []
-      } catch { return [] }
-    }).slice(0,20)
-  } catch { return [] }
+  let rows
+  try { rows = JSON.parse(json) } catch { return [] }
+  if (!Array.isArray(rows)) return []
+  const entries = []
+  for (const row of rows) {
+    if (!validTimestamp(row?.at)) continue
+    try {
+      entries.push({at:row.at, report:report(row.report)})
+    } catch { continue }
+    if (entries.length === 20) break
+  }
+  return entries
 }

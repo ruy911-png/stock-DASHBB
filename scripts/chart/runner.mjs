@@ -4,7 +4,7 @@ import {join} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {spawnSync} from 'node:child_process'
 import {open,answer} from '../../chart/crypto.mjs'
-import {report} from '../../chart/core.mjs'
+import {maxPayloadChars, report} from '../../chart/core.mjs'
 
 const prompt=readFileSync(new URL('../../.claude/skills/chart-analysis/SKILL.md',import.meta.url),'utf8')
 export async function processChart(payload,jwk,invoke) {
@@ -39,7 +39,7 @@ if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
   try {
     const {GITHUB_EVENT_PATH,GITHUB_REPOSITORY,GITHUB_SHA,CHART_PRIVATE_KEY,GH_TOKEN}=process.env
     const {payload,id}=JSON.parse(readFileSync(GITHUB_EVENT_PATH,'utf8')).inputs
-    if (!/^[a-f0-9]{32}$/.test(id) || payload.length>65000) throw Error()
+    if (!/^[a-f0-9]{32}$/.test(id) || payload.length > maxPayloadChars) throw Error()
     const text=await processChart(payload,JSON.parse(CHART_PRIVATE_KEY),invoke)
     const response=await fetch('https://api.github.com/repos/'+GITHUB_REPOSITORY+'/check-runs',{
       method:'POST',headers:{Authorization:'Bearer '+GH_TOKEN,'Content-Type':'application/json'},
