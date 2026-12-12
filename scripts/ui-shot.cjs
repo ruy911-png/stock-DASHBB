@@ -311,6 +311,7 @@ async function main() {
       for (const key of opts.screens) {
         const def = SCREENS[key];
         await goScreen(page, def);
+        if (await page.locator('#__bundler_err').count()) throw Error('번들 리소스 로드 오류');
         if (key === 'home' && !opts.clicks.length) {
           const cards = await page.locator('[data-home-card]').evaluateAll(nodes =>
             nodes.map(el => {
