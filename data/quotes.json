@@ -1,0 +1,43 @@
+{
+  "items": {
+    "005930": {
+      "as_of": "2026-12-11",
+      "close": 175900.0,
+      "change_pct": -5.89,
+      "currency": "KRW"
+    },
+    "035420": {
+      "as_of": "2026-12-11",
+      "close": 159000.0,
+      "change_pct": -3.34,
+      "currency": "KRW"
+    },
+    "036930": {
+      "as_of": "2026-12-11",
+      "close": 137100.0,
+      "change_pct": -9.33,
+      "currency": "KRW"
+    },
+    "NVDA": {
+      "as_of": "2026-12-11",
+      "close": 127.53,
+      "change_pct": 1.56,
+      "currency": "USD"
+    },
+    "AMD": {
+      "as_of": "2026-12-11",
+      "close": 420.28,
+      "change_pct": 3.15,
+      "currency": "USD"
+    },
+    "GOOGL": {
+      "as_of": "2026-12-11",
+      "close": 268.85,
+      "change_pct": -1.15,
+      "currency": "USD"
+    }
+  },
+  "errors": {},
+  "requested": 6,
+  "request_id": "manual"
+}
