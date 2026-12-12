@@ -485,12 +485,22 @@
       "close": 90.36,
       "change_pct": -2.27,
       "currency": "USD"
+    },
+    "483650": {
+      "as_of": "2026-12-11",
+      "close": 141000.0,
+      "change_pct": 5.54,
+      "currency": "KRW",
+      "headline": {
+        "date": "2026-12-11",
+        "title": "(주)달바글로벌 주식선물 2단계 가격제한폭 확대요건 도달(상승)",
+        "source": "공시",
+        "url": "https://m.stock.naver.com/domestic/stock/483650/disclosure/223018442"
+      }
     }
   },
-  "errors": {
-    "483650": "IntegrityError"
-  },
+  "errors": {},
   "news_errors": [],
-  "requested": 68,
-  "request_id": "all-20261212-market-refresh"
+  "requested": 1,
+  "request_id": "dalba-20261212-retry"
 }
