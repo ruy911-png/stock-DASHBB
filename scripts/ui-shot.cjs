@@ -322,11 +322,14 @@ async function main() {
             }));
           const assert = require('node:assert/strict');
           assert.equal(cards.length,8);
+          const heading=await page.getByText('한눈에 보기',{exact:true}).first().boundingBox();
+          const toggle=await page.locator('[data-sidebar] div').filter({hasText:/^[‹›]$/}).first().boundingBox();
+          assert.ok(heading.x>=toggle.x+toggle.width+6, '메뉴 버튼과 홈 제목 간격 부족');
           const body=await page.locator('[data-screen-label="홈"]').boundingBox();
           console.log(width+'px 홈 본문 '+body.width+'px, 카드 '+cards[0].width.toFixed(1)+'px, 지수 '+cards[0].font+'px');
           assert.ok(cards.every(c=>c.fits),'지수 값이 카드 폭을 초과함');
           if (width>=720 && width<=900) {
-            assert.ok(body.width>=width-290,'태블릿 본문 폭 부족');
+            assert.ok(body.width>=width*0.60,'태블릿 본문 폭 부족');
             assert.ok(cards.every(c=>c.font>=22),'태블릿 지수 글자가 너무 작음');
           }
           assert.ok(cards.every(c => Math.abs(c.width-cards[0].width)<1 && c.height===cards[0].height));

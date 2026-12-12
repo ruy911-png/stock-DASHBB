@@ -105,7 +105,7 @@
       <div data-screen-label="홈">
         <div style="display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:24px; flex-wrap:wrap; gap:6px 16px;">
           <div>
-            <div style="font-size:28px; font-weight:800; letter-spacing:-.6px; white-space:nowrap;">한눈에 보기</div>
+            <div style="font-size:28px; font-weight:800; letter-spacing:-.6px; white-space:nowrap; margin-left:{{ homeTitleOffset }};">한눈에 보기</div>
           </div>
 
         </div>
@@ -3861,6 +3861,12 @@ SEPA + Trend + VCP + Pivot + Extension + Stop + **R/R ≥ 2** 모두 통과.
       };
     });
     const homeIndices = indices;
+    // Keep the menu toggle clear of the title while freeing space for three quotes.
+    const homeGutter = Math.min(40, Math.max(16, Math.round((mainContentWidth - 400) / 10)));
+    const homeWidth = Math.min(mainContentWidth, 1180) - 2 * homeGutter;
+    const homeCols = homeWidth >= 420 ? 3 : homeWidth >= 280 ? 2 : 1;
+    const cardWidth = (homeWidth - 12 * (homeCols - 1)) / homeCols;
+    const cardInset = Math.min(20, Math.max(10, Math.floor((cardWidth - 116) / 2)));
     // amount=null = 미확인(네이버 브리핑에 수급 카드가 없던 날, 2026-11-22) → 회색 '미확인', 막대 없음
     const flowKnown = f => f.amount !== null && f.amount !== undefined && f.amount !== '' && Number.isFinite(Number(f.amount));
     const flowMax = Math.max(...mk.flows.filter(flowKnown).map(f => Math.abs(Number(f.amount))), 1);
@@ -4074,9 +4080,10 @@ SEPA + Trend + VCP + Pivot + Extension + Stop + **R/R ≥ 2** 모두 통과.
       navItems,
       // 터치 기기만 크게(PC는 그대로): 글씨 14.5→16.5px, 아이콘 18→21px, 줄 높이 약 44→52px
       navFont: this.state.isTouch ? '16.5px' : '14.5px',
-      homeColumns: 'repeat(' + (mainContentWidth >= 460 ? 3 : mainContentWidth >= 335 ? 2 : 1) + ', minmax(0,1fr))',
-      homeCardPad: mainContentWidth < 635 ? '14px 10px' : '18px 20px',
-      homeNumber: mainContentWidth < 530 ? '18px' : mainContentWidth < 680 ? '22px' : '26px',
+      homeTitleOffset: Math.max(0, (sidebarW ? 24 : 44) - homeGutter) + 'px',
+      homeColumns: 'repeat(' + homeCols + ', minmax(0,1fr))',
+      homeCardPad: '18px ' + cardInset + 'px',
+      homeNumber: Math.min(26, Math.max(22, Math.floor((cardWidth - cardInset * 2 - 4) / 4.8))) + 'px',
       settingsIcon: lineIcon('settings'),
       settingsOpen: !!this.state.settingsOpen,
       noSaved: !(this.state.analyses || this.state.trades),
@@ -4086,7 +4093,7 @@ SEPA + Trend + VCP + Pivot + Extension + Stop + **R/R ≥ 2** 모두 통과.
       logoTitleSize: this.state.isTouch ? '17px' : '15.5px',
       logoSubSize: this.state.isTouch ? '12px' : '11px',
       // Preserve the original list width (220px sidebar + two 40px gutters).
-      pageGutter: (tab === 'home' || !sidebarW ? 40 : (300 - sidebarW) / 2) + 'px',
+      pageGutter: (tab === 'home' ? homeGutter : !sidebarW ? 40 : (300 - sidebarW) / 2) + 'px',
       sidebarWidth: sidebarW + 'px',
       sidebarPad: this.sidebarShown() ? '22px 14px' : '20px 0px',
       sidebarToggleLeft: sidebarW ? (sidebarW - 12) + 'px' : '10px',
