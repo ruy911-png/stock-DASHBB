@@ -18,5 +18,12 @@ test('masam rule note is a default study note with all sections',()=>{
 })
 test('study upload key is bumped so browsers reload the defaults once',()=>{
   const key = src.match(/const studyUploadKey = '([^']+)'/)?.[1]
-  assert.ok(key && key !== 'stockking_study_upload_20261012_v6', key)
+  assert.ok(key && !['stockking_study_upload_20261012_v6','stockking_study_upload_20261213_v7'].includes(key), key)
+})
+test('masam rule note is a visual report (inline charts, no external image files)',()=>{
+  const body = notesBlock.split("title: '마삼룰의 정의와 적용', body: `")[1].split('` },')[0]
+  assert.ok(body.trimStart().startsWith('한 줄 요약'), 'card preview starts with plain text')
+  assert.ok((body.match(/<svg /g)||[]).length >= 2, 'timeline charts')
+  assert.ok(body.includes('20년 최대 낙폭 (MDD)') && body.includes('20년 연수익'), 'bar charts')
+  assert.ok(!/<img |!\[/.test(body), 'no external images')
 })
