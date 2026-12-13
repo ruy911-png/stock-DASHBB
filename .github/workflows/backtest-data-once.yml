@@ -1,0 +1,38 @@
+# 1회용(사용자 요청 2026-12-13): 마삼룰 독립 백테스트용 일봉 데이터 수집.
+# 세션 네트워크에서 Yahoo가 막혀 있어 Actions에서 yfinance로 받아 작업 브랜치에 CSV로 커밋한다. main 대상 아님.
+name: backtest-data-once
+on:
+  push:
+    branches: [claude/jolly-brown-31vmx5]
+    paths: [.github/workflows/backtest-data-once.yml]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install yfinance==1.7.0 pandas==3.0.6 numpy==2.4.6
+      - name: 일봉 받기 (^IXIC, QQQ, ^VIX)
+        run: |
+          mkdir -p data/backtest
+          python3 - <<'PY'
+          import yfinance as yf
+          for sym, name in [("^IXIC","ixic"),("QQQ","qqq"),("^VIX","vix")]:
+              df = yf.Ticker(sym).history(start="1999-03-01", auto_adjust=False, actions=True)
+              df.index = df.index.tz_localize(None).date
+              df.index.name = "Date"
+              df.to_csv(f"data/backtest/{name}.csv")
+              print(sym, len(df), df.index[0], df.index[-1])
+          PY
+      - name: 커밋
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/backtest
+          git commit -m "백테스트용 일봉 데이터 (1회용, yfinance)"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
