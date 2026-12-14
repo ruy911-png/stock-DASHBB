@@ -1710,7 +1710,7 @@ class Component extends DCLogic {
       // 종목분석과 마찬가지로, 새 기본 노트를 추가해도 이미 LS_STUDY가 채워진
       // 브라우저에서는 예전 캐시가 항상 우선돼 새 노트가 영원히 안 보인다.
       // 버전 키를 올릴 때마다 한 번 강제로 최신 기본 노트로 덮어쓴다.
-      const studyUploadKey = 'stockking_study_upload_20261214_v9'; // 2026-12-14 금리와 주가·SEPA 노트를 본문 내용만으로 시각화(사용자 요청)
+      const studyUploadKey = 'stockking_study_upload_20261214_v10'; // 2026-12-14 잭슨홀 노트를 본문 내용만으로 시각화(사용자 요청)
       if (localStorage.getItem(studyUploadKey) !== 'done') {
         localStorage.setItem(this.LS_STUDY, JSON.stringify(this.study.notes));
         localStorage.setItem(studyUploadKey, 'done');
@@ -2661,12 +2661,7 @@ Pivot은 Base 상단이나 마지막 contraction 상단처럼 **명확한 저항
 
 역사적으로도 주요 통화정책 변화가 잭슨홀에서 제시됐다.
 
-- **2010년**: 버냉키 의장이 추가 양적완화(QE2) 가능성을 시사
-- **2012년**: QE3 가능성을 강조
-- **2018년**: 파월 의장이 자연이자율 등 추정치보다 실제 데이터 중심의 정책 운용을 강조
-- **2020년**: 유연한 평균물가목표제(FAIT) 도입
-- **2022년**: 인플레이션 억제를 위해 긴축을 지속하겠다는 강한 매파적 메시지
-- **2024~2025년**: 금리 인하 및 정책 완화 방향에 대한 시장 기대가 강화
+<div style="border-left:2px solid #E6E6EE; margin:10px 0 12px 6px; padding-left:14px; display:flex; flex-direction:column; gap:8px;"><div style="position:relative;"><span style="position:absolute; left:-21px; top:5px; width:10px; height:10px; border-radius:50%; background:#1E8E5A;"></span><span style="font-size:12.5px; font-weight:800; color:#1E8E5A;">2010년</span><span style="font-size:13.5px; color:#3A3A4E; margin-left:8px;">버냉키 의장, 추가 양적완화(QE2) 가능성 시사</span></div><div style="position:relative;"><span style="position:absolute; left:-21px; top:5px; width:10px; height:10px; border-radius:50%; background:#1E8E5A;"></span><span style="font-size:12.5px; font-weight:800; color:#1E8E5A;">2012년</span><span style="font-size:13.5px; color:#3A3A4E; margin-left:8px;">QE3 가능성 강조</span></div><div style="position:relative;"><span style="position:absolute; left:-21px; top:5px; width:10px; height:10px; border-radius:50%; background:#3A3A4E;"></span><span style="font-size:12.5px; font-weight:800; color:#3A3A4E;">2018년</span><span style="font-size:13.5px; color:#3A3A4E; margin-left:8px;">파월 의장, 자연이자율 등 추정치보다 실제 데이터 중심의 정책 운용 강조</span></div><div style="position:relative;"><span style="position:absolute; left:-21px; top:5px; width:10px; height:10px; border-radius:50%; background:#1E8E5A;"></span><span style="font-size:12.5px; font-weight:800; color:#1E8E5A;">2020년</span><span style="font-size:13.5px; color:#3A3A4E; margin-left:8px;">유연한 평균물가목표제(FAIT) 도입</span></div><div style="position:relative;"><span style="position:absolute; left:-21px; top:5px; width:10px; height:10px; border-radius:50%; background:#C0392B;"></span><span style="font-size:12.5px; font-weight:800; color:#C0392B;">2022년</span><span style="font-size:13.5px; color:#3A3A4E; margin-left:8px;">인플레이션 억제를 위해 긴축을 지속하겠다는 강한 매파적 메시지</span></div><div style="position:relative;"><span style="position:absolute; left:-21px; top:5px; width:10px; height:10px; border-radius:50%; background:#1E8E5A;"></span><span style="font-size:12.5px; font-weight:800; color:#1E8E5A;">2024~2025년</span><span style="font-size:13.5px; color:#3A3A4E; margin-left:8px;">금리 인하 및 정책 완화 방향에 대한 시장 기대 강화</span></div></div><div style="font-size:11.5px; color:#8A8AA0; margin:-4px 0 12px;">● 초록 완화 · 빨강 매파 · 회색 중립 (본문 표현 기준)</div>
 
 핵심적으로 잭슨홀의 중요성은 **정책 결정 자체보다 연준의 정책 반응 함수가 어떻게 변하고 있는지를 시장이 읽는 자리**라는 데 있다.
 
@@ -2676,21 +2671,13 @@ Pivot은 Base 상단이나 마지막 contraction 상단처럼 **명확한 저항
 
 잭슨홀 연설 전후의 주가 반응은 크게 **단기 변동성 확대**와 **중기 추세 형성**으로 구분할 수 있다.
 
-원문에서 제시된 분석에 따르면 2006~2025년 연준 의장 연설 당일 S&P 500의 평균 절대 등락률은 약 **1.03%**로, 일반적인 8월 거래일의 평균 변동폭보다 큰 것으로 나타난다. 연설 직전에는 정책 불확실성 때문에 VIX가 상승하고, 연설 이후에는 정책 해석에 따라 금리·주식·달러가 재평가되는 경향이 있다.
+원문에서 제시된 분석에 따르면 2006~2025년 연준 의장 연설 당일 S&P 500의 평균 절대 등락률은 약 <b>1.03%</b>로, 일반적인 8월 거래일의 평균 변동폭보다 큰 것으로 나타난다. 연설 직전에는 정책 불확실성 때문에 VIX가 상승하고, 연설 이후에는 정책 해석에 따라 금리·주식·달러가 재평가되는 경향이 있다.
 
 다만 잭슨홀 이후 중기 주가 흐름은 연설 당일 반응과 반드시 일치하지 않는다. 원문은 2000년 이후 잭슨홀 종료 후 약 3개월 동안 S&P 500 상승 비율이 높았다고 설명한다. 즉, 연설 당일의 충격보다는 이후 실제 경기와 통화정책 경로가 중기 방향을 결정한다는 해석이다.
 
 ### 대표 사례
 
-| 연도 | 정책 메시지 | S&P 500 반응 | 의미 |
-|---|---|---:|---|
-| 2018 | 점진적 긴축·데이터 의존 | +0.62% | 이후 무역갈등·긴축 부담으로 조정 |
-| 2019 | 경기 확장 유지 의지 | -2.59% | 이후 금리 인하 기대 강화 |
-| 2020 | FAIT 도입 | +0.17% | 장기 완화정책 기대 형성 |
-| 2021 | 인플레이션 일시적 판단 | +0.88% | 완화적 정책 지속 기대 |
-| 2022 | 강한 인플레이션 억제 의지 | -3.37% | 대표적인 매파적 쇼크 |
-| 2024 | 금리 인하 전환 시사 | +1.15% | 완화적 피벗 기대 강화 |
-| 2025 | 노동시장 둔화·인하 가능성 강조 | +1.52% | 연착륙 기대 강화 |
+<div style="background:#F7F7FB; border:1px solid #E6E6EE; border-radius:14px; padding:10px 12px; margin:10px 0 12px;"><div style="font-size:12px; font-weight:800; color:#6B62F0; margin-bottom:2px;">연설 당일 S&amp;P 500 반응 · 정책 메시지 · 의미</div><div style="padding:8px 0; border-bottom:1px solid #EFEFF4;"><div style="display:flex; align-items:center; gap:8px;"><span style="width:38px; font-size:12.5px; font-weight:800; color:#3A3A4E;">2018</span><div style="flex:1; display:flex; align-items:center;"><div style="flex:1; display:flex; justify-content:flex-end;"></div><div style="width:1px; height:18px; background:#B7B7C6;"></div><div style="flex:1; display:flex;"><div style="width:18.4%; height:12px; background:#1E8E5A; border-radius:0 4px 4px 0;"></div></div></div><span style="width:54px; text-align:right; font-size:12.5px; font-weight:800; color:#1E8E5A;">+0.62%</span></div><div style="font-size:12px; color:#3A3A4E; margin:3px 0 0 46px;"><b>점진적 긴축·데이터 의존</b> <span style="color:#8A8AA0;">· 이후 무역갈등·긴축 부담으로 조정</span></div></div><div style="padding:8px 0; border-bottom:1px solid #EFEFF4;"><div style="display:flex; align-items:center; gap:8px;"><span style="width:38px; font-size:12.5px; font-weight:800; color:#3A3A4E;">2019</span><div style="flex:1; display:flex; align-items:center;"><div style="flex:1; display:flex; justify-content:flex-end;"><div style="width:76.9%; height:12px; background:#C0392B; border-radius:4px 0 0 4px;"></div></div><div style="width:1px; height:18px; background:#B7B7C6;"></div><div style="flex:1; display:flex;"></div></div><span style="width:54px; text-align:right; font-size:12.5px; font-weight:800; color:#C0392B;">-2.59%</span></div><div style="font-size:12px; color:#3A3A4E; margin:3px 0 0 46px;"><b>경기 확장 유지 의지</b> <span style="color:#8A8AA0;">· 이후 금리 인하 기대 강화</span></div></div><div style="padding:8px 0; border-bottom:1px solid #EFEFF4;"><div style="display:flex; align-items:center; gap:8px;"><span style="width:38px; font-size:12.5px; font-weight:800; color:#3A3A4E;">2020</span><div style="flex:1; display:flex; align-items:center;"><div style="flex:1; display:flex; justify-content:flex-end;"></div><div style="width:1px; height:18px; background:#B7B7C6;"></div><div style="flex:1; display:flex;"><div style="width:5.0%; height:12px; background:#1E8E5A; border-radius:0 4px 4px 0;"></div></div></div><span style="width:54px; text-align:right; font-size:12.5px; font-weight:800; color:#1E8E5A;">+0.17%</span></div><div style="font-size:12px; color:#3A3A4E; margin:3px 0 0 46px;"><b>FAIT 도입</b> <span style="color:#8A8AA0;">· 장기 완화정책 기대 형성</span></div></div><div style="padding:8px 0; border-bottom:1px solid #EFEFF4;"><div style="display:flex; align-items:center; gap:8px;"><span style="width:38px; font-size:12.5px; font-weight:800; color:#3A3A4E;">2021</span><div style="flex:1; display:flex; align-items:center;"><div style="flex:1; display:flex; justify-content:flex-end;"></div><div style="width:1px; height:18px; background:#B7B7C6;"></div><div style="flex:1; display:flex;"><div style="width:26.1%; height:12px; background:#1E8E5A; border-radius:0 4px 4px 0;"></div></div></div><span style="width:54px; text-align:right; font-size:12.5px; font-weight:800; color:#1E8E5A;">+0.88%</span></div><div style="font-size:12px; color:#3A3A4E; margin:3px 0 0 46px;"><b>인플레이션 일시적 판단</b> <span style="color:#8A8AA0;">· 완화적 정책 지속 기대</span></div></div><div style="padding:8px 0; border-bottom:1px solid #EFEFF4;"><div style="display:flex; align-items:center; gap:8px;"><span style="width:38px; font-size:12.5px; font-weight:800; color:#3A3A4E;">2022</span><div style="flex:1; display:flex; align-items:center;"><div style="flex:1; display:flex; justify-content:flex-end;"><div style="width:100.0%; height:12px; background:#C0392B; border-radius:4px 0 0 4px;"></div></div><div style="width:1px; height:18px; background:#B7B7C6;"></div><div style="flex:1; display:flex;"></div></div><span style="width:54px; text-align:right; font-size:12.5px; font-weight:800; color:#C0392B;">-3.37%</span></div><div style="font-size:12px; color:#3A3A4E; margin:3px 0 0 46px;"><b>강한 인플레이션 억제 의지</b> <span style="color:#8A8AA0;">· 대표적인 매파적 쇼크</span></div></div><div style="padding:8px 0; border-bottom:1px solid #EFEFF4;"><div style="display:flex; align-items:center; gap:8px;"><span style="width:38px; font-size:12.5px; font-weight:800; color:#3A3A4E;">2024</span><div style="flex:1; display:flex; align-items:center;"><div style="flex:1; display:flex; justify-content:flex-end;"></div><div style="width:1px; height:18px; background:#B7B7C6;"></div><div style="flex:1; display:flex;"><div style="width:34.1%; height:12px; background:#1E8E5A; border-radius:0 4px 4px 0;"></div></div></div><span style="width:54px; text-align:right; font-size:12.5px; font-weight:800; color:#1E8E5A;">+1.15%</span></div><div style="font-size:12px; color:#3A3A4E; margin:3px 0 0 46px;"><b>금리 인하 전환 시사</b> <span style="color:#8A8AA0;">· 완화적 피벗 기대 강화</span></div></div><div style="padding:8px 0; border-bottom:1px solid #EFEFF4;"><div style="display:flex; align-items:center; gap:8px;"><span style="width:38px; font-size:12.5px; font-weight:800; color:#3A3A4E;">2025</span><div style="flex:1; display:flex; align-items:center;"><div style="flex:1; display:flex; justify-content:flex-end;"></div><div style="width:1px; height:18px; background:#B7B7C6;"></div><div style="flex:1; display:flex;"><div style="width:45.1%; height:12px; background:#1E8E5A; border-radius:0 4px 4px 0;"></div></div></div><span style="width:54px; text-align:right; font-size:12.5px; font-weight:800; color:#1E8E5A;">+1.52%</span></div><div style="font-size:12px; color:#3A3A4E; margin:3px 0 0 46px;"><b>노동시장 둔화·인하 가능성 강조</b> <span style="color:#8A8AA0;">· 연착륙 기대 강화</span></div></div></div>
 
 가장 중요한 사례는 **2022년**이다. 시장이 긴축 속도 조절을 기대하던 상황에서 파월 의장이 고금리 유지 필요성과 경제적 고통을 감수해야 한다는 메시지를 내놓자 S&P 500이 하루에 3% 이상 하락했다.
 
@@ -2704,25 +2691,9 @@ Pivot은 Base 상단이나 마지막 contraction 상단처럼 **명확한 저항
 
 잭슨홀에서 연준의 정책 방향이 바뀌면 한국 시장에는 다음 경로로 영향이 전달된다.
 
-**연준 메시지 → 미국 국채금리 → 달러 가치 → 원/달러 환율 → 외국인 수급 → KOSPI**
+<div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:10px 0 12px; font-size:12.5px;"><span style="background:#EFEDFE; color:#6B62F0; font-weight:700; border-radius:10px; padding:6px 9px;">연준 메시지</span><span style="color:#B7B7C6;">→</span><span style="background:#EFEDFE; color:#6B62F0; font-weight:700; border-radius:10px; padding:6px 9px;">미국 국채금리</span><span style="color:#B7B7C6;">→</span><span style="background:#EFEDFE; color:#6B62F0; font-weight:700; border-radius:10px; padding:6px 9px;">달러 가치</span><span style="color:#B7B7C6;">→</span><span style="background:#EFEDFE; color:#6B62F0; font-weight:700; border-radius:10px; padding:6px 9px;">원/달러 환율</span><span style="color:#B7B7C6;">→</span><span style="background:#EFEDFE; color:#6B62F0; font-weight:700; border-radius:10px; padding:6px 9px;">외국인 수급</span><span style="color:#B7B7C6;">→</span><span style="background:#EFEDFE; color:#6B62F0; font-weight:700; border-radius:10px; padding:6px 9px;">KOSPI</span></div>
 
-### 매파적 메시지
-
-미국 금리 상승
-→ 달러 강세
-→ 원/달러 환율 상승
-→ 외국인 자금 이탈 압력
-→ 한국 증시 약세 가능성 증가
-
-특히 고PER 성장주, 기술주, 고부채 기업은 할인율 상승의 영향을 크게 받을 수 있다.
-
-### 비둘기파적 메시지
-
-미국 금리 하락
-→ 달러 약세
-→ 원화 강세
-→ 외국인 자금 유입 여건 개선
-→ 국내 위험자산 반등 가능성 증가
+<div style="display:flex; flex-wrap:wrap; gap:10px; margin:10px 0 12px;"><div style="flex:1 1 200px; background:#FCEBEC; border-radius:14px; padding:12px;"><div style="font-size:12.5px; font-weight:800; color:#C0392B; margin-bottom:8px;">매파적 메시지</div><div style="display:flex; flex-direction:column; gap:4px; font-size:13px; color:#3A3A4E;"><div style="background:#fff; border-radius:10px; padding:6px 10px;">미국 금리 상승</div><div style="color:#C0392B; text-align:center; font-size:11px;">↓</div><div style="background:#fff; border-radius:10px; padding:6px 10px;">달러 강세</div><div style="color:#C0392B; text-align:center; font-size:11px;">↓</div><div style="background:#fff; border-radius:10px; padding:6px 10px;">원/달러 환율 상승</div><div style="color:#C0392B; text-align:center; font-size:11px;">↓</div><div style="background:#fff; border-radius:10px; padding:6px 10px;">외국인 자금 이탈 압력</div><div style="color:#C0392B; text-align:center; font-size:11px;">↓</div><div style="background:#fff; border-radius:10px; padding:6px 10px;">한국 증시 약세 가능성 증가</div></div><div style="font-size:12px; color:#3A3A4E; margin-top:8px; line-height:1.6;">특히 고PER 성장주, 기술주, 고부채 기업은 할인율 상승의 영향을 크게 받을 수 있다.</div></div><div style="flex:1 1 200px; background:#E7F6EE; border-radius:14px; padding:12px;"><div style="font-size:12.5px; font-weight:800; color:#1E8E5A; margin-bottom:8px;">비둘기파적 메시지</div><div style="display:flex; flex-direction:column; gap:4px; font-size:13px; color:#3A3A4E;"><div style="background:#fff; border-radius:10px; padding:6px 10px;">미국 금리 하락</div><div style="color:#1E8E5A; text-align:center; font-size:11px;">↓</div><div style="background:#fff; border-radius:10px; padding:6px 10px;">달러 약세</div><div style="color:#1E8E5A; text-align:center; font-size:11px;">↓</div><div style="background:#fff; border-radius:10px; padding:6px 10px;">원화 강세</div><div style="color:#1E8E5A; text-align:center; font-size:11px;">↓</div><div style="background:#fff; border-radius:10px; padding:6px 10px;">외국인 자금 유입 여건 개선</div><div style="color:#1E8E5A; text-align:center; font-size:11px;">↓</div><div style="background:#fff; border-radius:10px; padding:6px 10px;">국내 위험자산 반등 가능성 증가</div></div><div style="font-size:12px; color:#3A3A4E; margin-top:8px; line-height:1.6;"></div></div></div>
 
 원화 강세 환경에서는 항공·전력·가스 등 원재료 수입 비중이 높은 업종과 달러 부채가 많은 기업의 부담이 줄어들 수 있다.
 
@@ -2740,9 +2711,7 @@ Pivot은 Base 상단이나 마지막 contraction 상단처럼 **명확한 저항
 
 따라서 한국 시장에서는 잭슨홀 연설 자체보다 다음 세 가지를 동시에 확인하는 것이 중요하다.
 
-1. 미국 2년물·10년물 국채금리
-2. 달러 인덱스와 원/달러 환율
-3. 외국인 KOSPI·선물 수급
+<div style="display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 12px;"><div style="flex:1 1 140px; background:#F7F7FB; border:1px solid #E6E6EE; border-radius:12px; padding:10px 12px;"><div style="font-size:18px; font-weight:800; color:#6B62F0;">1</div><div style="font-size:13px; color:#3A3A4E; margin-top:2px;">미국 2년물·10년물 국채금리</div></div><div style="flex:1 1 140px; background:#F7F7FB; border:1px solid #E6E6EE; border-radius:12px; padding:10px 12px;"><div style="font-size:18px; font-weight:800; color:#6B62F0;">2</div><div style="font-size:13px; color:#3A3A4E; margin-top:2px;">달러 인덱스와 원/달러 환율</div></div><div style="flex:1 1 140px; background:#F7F7FB; border:1px solid #E6E6EE; border-radius:12px; padding:10px 12px;"><div style="font-size:18px; font-weight:800; color:#6B62F0;">3</div><div style="font-size:13px; color:#3A3A4E; margin-top:2px;">외국인 KOSPI·선물 수급</div></div></div>
 
 ---
 
@@ -2750,22 +2719,11 @@ Pivot은 Base 상단이나 마지막 contraction 상단처럼 **명확한 저항
 
 잭슨홀의 정책 시그널은 대체로 세 단계로 시장에 전달된다.
 
-### 1차 효과 — 금리·환율
-
-정책 기대가 바뀌면서 미국 국채금리와 달러 가치가 즉각 움직인다.
-
-### 2차 효과 — 주식 밸류에이션
-
-국채금리와 실질금리가 상승하면 주식의 할인율이 높아진다.
-특히 미래 이익 비중이 큰 고PER 기술주와 성장주가 상대적으로 큰 영향을 받는다.
-
-### 3차 효과 — 실물경제
-
-고금리가 장기화되면 기업의 자본조달비용(WACC)이 올라가고 설비투자와 소비가 둔화될 수 있다. 신흥국에서는 자본 유출과 부채 상환 부담이 동시에 증가할 수 있다.
+<div style="display:flex; flex-direction:column; gap:4px; margin:10px 0 12px;"><div style="background:#F7F7FB; border:1px solid #E6E6EE; border-radius:12px; padding:10px 12px;"><div style="font-size:13px; font-weight:800; color:#6B62F0;">1차 효과 — 금리·환율</div><div style="font-size:13px; color:#3A3A4E; margin-top:4px; line-height:1.6;">정책 기대가 바뀌면서 미국 국채금리와 달러 가치가 즉각 움직인다.</div></div><div style="color:#6B62F0; text-align:center; font-size:12px;">↓</div><div style="background:#F7F7FB; border:1px solid #E6E6EE; border-radius:12px; padding:10px 12px;"><div style="font-size:13px; font-weight:800; color:#6B62F0;">2차 효과 — 주식 밸류에이션</div><div style="font-size:13px; color:#3A3A4E; margin-top:4px; line-height:1.6;">국채금리와 실질금리가 상승하면 주식의 할인율이 높아진다. 특히 미래 이익 비중이 큰 고PER 기술주와 성장주가 상대적으로 큰 영향을 받는다.</div></div><div style="color:#6B62F0; text-align:center; font-size:12px;">↓</div><div style="background:#F7F7FB; border:1px solid #E6E6EE; border-radius:12px; padding:10px 12px;"><div style="font-size:13px; font-weight:800; color:#6B62F0;">3차 효과 — 실물경제</div><div style="font-size:13px; color:#3A3A4E; margin-top:4px; line-height:1.6;">고금리가 장기화되면 기업의 자본조달비용(WACC)이 올라가고 설비투자와 소비가 둔화될 수 있다. 신흥국에서는 자본 유출과 부채 상환 부담이 동시에 증가할 수 있다.</div></div></div>
 
 즉,
 
-> **잭슨홀 → 금리·달러 → 밸류에이션 → 자금 이동 → 실물경제**
+<div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:10px 0 12px; font-size:12.5px;"><span style="background:#EFEDFE; color:#6B62F0; font-weight:700; border-radius:10px; padding:6px 9px;">잭슨홀</span><span style="color:#B7B7C6;">→</span><span style="background:#EFEDFE; color:#6B62F0; font-weight:700; border-radius:10px; padding:6px 9px;">금리·달러</span><span style="color:#B7B7C6;">→</span><span style="background:#EFEDFE; color:#6B62F0; font-weight:700; border-radius:10px; padding:6px 9px;">밸류에이션</span><span style="color:#B7B7C6;">→</span><span style="background:#EFEDFE; color:#6B62F0; font-weight:700; border-radius:10px; padding:6px 9px;">자금 이동</span><span style="color:#B7B7C6;">→</span><span style="background:#EFEDFE; color:#6B62F0; font-weight:700; border-radius:10px; padding:6px 9px;">실물경제</span></div>
 
 순서로 영향을 추적하는 것이 핵심이다.
 
@@ -2779,12 +2737,7 @@ Pivot은 Base 상단이나 마지막 contraction 상단처럼 **명확한 저항
 
 따라서 투자 판단에서는 다음 순서가 유효하다.
 
-**잭슨홀 발언 확인
-→ 미국 2년물 금리 확인
-→ 달러·원화 방향 확인
-→ 시장의 금리 인하/인상 기대 변화 확인
-→ 외국인 수급 확인
-→ 주식 비중 조정**
+<div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:10px 0 12px; font-size:12.5px;"><span style="background:#EFEDFE; color:#6B62F0; font-weight:700; border-radius:10px; padding:6px 9px;">잭슨홀 발언 확인</span><span style="color:#B7B7C6;">→</span><span style="background:#EFEDFE; color:#6B62F0; font-weight:700; border-radius:10px; padding:6px 9px;">미국 2년물 금리 확인</span><span style="color:#B7B7C6;">→</span><span style="background:#EFEDFE; color:#6B62F0; font-weight:700; border-radius:10px; padding:6px 9px;">달러·원화 방향 확인</span><span style="color:#B7B7C6;">→</span><span style="background:#EFEDFE; color:#6B62F0; font-weight:700; border-radius:10px; padding:6px 9px;">시장의 금리 인하/인상 기대 변화 확인</span><span style="color:#B7B7C6;">→</span><span style="background:#EFEDFE; color:#6B62F0; font-weight:700; border-radius:10px; padding:6px 9px;">외국인 수급 확인</span><span style="color:#B7B7C6;">→</span><span style="background:#EFEDFE; color:#6B62F0; font-weight:700; border-radius:10px; padding:6px 9px;">주식 비중 조정</span></div>
 
 ### 한 줄 결론
 

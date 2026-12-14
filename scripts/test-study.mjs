@@ -52,3 +52,21 @@ test('study upload key moves past v8 so the new visuals reach every device',()=>
   const key = src.match(/const studyUploadKey = '([^']+)'/)?.[1]
   assert.notEqual(key, 'stockking_study_upload_20261213_v8')
 })
+// 사용자 요청 2026-12-14: 잭슨홀 노트도 기재된 내용만으로 시각화. 원문에 없던 % 숫자는 넣지 않는다.
+test('Jackson Hole note is visualized with only its original numbers and statements',()=>{
+  const b = bodyOf('잭슨홀 미팅과 통화정책 시그널링')
+  assert.ok(b.trimStart().startsWith('## 1. 잭슨홀 미팅의 성격과 역사적 의미'), 'card preview unchanged')
+  for (const h of ['## 2. 잭슨홀과 미국 증시 변동성','## 3. 한국 금융시장으로의 전달 경로','## 4. 한국은행 통화정책에 미치는 영향','## 5. 자산시장 재평가 메커니즘','## 6. 투자 관점의 핵심 결론'])
+    assert.ok(b.includes(h), h)
+  for (const s of ['+0.62%','-2.59%','+0.17%','+0.88%','-3.37%','+1.15%','+1.52%','1.03%','QE2','QE3','FAIT','WACC','비공식 포워드 가이던스','시장에 이미 반영된 기대와 실제 메시지 사이의 차이'])
+    assert.ok(b.includes(s), s)
+  const allowed = new Set(['+0.62%','-2.59%','+0.17%','+0.88%','-3.37%','+1.15%','+1.52%','1.03%','3%'])
+  const text = b.replace(/<[^>]+>/g,' ')
+  for (const n of text.match(/[+-]?\d+(?:\.\d+)?%/g)||[]) assert.ok(allowed.has(n), 'new number: '+n)
+  assert.ok(/<div style=/.test(b), 'visual blocks')
+  assert.ok(!/<img |!\[/.test(b), 'no external images')
+})
+test('study upload key moves past v9 for the Jackson Hole visual',()=>{
+  const key = src.match(/const studyUploadKey = '([^']+)'/)?.[1]
+  assert.notEqual(key, 'stockking_study_upload_20261214_v9')
+})
