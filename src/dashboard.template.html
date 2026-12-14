@@ -78,15 +78,15 @@
   .stock-core, .stock-actions, .stock-tools {display:flex; align-items:center; gap:10px;}
   .stock-core button, .stock-actions button, .stock-tools button {cursor:pointer; font:inherit; background:none; color:inherit; border:0; padding:0;}
   .stock-core .stock-tick {width:18px; height:18px; border:1.5px solid; color:white; border-radius:5px; font-size:12px; flex-shrink:0;}
-  .stock-name {font-size:17px; font-weight:800; color:#212132; letter-spacing:-.3px; overflow-wrap:anywhere;}
-  .stock-name .stock-code {font-size:13px; font-weight:600; color:#71748A; margin-left:3px; letter-spacing:.2px;}
-  .stock-note {display:flex; gap:4px; font-size:14px; font-weight:500; color:#626579; margin-top:5px; line-height:1.45;}
+  .stock-name {font-size:15px; font-weight:800; color:#212132; letter-spacing:-.3px; overflow-wrap:anywhere;}
+  .stock-name .stock-code {font-size:12px; font-weight:600; color:#71748A; margin-left:3px; letter-spacing:.2px;}
+  .stock-note {display:flex; gap:4px; font-size:12px; font-weight:500; color:#626579; margin-top:5px; line-height:1.45;}
   .stock-name {cursor:pointer; display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden;}
   .stock-news:hover {text-decoration:underline;}
   .stock-news, .stock-move {min-width:0; text-decoration:none; display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden; color:inherit;}
   .stock-core .stock-quote {text-align:right; font-variant-numeric:tabular-nums; flex-shrink:0; min-height:42px;}
-  .stock-quote .stock-pct {display:inline-block; padding:2px 6px; border-radius:6px; font-size:13px; font-weight:750; margin:3px 0;}
-  .stock-asof {color:#686B7E; font-size:11.5px;}
+  .stock-quote .stock-pct {display:inline-block; padding:2px 6px; border-radius:6px; font-size:12px; font-weight:750; margin:3px 0;}
+  .stock-asof {color:#686B7E; font-size:11px;}
   .stock-core .stock-more {width:28px; height:40px; font-size:15px; color:#72748A;}
   .stock-actions, .stock-tools {justify-content:flex-end; flex-wrap:wrap; gap:6px; margin-top:10px;}
   .stock-actions button, .stock-tools button {font-size:13px; font-weight:700; border-radius:9px; background:#F3F3F8; padding:9px 12px; white-space:nowrap;}
@@ -96,8 +96,6 @@
   @media(max-width:480px) {
     .stock-line {padding:12px 9px;}
     .stock-core {gap:6px;}
-    .stock-name {font-size:15px;}
-    .stock-note {font-size:12px;}
   }
 </style>
 <script src="e9fb1970-2556-4576-b0c1-afb06c017ead"></script>
@@ -370,7 +368,7 @@
                   </sc-if>
                 </div>
                 <button class="stock-quote" onclick="{{ a.onQuote }}" title="이 종목만 시세 갱신">
-                  <div style="font-size:16px; font-weight:800;">{{ a.quotePrice }}</div>
+                  <div style="font-size:15px; font-weight:800;">{{ a.quotePrice }}</div>
                   <sc-if value="{{ a.quotePct }}" hint-placeholder-val="{{ false }}">
                     <span class="stock-pct" style="color:{{ a.quoteColor }}; background:{{ a.quoteBg }};">{{ a.quotePct }}</span>
                   </sc-if>
