@@ -27,3 +27,28 @@ test('masam rule note is a visual report (inline charts, no external image files
   assert.ok(body.includes('20년 최대 낙폭 (MDD)') && body.includes('20년 연수익'), 'bar charts')
   assert.ok(!/<img |!\[/.test(body), 'no external images')
 })
+// 사용자 요청 2026-12-14: 금리와 주가의 관계·SEPA 노트를 '기재된 내용만 가지고' 시각화. 새 숫자·사실은 넣지 않는다.
+const bodyOf = t => notesBlock.split(`title: '${t}', body: \``)[1]?.split('` },')[0] || ''
+test('rate note is visualized with only its original statements',()=>{
+  const b = bodyOf('금리와 주가의 관계')
+  assert.ok(b.trimStart().startsWith('금리가 오르면'), 'card preview starts with plain text')
+  for (const s of ['미래 이익의 현재가치','성장주','위험자산 선호','경기침체','2001·2007년','과거사례 분석'])
+    assert.ok(b.includes(s), s)
+  assert.ok(/<div style=/.test(b), 'visual blocks')
+  assert.ok(!/<img |!\[/.test(b), 'no external images')
+  const nums = (b.replace(/<[^>]+>/g,' ').match(/\d+(\.\d+)?%/g)||[])
+  assert.deepEqual(nums, [], 'no new percentages')
+})
+test('SEPA note keeps every original rule and adds inline visuals',()=>{
+  const b = bodyOf('SEPA 기반 종목추천 방법론')
+  for (const s of ['## 1. 목표 및 평가 순서','## 2. SEPA 펀더멘털 및 Trend Template','## 3. Base / VCP 및 Pivot / Extension','## 4. Technical Stop / 손익비 및 최종 판정',
+    '+25% 이상','+20% 이상','50·150·200일선','+30% 이상','25% 이내','RS) 70 이상','-20%','-10%','-5%','+5% 이상','2R 미만','2R 이상','3R 이상',
+    'BUY CANDIDATE','WATCH','EXCLUDE','종목선정 ≠ 매수추천','좋은 종목보다 좋은 Entry를 우선한다'])
+    assert.ok(b.includes(s), s)
+  assert.ok((b.match(/<svg /g)||[]).length >= 1, 'VCP diagram')
+  assert.ok(!/<img |!\[/.test(b), 'no external images')
+})
+test('study upload key moves past v8 so the new visuals reach every device',()=>{
+  const key = src.match(/const studyUploadKey = '([^']+)'/)?.[1]
+  assert.notEqual(key, 'stockking_study_upload_20261213_v8')
+})
