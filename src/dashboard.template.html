@@ -1710,7 +1710,7 @@ class Component extends DCLogic {
       // 종목분석과 마찬가지로, 새 기본 노트를 추가해도 이미 LS_STUDY가 채워진
       // 브라우저에서는 예전 캐시가 항상 우선돼 새 노트가 영원히 안 보인다.
       // 버전 키를 올릴 때마다 한 번 강제로 최신 기본 노트로 덮어쓴다.
-      const studyUploadKey = 'stockking_study_upload_20261213_v8'; // 2026-12-13 마삼룰 노트를 시각화 보고서로 교체(사용자 요청)
+      const studyUploadKey = 'stockking_study_upload_20261214_v9'; // 2026-12-14 금리와 주가·SEPA 노트를 본문 내용만으로 시각화(사용자 요청)
       if (localStorage.getItem(studyUploadKey) !== 'done') {
         localStorage.setItem(this.LS_STUDY, JSON.stringify(this.study.notes));
         localStorage.setItem(studyUploadKey, 'done');
@@ -2605,52 +2605,29 @@ SEPA는 **실적과 추세가 강한 종목 중 현재 진입 위치와 손익�
 
 평가 순서는 다음과 같습니다.
 
-**SEPA 펀더멘털 → Trend Template → Base / VCP → Pivot → Extension → Technical Stop → Risk / Reward → BUY CANDIDATE**
+<div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:10px 0 12px; font-size:12.5px;"><span style="background:#EFEDFE; color:#6B62F0; font-weight:700; border-radius:10px; padding:6px 9px;">1 SEPA 펀더멘털</span><span style="color:#B7B7C6;">→</span><span style="background:#EFEDFE; color:#6B62F0; font-weight:700; border-radius:10px; padding:6px 9px;">2 Trend Template</span><span style="color:#B7B7C6;">→</span><span style="background:#EFEDFE; color:#6B62F0; font-weight:700; border-radius:10px; padding:6px 9px;">3 Base / VCP</span><span style="color:#B7B7C6;">→</span><span style="background:#EFEDFE; color:#6B62F0; font-weight:700; border-radius:10px; padding:6px 9px;">4 Pivot</span><span style="color:#B7B7C6;">→</span><span style="background:#EFEDFE; color:#6B62F0; font-weight:700; border-radius:10px; padding:6px 9px;">5 Extension</span><span style="color:#B7B7C6;">→</span><span style="background:#EFEDFE; color:#6B62F0; font-weight:700; border-radius:10px; padding:6px 9px;">6 Technical Stop</span><span style="color:#B7B7C6;">→</span><span style="background:#EFEDFE; color:#6B62F0; font-weight:700; border-radius:10px; padding:6px 9px;">7 Risk / Reward</span><span style="color:#B7B7C6;">→</span><span style="background:#1E8E5A; color:#fff; font-weight:800; border-radius:10px; padding:6px 9px;">BUY CANDIDATE</span></div>
 
 실적만 보지 않고 **추세·진입 위치·손절·손익비까지 모두 확인**합니다.
 
 ## 2. SEPA 펀더멘털 및 Trend Template
 
-기본적으로 다음을 선호합니다.
-
-- 최근 분기 EPS **+25% 이상**
-- 매출 **+20% 이상**
-- 영업이익 증가
-- 최근 2~4분기 성장 지속
-- 가이던스 상향
-- 신제품·신시장·점유율 확대 등 Catalyst
-
-기저효과나 일회성 이익은 감점합니다.
-
-SEPA는 바닥주보다 **이미 강한 시장 주도주**를 찾습니다.
-
-주요 조건은:
-
-- 현재가가 50·150·200일선 위
-- 장기 이동평균선 상승
-- 52주 저점 대비 +30% 이상
-- 52주 고점의 25% 이내
-- 시장 대비 상대강도(RS) 70 이상, 80~90 선호
-
-단,
+<div style="display:flex; flex-wrap:wrap; gap:10px; margin:10px 0 12px;"><div style="flex:1 1 220px; background:#F7F7FB; border:1px solid #E6E6EE; border-radius:14px; padding:12px;"><div style="font-size:12px; font-weight:800; color:#6B62F0; margin-bottom:6px;">펀더멘털 (선호)</div><div style="font-size:13.5px; color:#3A3A4E; line-height:1.75;">☐ 최근 분기 EPS <b>+25% 이상</b><br>☐ 매출 <b>+20% 이상</b><br>☐ 영업이익 증가<br>☐ 최근 2~4분기 성장 지속<br>☐ 가이던스 상향<br>☐ 신제품·신시장·점유율 확대 등 Catalyst</div><div style="font-size:12px; color:#C0392B; margin-top:6px;">감점: 기저효과·일회성 이익</div></div><div style="flex:1 1 220px; background:#F7F7FB; border:1px solid #E6E6EE; border-radius:14px; padding:12px;"><div style="font-size:12px; font-weight:800; color:#6B62F0; margin-bottom:6px;">Trend Template (주요 조건)</div><div style="font-size:13.5px; color:#3A3A4E; line-height:1.75;">☐ 현재가가 50·150·200일선 위<br>☐ 장기 이동평균선 상승<br>☐ 52주 저점 대비 <b>+30% 이상</b><br>☐ 52주 고점의 <b>25% 이내</b><br>☐ 시장 대비 상대강도(RS) 70 이상, 80~90 선호</div><div style="font-size:12px; color:#8A8AA0; margin-top:6px;">바닥주보다 이미 강한 시장 주도주</div></div></div>
 
 > **신고가 근처라는 이유만으로 매수하지 않는다.**
 
 ## 3. Base / VCP 및 Pivot / Extension
 
-VCP는 조정폭과 변동성이 단계적으로 줄어드는 구조입니다.
+VCP는 조정폭과 변동성이 단계적으로 줄어드는 구조입니다. 좋은 VCP는 **가격폭과 거래량이 함께 줄어듭니다.**
 
-**-20% → -10% → -5% → 거래량 감소 → Pivot**
+<div style="background:#F7F7FB; border:1px solid #E6E6EE; border-radius:14px; padding:12px; margin:10px 0 12px;"><div style="font-size:12px; font-weight:800; color:#6B62F0; margin-bottom:4px;">VCP 도식 (실제 가격 아님)</div><svg viewBox="0 0 360 190" style="width:100%; max-width:520px; display:block;" font-family="inherit"><line x1="10" y1="30" x2="350" y2="30" stroke="#E0922B" stroke-width="1.5" stroke-dasharray="5 4"/><text x="118" y="22" font-size="11" fill="#E0922B">Pivot (Base 상단)</text><polyline points="15,30 70,110 110,30 165,70 205,30 250,50 290,30 340,8" fill="none" stroke="#6B62F0" stroke-width="2.5" stroke-linejoin="round"/><text x="70" y="126" font-size="12" fill="#C0392B" text-anchor="middle" font-weight="700">-20%</text><text x="165" y="86" font-size="12" fill="#C0392B" text-anchor="middle" font-weight="700">-10%</text><text x="250" y="66" font-size="12" fill="#C0392B" text-anchor="middle" font-weight="700">-5%</text><text x="330" y="52" font-size="11" fill="#1E8E5A" text-anchor="end" font-weight="700">돌파</text><g fill="#C9C6F5"><rect x="50" y="146" width="40" height="34" rx="3"/><rect x="145" y="158" width="40" height="22" rx="3"/><rect x="230" y="168" width="40" height="12" rx="3"/></g><text x="10" y="142" font-size="10.5" fill="#8A8AA0">거래량 감소</text></svg><div style="font-size:12px; color:#8A8AA0; margin-top:4px;">-20% → -10% → -5% → 거래량 감소 → Pivot</div></div>
 
-좋은 VCP는 **가격폭과 거래량이 함께 줄어듭니다.**
-
-급등 후 첫 눌림, 거래량 증가 하락, Wide & Loose, Failed Breakout은 제외합니다.
+<div style="background:#FCEBEC; border:1px solid #F3D3D0; border-radius:14px; padding:10px 12px; margin:0 0 12px; font-size:13px; color:#3A3A4E;"><b style="color:#C0392B;">제외</b> · 급등 후 첫 눌림 · 거래량 증가 하락 · Wide &amp; Loose · Failed Breakout</div>
 
 > **VCP 가능성 ≠ VCP 완성**
 
 Pivot은 Base 상단이나 마지막 contraction 상단처럼 **명확한 저항선**을 사용합니다.
 
-Pivot 돌파 후 약 **+5% 이상 확장**되면 추격 위험을 경계하고, 급등 후에는 새로운 Mini-VCP를 기다립니다.
+<div style="margin:10px 0 12px;"><div style="font-size:12px; font-weight:800; color:#6B62F0; margin-bottom:6px;">Pivot 돌파 후 확장 정도</div><div style="display:flex; border-radius:10px; overflow:hidden; font-size:12.5px; font-weight:700; text-align:center;"><div style="flex:1; background:#E6E6EE; color:#3A3A4E; padding:8px 4px;">Base</div><div style="flex:1; background:#E7F6EE; color:#1E8E5A; padding:8px 4px;">Pivot ~ +5%</div><div style="flex:1; background:#FCEBEC; color:#C0392B; padding:8px 4px;">+5% 이상: 추격 위험</div></div><div style="font-size:12px; color:#8A8AA0; margin-top:6px;">급등 후에는 새로운 Mini-VCP를 기다린다</div></div>
 
 > **강한 종목을 사되 너무 늦게 사지 않는다.**
 
@@ -2660,28 +2637,19 @@ Pivot 돌파 후 약 **+5% 이상 확장**되면 추격 위험을 경계하고, 
 
 > **차트 구조 → Stop → Risk 계산**
 
-손익비는:
+<div style="margin:10px 0 12px;"><div style="font-size:12px; font-weight:800; color:#6B62F0; margin-bottom:6px;">손익비 (R = 손절까지의 위험)</div><div style="display:flex; border-radius:10px; overflow:hidden; font-size:12.5px; font-weight:700; text-align:center;"><div style="flex:1; background:#FCEBEC; color:#C0392B; padding:8px 4px;">2R 미만<br>후보 제외</div><div style="flex:1; background:#FFF3E0; color:#E0922B; padding:8px 4px;">2R 이상<br>후보 가능</div><div style="flex:1; background:#E7F6EE; color:#1E8E5A; padding:8px 4px;">3R 이상<br>우수</div></div><div style="font-size:12px; color:#8A8AA0; margin-top:6px;">목표가를 억지로 높여 손익비를 만들지 않는다</div></div>
 
-- **2R 미만**: 후보 제외
-- **2R 이상**: 후보 가능
-- **3R 이상**: 우수
-
-목표가를 억지로 높여 손익비를 만들지 않습니다.
-
-**후보(BUY CANDIDATE)**  
-SEPA + Trend + VCP + Pivot + Extension + Stop + **R/R ≥ 2** 모두 통과.
-
-**WATCH**  
-좋은 종목이지만 VCP 미완성, Pivot 돌파 전, 과도한 상승, 손익비 부족.
-
-**EXCLUDE**  
-추세 훼손, Failed Breakout, 대량거래 하락, 고점 추격, 손절 불명확, 데이터 부족.
+<div style="display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 12px;"><div style="flex:1 1 160px; border:1.5px solid #1E8E5A; border-radius:14px; padding:10px 12px;"><div style="font-size:13px; font-weight:800; color:#1E8E5A;">BUY CANDIDATE</div><div style="font-size:12.5px; color:#3A3A4E; margin-top:4px; line-height:1.6;">SEPA + Trend + VCP + Pivot + Extension + Stop + <b>R/R ≥ 2</b> 모두 통과</div></div><div style="flex:1 1 160px; border:1.5px solid #E0922B; border-radius:14px; padding:10px 12px;"><div style="font-size:13px; font-weight:800; color:#E0922B;">WATCH</div><div style="font-size:12.5px; color:#3A3A4E; margin-top:4px; line-height:1.6;">좋은 종목이지만 VCP 미완성, Pivot 돌파 전, 과도한 상승, 손익비 부족</div></div><div style="flex:1 1 160px; border:1.5px solid #C0392B; border-radius:14px; padding:10px 12px;"><div style="font-size:13px; font-weight:800; color:#C0392B;">EXCLUDE</div><div style="font-size:12.5px; color:#3A3A4E; margin-top:4px; line-height:1.6;">추세 훼손, Failed Breakout, 대량거래 하락, 고점 추격, 손절 불명확, 데이터 부족</div></div></div>
 
 > **핵심 원칙: 좋은 종목보다 좋은 Entry를 우선한다.**` },
       { cat: '기본기', catCol: '#6B62F0', catBg: '#EFEDFE', title: 'PER · PBR 빠르게 읽기', body: 'PER는 주가가 이익의 몇 배인지(주가÷EPS), PBR은 순자산 대비 배수(주가÷BPS)예요. 같은 업종끼리 비교해야 의미가 있어요. 적자면 PER이 없고, 사이클 업종은 이익 고점에서 PER이 가장 낮아 보이니 낮다고 곧 저평가는 아니에요. PBR 1 미만은 시가총액이 장부상 순자산보다 작다는 뜻이에요.' },
       { cat: '매매원칙', catCol: '#1E8E5A', catBg: '#E7F6EE', title: '분할매수 · 분할매도', body: '한 번에 다 사지 않고 몇 번에 나눠 담으면 한 번의 판단에 거는 위험이 줄어요. 추가로 살 때는 \'떨어져서\'가 아니라 미리 정한 조건(가격·시점)이 맞을 때만 사세요. 팔 때도 목표가에 닿으면 절반씩 나눠 팔면 한 번에 결정하는 부담이 줄어요.' },
       { cat: '리스크', catCol: '#C0392B', catBg: '#FCEBEC', title: '손절 라인 먼저 정하기', body: '사기 전에 \'어디서 내 판단이 틀렸다고 볼지\'를 먼저 정해두세요. 기준은 -7% 같은 비율이든 지지선 이탈 같은 차트 자리든 상관없지만, 사기 전에 정하고 바꾸지 않는 게 핵심이에요. 감정이 개입되기 전에 미리 정한 규칙이 패닉셀을 막아줘요.' },
-      { cat: '시황', catCol: '#E0922B', catBg: '#FFF3E0', title: '금리와 주가의 관계', body: '금리가 오르면 미래 이익의 현재가치가 줄어 성장주가 더 크게 눌려요. 인하기엔 반대로 위험자산 선호가 살아납니다. 단 인하가 경기침체 때문이면(2001·2007년) 인하기에도 주가가 내렸어요. 과거사례 분석에서 시기별로 확인해 보세요.' },
+      { cat: '시황', catCol: '#E0922B', catBg: '#FFF3E0', title: '금리와 주가의 관계', body: `금리가 오르면 미래 이익의 현재가치가 줄어 성장주가 더 크게 눌려요. 인하기엔 반대로 위험자산 선호가 살아납니다. 단 인하가 경기침체 때문이면(2001·2007년) 인하기에도 주가가 내렸어요.
+
+<div style="display:flex; flex-direction:column; gap:10px; margin:12px 0;"><div style="border:1px solid #F3D3D0; background:#FCEBEC; border-radius:14px; padding:12px;"><div style="font-size:12px; font-weight:800; color:#C0392B; margin-bottom:8px;">① 금리 인상기</div><div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:13.5px; color:#3A3A4E;"><span style="background:#fff; border:1px solid #F3D3D0; border-radius:10px; padding:6px 10px;">금리 ↑</span><span style="color:#C0392B; font-weight:800;">→</span><span style="background:#fff; border:1px solid #F3D3D0; border-radius:10px; padding:6px 10px;">미래 이익의 현재가치 ↓</span><span style="color:#C0392B; font-weight:800;">→</span><span style="background:#fff; border:1px solid #F3D3D0; border-radius:10px; padding:6px 10px; font-weight:700;">성장주가 더 크게 눌림</span></div></div><div style="border:1px solid #CDEBD9; background:#E7F6EE; border-radius:14px; padding:12px;"><div style="font-size:12px; font-weight:800; color:#1E8E5A; margin-bottom:8px;">② 금리 인하기 (보통)</div><div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:13.5px; color:#3A3A4E;"><span style="background:#fff; border:1px solid #CDEBD9; border-radius:10px; padding:6px 10px;">금리 ↓</span><span style="color:#1E8E5A; font-weight:800;">→</span><span style="background:#fff; border:1px solid #CDEBD9; border-radius:10px; padding:6px 10px; font-weight:700;">위험자산 선호가 살아남</span></div></div><div style="border:1px solid #F6DDB8; background:#FFF3E0; border-radius:14px; padding:12px;"><div style="font-size:12px; font-weight:800; color:#E0922B; margin-bottom:8px;">③ 예외: 인하 이유가 경기침체일 때</div><div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:13.5px; color:#3A3A4E;"><span style="background:#fff; border:1px solid #F6DDB8; border-radius:10px; padding:6px 10px;">경기침체</span><span style="color:#E0922B; font-weight:800;">→</span><span style="background:#fff; border:1px solid #F6DDB8; border-radius:10px; padding:6px 10px;">금리 ↓</span><span style="color:#E0922B; font-weight:800;">→</span><span style="background:#fff; border:1px solid #F6DDB8; border-radius:10px; padding:6px 10px; font-weight:700;">인하기에도 주가 하락</span></div><div style="font-size:12px; color:#8A8AA0; margin-top:8px;">2001·2007년</div></div></div>
+
+시기별 흐름은 **과거사례 분석**에서 확인해 보세요.` },
       { cat: '심리', catCol: '#3B72E0', catBg: '#EAF1FD', title: '공포 정점이 바닥이었나', body: '코로나(2020년 3월)·금융위기(2009년 3월)처럼 모두가 패닉일 때가 바닥인 경우가 있었어요. 반대로 2000년·2008년은 공포 뒤에도 바닥까지 1년 넘게 걸렸어요. 공포 정점은 바닥의 신호가 아니라 사례마다 달랐던 조건이에요.' },
       { cat: '기본기', catCol: '#6B62F0', catBg: '#EFEDFE', title: '수급 — 누가 사고 파는가', body: '외국인·기관의 순매수가 이어지는 종목은 추세가 살아 있을 확률이 높아요. 개인만 사는 종목은 신중하게 봐요.' },
       { cat: '시황', catCol: '#E0922B', catBg: '#FFF3E0', title: '잭슨홀 미팅과 통화정책 시그널링', body: `## 1. 잭슨홀 미팅의 성격과 역사적 의미
