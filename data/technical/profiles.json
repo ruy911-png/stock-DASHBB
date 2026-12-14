@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T14:53:30Z",
+  "generated_at": "2026-12-14T04:35:03Z",
   "source": "yfinance 일봉 2년(분할 보정), 코드 계산 — 과거 통계이며 예측·매수·매도 판단 아님",
   "failed": [
     "KOSPI",
@@ -2879,7 +2879,7 @@
       "symbol": "035420.KS",
       "as_of": "2026-12-11",
       "window": "2y",
-      "bars": 486,
+      "bars": 483,
       "labels": [
         "급등 후 반전형",
         "하락 추세형",
@@ -2890,7 +2890,7 @@
         "급등 후 반전형"
       ],
       "metrics": {
-        "years": 1.93,
+        "years": 1.92,
         "surge_days": 6,
         "surge_per_year": 3.1,
         "crash_days": 2,
