@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T04:44:50Z",
+  "generated_at": "2026-12-14T23:32:07Z",
   "source": "yfinance 일봉 2년(분할 보정), 코드 계산 — 과거 통계이며 예측·매수·매도 판단 아님",
   "failed": [
     "KOSPI",
@@ -2442,13 +2442,13 @@
       "name": "베리셀(Vericel, VCEL)",
       "market": "us",
       "symbol": "VCEL",
-      "as_of": "2026-12-11",
+      "as_of": "2026-12-14",
       "window": "2y",
-      "bars": 501,
+      "bars": 500,
       "labels": [],
       "main_labels": [],
       "metrics": {
-        "years": 1.99,
+        "years": 1.98,
         "surge_days": 3,
         "surge_per_year": 1.5,
         "crash_days": 1,
@@ -2462,7 +2462,7 @@
         "above_ma60_pct_1y": 0.52,
         "ma60_cross_count_1y": 34,
         "autocorr_1d_1y": 0.1,
-        "ret_1y_pct": 63.52,
+        "ret_1y_pct": 63.55,
         "longest_up_streak": 8,
         "vol_annual_pct_1y": 43.48,
         "max_drawdown_1y_pct": -27.96,
