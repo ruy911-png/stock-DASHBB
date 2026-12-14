@@ -33,12 +33,6 @@
       "previous_close": 125.57,
       "change_pct": 1.56,
       "currency": "USD",
-      "headline": {
-        "date": "2026-12-11",
-        "title": "美 증시, 반도체주 반등에 나스닥 1.1%↑…엔비디아 'AI 반도체 임대'...",
-        "source": "디지털데일리",
-        "url": "https://n.news.naver.com/mnews/article/138/0002251874"
-      },
       "exchange": "NASDAQ"
     },
     "AMD": {
@@ -47,13 +41,13 @@
       "previous_close": 407.45,
       "change_pct": 3.15,
       "currency": "USD",
+      "exchange": "NASDAQ",
       "headline": {
         "date": "2026-12-09",
         "title": "중동 ‘AI 특수’ 잡아라… 두바이서 수주전 나선 엔비디아·AMD·인텔",
         "source": "조선비즈",
         "url": "https://n.news.naver.com/mnews/article/366/0001210625"
-      },
-      "exchange": "NASDAQ"
+      }
     },
     "GOOGL": {
       "as_of": "2026-12-11",
@@ -61,26 +55,20 @@
       "previous_close": 271.98,
       "change_pct": -1.15,
       "currency": "USD",
+      "exchange": "NASDAQ",
       "headline": {
         "date": "2026-12-09",
         "title": "이메일 계정 가진 ‘AI 직원’ 등장…구글, 제미나이 에이전트 출시",
         "source": "이데일리",
         "url": "https://n.news.naver.com/mnews/article/018/0006423111"
-      },
-      "exchange": "NASDAQ"
+      }
     },
     "207940": {
       "as_of": "2026-12-11",
       "close": 1447000.0,
       "previous_close": 1460000.0,
       "change_pct": -0.89,
-      "currency": "KRW",
-      "headline": {
-        "date": "2026-12-10",
-        "title": "삼성바이오로직스 주가 1년 새 15.6% 하락…목표가 ‘하향’ [주가동향...",
-        "source": "조세일보",
-        "url": "https://n.news.naver.com/mnews/article/123/0002395823"
-      }
+      "currency": "KRW"
     },
     "NEE": {
       "as_of": "2026-12-11",
@@ -613,6 +601,6 @@
   },
   "errors": {},
   "news_errors": [],
-  "requested": 1,
-  "request_id": "03817529-b2ad-462f-9d2b-58aaea0b8b3c"
+  "requested": 68,
+  "request_id": "47140511-024c-4b82-94c5-bc1c2e405ad7"
 }
