@@ -32,6 +32,27 @@ server.listen(0,'127.0.0.1',async()=>{
     assert.ok(await page.locator('details').count()>=4)
     await page.getByText('분석 기록',{exact:true}).click()
     assert.match(await page.locator('#history').innerText(),/없어요/)
+    const demo=require('./example.json')
+    await page.evaluate(report=>{
+      const at=new Date(2026,11,14,9).getTime()
+      const rows=[report,{...report,stock:'일봉'},{...report,stock:null}]
+      localStorage.setItem('stockking.chart.v1',JSON.stringify(rows.map(report=>({at,report}))))
+    },demo)
+    await page.reload()
+    await page.getByText('분석 기록',{exact:true}).click()
+    assert.deepEqual(await page.locator('#history strong').allTextContents(),
+      [demo.stock,'종목명 미확인 · 일봉','종목명 미확인'])
+    assert.equal(await page.locator('#history time').first().innerText(),'2026.12.14')
+    assert.equal(await page.locator('#history .history-summary').first().innerText(),demo.summary)
+    for(const width of [320,390,600,940,1180]){
+      await page.setViewportSize({width,height:830})
+      assert.ok(await page.evaluate(()=>document.body.scrollWidth<=innerWidth))
+      await page.screenshot({path:'.cache/history-'+width+'.png'})
+    }
+    await page.getByText(demo.stock,{exact:true}).click()
+    assert.ok(await page.locator('#result').isVisible())
+    await page.evaluate(()=>localStorage.removeItem('stockking.chart.v1'))
+    await page.reload()
     await page.getByText('차트 분석',{exact:true}).last().click()
     const file=page.locator('#file')
     await file.setInputFiles({name:'test.png',mimeType:'image/png',buffer:Buffer.from('broken')})
@@ -50,7 +71,6 @@ server.listen(0,'127.0.0.1',async()=>{
     await page.locator('#clear').click()
     // Exercise the browser transport with a local runner, never contact GitHub.
     const {processChart}=await import('../../scripts/chart/runner.mjs')
-    const demo=require('./example.json')
     let calls=0, title, summary, sent
     await page.route('https://api.github.com/**',async route=>{
       const request=route.request()
@@ -160,6 +180,7 @@ server.listen(0,'127.0.0.1',async()=>{
       summary:'예전 요약',support:'지지선',resistance:null,indicators:'RSI',pattern:null,bull:null,bear:null}}])))
     await page.reload()
     await page.getByText('분석 기록',{exact:true}).click()
+    assert.equal(await page.locator('#history strong').innerText(),'종목명 미확인')
     await page.getByText(/예전 요약/).click()
     assert.ok(await page.locator('#missingChart').isVisible())
     assert.match(await page.locator('#result').innerText(),/지지선/)
