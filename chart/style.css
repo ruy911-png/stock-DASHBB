@@ -84,3 +84,6 @@ body.embedded{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sys
   .signals>div{padding:10px}
 }
 @media(max-width:355px){.signals{grid-template-columns:1fr}}
+#scope{display:block;margin-bottom:4px}
+#warning{font-size:14px;line-height:1.5;margin:10px 0 14px}
+#retry,#full{color:#5141bb}
