@@ -301,7 +301,7 @@
 
         <div style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
           <sc-for list="{{ marketTabs }}" as="mt" hint-placeholder-count="2">
-            <div onclick="{{ mt.onClick }}" style="font-size:clamp(12px, 2.8vw, 14px); font-weight:800; padding:9px clamp(5px, 2vw - 3px, 14px); border-radius:12px; cursor:pointer; white-space:nowrap; background:{{ mt.bg }}; color:{{ mt.col }}; border:1.5px solid {{ mt.border }};">{{ mt.label }}</div>
+            <div onclick="{{ mt.onClick }}" style="font-size:clamp(12px, 2.8vw, 14px); font-weight:800; padding:9px clamp(5px, 2vw - 3px, 14px); border-radius:12px; cursor:pointer; white-space:nowrap; background:{{ mt.bg }}; color:{{ mt.col }}; border:1.5px solid {{ mt.border }};"><sc-if value="{{ mt.flag }}" hint-placeholder-val="{{ false }}"><span style="margin-right:3px;">{{ mt.flag }}</span></sc-if><span>{{ mt.label }}</span></div>
           </sc-for>
         </div>
 
@@ -3643,9 +3643,17 @@ Pivot은 Base 상단이나 마지막 contraction 상단처럼 **명확한 저항
     ];
     if (aiMarketCounts.etc) mktDef.push({ key: 'etc', label: '기타' });
     const mkt = mktDef.some(d => d.key === this.state.aiMarket) ? this.state.aiMarket : 'all';
+    // 국장·미장 구분(사용자 결정 2026-12-14 시안 ②): 국장 연보라·🇰🇷, 미장 연주황·🇺🇸. 선택된 탭은 기존처럼 검정
+    const MARKET_TAB_GROUP = {
+      kospi: { flag: '🇰🇷', bg: '#F4F3FF', col: '#5148C9', border: '#D9D6FB' },
+      kosdaq: { flag: '🇰🇷', bg: '#F4F3FF', col: '#5148C9', border: '#D9D6FB' },
+      nasdaq: { flag: '🇺🇸', bg: '#FFF7EC', col: '#9A5512', border: '#F6DDB8' },
+      nyse: { flag: '🇺🇸', bg: '#FFF7EC', col: '#9A5512', border: '#F6DDB8' },
+    };
     const marketTabs = mktDef.map(d => {
       const active = mkt === d.key;
-      return { label: d.label, bg: active ? '#16161D' : '#fff', col: active ? '#fff' : '#56566A', border: active ? '#16161D' : '#E6E6EE', onClick: () => this.setState({ aiMarket: d.key }) };
+      const g = MARKET_TAB_GROUP[d.key] || { flag: '', bg: '#fff', col: '#56566A', border: '#E6E6EE' };
+      return { label: d.label, flag: g.flag, bg: active ? '#16161D' : g.bg, col: active ? '#fff' : g.col, border: active ? '#16161D' : g.border, onClick: () => this.setState({ aiMarket: d.key }) };
     });
     // ---- Peek ----
     const peekType = this.state.peekType;
