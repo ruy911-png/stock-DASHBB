@@ -41,3 +41,12 @@ body.embedded{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sys
 .embedded nav button{font-size:14px;font-weight:500;letter-spacing:-.3px}
 .embedded nav button[aria-pressed=true]{font-weight:700}
 @media(max-width:380px){.embedded main{padding:0 10px}.embedded nav button{font-size:12px}}
+#resultChart{width:100%;padding:0;cursor:zoom-in}
+#resultChart span{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#resultChart small{color:#5847bc;font-weight:600}
+#resultChart img{display:block;width:100%;max-height:42vh;object-fit:contain;border-radius:12px;background:#f6f6fb}
+#viewer{border:0;border-radius:16px;padding:0;max-width:96vw;max-height:94vh;color:inherit}
+#viewer::backdrop{background:#121326bd}
+#viewer form{text-align:right}
+#viewer div{overflow:auto;max-height:calc(94vh - 56px)}
+#viewer img{display:block;min-width:clamp(720px,90vw,1000px)}

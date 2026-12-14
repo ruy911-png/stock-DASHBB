@@ -6,6 +6,8 @@ const all = selector => [...document.querySelectorAll(selector)]
 if (window.parent !== window) document.body.classList.add('embedded')
 const buttons = all('nav button')
 const historyKey = 'stockking.chart.v1'
+// Only keep confirmed crops while this page is open. Never serialize them.
+const crops = new WeakMap()
 let records = []
 try { records = historyOf(localStorage.getItem(historyKey)) } catch {}
 let selected, busy = false
@@ -38,7 +40,19 @@ function calculate() {
 prices.forEach(input=>input.oninput=calculate)
 calculate()
 
-function reset() {
+const chartButton = $('#resultChart')
+const chartImage = $('#resultChart img')
+const viewer = $('#viewer')
+chartButton.onclick = ()=>{
+  $('#viewer img').src = chartImage.src
+  viewer.showModal()
+  $('#viewer div').scrollTo(0,0)
+}
+viewer.onclose = ()=>$('#viewer img').removeAttribute('src')
+
+function reset(clearPrices = true) {
+  chartButton.hidden = $('#missingChart').hidden = true
+  chartImage.removeAttribute('src')
   if (selected) URL.revokeObjectURL(selected.url)
   selected = undefined
   picker.reset()
@@ -49,10 +63,20 @@ function reset() {
   $('#result').replaceChildren()
   $('#levels').replaceChildren()
   $('#status').textContent = ''
-  prices.forEach(p=>p.value='')
+  if (clearPrices) prices.forEach(p=>p.value='')
   calculate()
 }
-function show(data) {
+function show(row, clearPrices = true) {
+  reset(clearPrices)
+  const data = row.report
+  const crop = crops.get(row)
+  if (crop) {
+    chartImage.src = crop
+    chartButton.hidden = false
+  } else {
+    $('#missingChart').hidden = false
+  }
+  if (!chartButton.closest('section').hidden) window.scrollTo(0,0)
   $('#intro').hidden = $('#upload').hidden = true
   $('#again').hidden = false
   for (const [key,label] of Object.entries(labels)) card('#result',label,data[key])
@@ -70,7 +94,7 @@ function renderHistory() {
     const open = document.createElement('button')
     open.textContent = new Date(row.at).toLocaleDateString('ko-KR')+' · '+row.report.summary.slice(0,40)
     open.disabled = busy
-    open.onclick = ()=>{ reset(); show(row.report); tab(0) }
+    open.onclick = ()=>{ show(row); tab(0) }
     const remove = document.createElement('button')
     remove.textContent = '삭제'
     remove.onclick = ()=>{ records = records.filter(r=>r!==row); save() }
@@ -79,7 +103,7 @@ function renderHistory() {
   }
 }
 renderHistory()
-$('#again').onclick = $('#clear').onclick = reset
+$('#again').onclick = $('#clear').onclick = ()=>reset()
 $('#pick').onclick = ()=>$('#file').click()
 $('#file').onchange = async e=>{
   const file = e.target.files[0]
@@ -110,9 +134,10 @@ $('#analyze').onclick = async ()=>{
   try {
     const {analyze} = await import('./transport.mjs')
     const data = report(await analyze(crop))
-    $('#status').textContent=''
-    show(data)
-    records = [{at:Date.now(),report:data},...records].slice(0,20)
+    const row = {at:Date.now(),report:data}
+    crops.set(row,crop)
+    show(row, false)
+    records = [row,...records].slice(0,20)
     save()
   } catch (error) {
     $('#status').textContent=error.message
