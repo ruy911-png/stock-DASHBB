@@ -24,13 +24,35 @@ function validField(key, text) {
     text.length <= 400 && !/data:image\//i.test(text)
 }
 
+const text = value => typeof value === 'string' && validField('summary',value)
+const optional = value => value === null || text(value)
+const price = value => Number.isFinite(value) && value > 0
+const level = value => value === null || (Array.isArray(value) && value.length === 2 &&
+  price(value[0]) && text(value[1]))
+const schema = {
+  stock:optional, asof:optional, price:v=>v===null || price(v),
+  currency:v=>[null,'KRW','USD'].includes(v),
+  summary:text, focus:optional, detail:optional, support:level, support2:level,
+  resistance:level, pattern:optional, reason:optional, bull:optional, bear:optional,
+  indicators:v=>v===null || (Array.isArray(v) && v.length<=5 &&
+    v.every(row=>Array.isArray(row) && row.length===3 && row.every(text)))
+}
+
+export function distance(target,current) {
+  if (!price(target) || !price(current)) return ''
+  const pct = Math.round((target/current-1)*10000)/100
+  if (!Number.isFinite(pct)) return ''
+  return (pct>0?'+':pct<0?'−':'')+Math.abs(pct).toFixed(2)+'%'
+}
+
 export function report(value) {
-  const fields = Object.keys(labels)
-  if (!value || Object.keys(value).length !== fields.length ||
-      !fields.every(key => validField(key, value[key]))) {
-    throw Error('차트나 결과를 확인할 수 없어요. 가격 축과 봉이 선명한 차트로 다시 시도해 주세요.')
+  if (value && typeof value==='object' && !Array.isArray(value)) {
+    const count=Object.keys(value).length
+    if (count===Object.keys(schema).length && Object.entries(schema).every(([k,test])=>test(value[k]))) return value
+    const legacy=Object.keys(labels)
+    if (count===legacy.length && legacy.every(key=>validField(key,value[key]))) return value
   }
-  return value
+  throw Error('차트나 결과를 확인할 수 없어요. 가격 축과 봉이 선명한 차트로 다시 시도해 주세요.')
 }
 
 function validTimestamp(at) {
@@ -45,7 +67,10 @@ export function historyOf(json) {
   for (const row of rows) {
     if (!validTimestamp(row?.at)) continue
     try {
-      entries.push({at:row.at, report:report(row.report)})
+      const entry={at:row.at, report:report(row.report)}
+      if (typeof row.crop==='string' && row.crop.length<=maxPayloadChars &&
+          /^data:image\/(?:webp|jpeg);base64,[A-Za-z0-9+/]+={0,2}$/.test(row.crop)) entry.crop=row.crop
+      entries.push(entry)
     } catch { continue }
     if (entries.length === 20) break
   }

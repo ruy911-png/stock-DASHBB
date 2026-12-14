@@ -1,13 +1,13 @@
 import {cropPicker} from './crop.mjs'
-import {risk, report, historyOf, labels, validateFile} from './core.mjs'
+import {renderResult} from './result.mjs'
+import {risk, report, historyOf, validateFile} from './core.mjs'
 
 const $ = selector => document.querySelector(selector)
 const all = selector => [...document.querySelectorAll(selector)]
 if (window.parent !== window) document.body.classList.add('embedded')
 const buttons = all('nav button')
 const historyKey = 'stockking.chart.v1'
-// Only keep confirmed crops while this page is open. Never serialize them.
-const crops = new WeakMap()
+let activeRow
 let records = []
 try { records = historyOf(localStorage.getItem(historyKey)) } catch {}
 let selected, busy = false
@@ -50,7 +50,23 @@ chartButton.onclick = ()=>{
 }
 viewer.onclose = ()=>$('#viewer img').removeAttribute('src')
 
+const reportSection = chartButton.closest('section')
+$('#share').onclick = async ()=>{
+  const text=[$('#stockTitle').textContent,activeRow?.report.asof,$('#result').innerText].filter(Boolean).join('\n')
+  try {
+    if (navigator.share) await navigator.share({text})
+    else {
+      await navigator.clipboard.writeText(text)
+      $('#status').textContent='분석 글을 복사했어요.'
+    }
+  } catch (e) {
+    if (e.name!=='AbortError') $('#status').textContent='이 브라우저에서 공유할 수 없어요.'
+  }
+}
 function reset(clearPrices = true) {
+  activeRow=undefined
+  reportSection.classList.remove('showing')
+  $('#reportBar').hidden=true
   chartButton.hidden = $('#missingChart').hidden = true
   chartImage.removeAttribute('src')
   if (selected) URL.revokeObjectURL(selected.url)
@@ -69,7 +85,13 @@ function reset(clearPrices = true) {
 function show(row, clearPrices = true) {
   reset(clearPrices)
   const data = row.report
-  const crop = crops.get(row)
+  activeRow=row
+  reportSection.classList.add('showing')
+  $('#reportBar').hidden=false
+  $('#back').onclick=()=>{reset(); if(clearPrices) tab(3)}
+  $('#stockTitle').textContent=data.stock||'내가 올린 차트'
+  $('#chartTime').textContent=(data.asof ? data.asof+' 기준 · ' : '')+'차트 크게 보기'
+  const crop = row.crop
   if (crop) {
     chartImage.src = crop
     chartButton.hidden = false
@@ -79,12 +101,24 @@ function show(row, clearPrices = true) {
   if (!chartButton.closest('section').hidden) window.scrollTo(0,0)
   $('#intro').hidden = $('#upload').hidden = true
   $('#again').hidden = false
-  for (const [key,label] of Object.entries(labels)) card('#result',label,data[key])
-  for (const key of ['support','resistance','bull','bear']) card('#levels',labels[key],data[key])
+  for (const [label,value] of renderResult($('#result'),data)) card('#levels',label,value)
 }
 function save() {
+  $('#historyStatus').textContent=''
   try { localStorage.setItem(historyKey,JSON.stringify(records)) }
-  catch { $('#status').textContent='이 브라우저에 변경 사항을 저장하지 못했어요.' }
+  catch {
+    // Preserve the earlier entries if storage is full.
+    try {
+      const [first,...rest]=records
+      if (!first?.crop || first!==activeRow) throw Error()
+      localStorage.setItem(historyKey,JSON.stringify([{at:first.at,report:first.report},...rest]))
+      $('#status').textContent='저장 공간이 부족해 이번 분석은 글만 저장했어요.'
+    } catch {
+      const message='이 브라우저에 변경 사항을 저장하지 못했어요.'
+      $('#status').textContent=message
+      $('#historyStatus').textContent=message
+    }
+  }
   renderHistory()
 }
 function renderHistory() {
@@ -97,7 +131,11 @@ function renderHistory() {
     open.onclick = ()=>{ show(row); tab(0) }
     const remove = document.createElement('button')
     remove.textContent = '삭제'
-    remove.onclick = ()=>{ records = records.filter(r=>r!==row); save() }
+    remove.onclick = ()=>{
+      if (activeRow===row) reset()
+      records = records.filter(r=>r!==row)
+      save()
+    }
     line.append(open, remove)
     $('#history').append(line)
   }
@@ -134,8 +172,7 @@ $('#analyze').onclick = async ()=>{
   try {
     const {analyze} = await import('./transport.mjs')
     const data = report(await analyze(crop))
-    const row = {at:Date.now(),report:data}
-    crops.set(row,crop)
+    const row = {at:Date.now(),report:data,crop}
     show(row, false)
     records = [row,...records].slice(0,20)
     save()

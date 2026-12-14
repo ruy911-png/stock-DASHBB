@@ -26,22 +26,27 @@
 <p>PNG · JPEG · WebP &nbsp; 최대 10MB</p>
 <p id="guide" hidden>차트의 한쪽 모서리부터 반대쪽까지 드래그하세요. 계좌번호와 보유 내역은 제외하세요.</p>
 <button id="crop" class="primary" disabled hidden>선택한 영역 확인</button>
-<p id="warning" hidden>위 사진만 Claude에 전달합니다. 사진과 분석 결과가 GitHub에 공개될 수 있어요. 개인정보가 없는지 확인하세요.</p>
+<p id="warning" hidden>선택 영역은 이 브라우저에 결과와 함께 저장되고 Claude에 전달됩니다. 사진과 분석 결과가 GitHub에 공개될 수 있어요. 개인정보가 없는지 확인하세요.</p>
 <button id="analyze" class="primary" hidden>이 영역만 보내고 분석하기</button>
 <button id="retry" hidden>영역 다시 선택</button>
 <button id="clear" hidden>사진 지우기</button>
 <p id="notice">계좌번호와 잔액을 가려 주세요. 분석을 시작하기 전까지 사진은 기기에만 있어요.</p>
 </div>
 <p role="status" id="status"></p>
+<div id="reportBar" hidden>
+  <button id="back" aria-label="돌아가기">‹</button><strong>분석 결과</strong>
+  <button id="share" aria-label="분석 글 공유" title="분석 글 공유"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M4 11v10h16V11"/></svg></button>
+</div>
 <button id="resultChart" hidden aria-haspopup="dialog">
-  <span>분석한 차트 <small>확대 보기 ↗</small></span>
+
   <img alt="분석에 사용한 차트 영역">
+  <span><strong id="stockTitle"></strong><small id="chartTime"></small></span><span aria-hidden="true">›</span>
 </button>
 <dialog id="viewer" aria-label="차트 확대 보기">
   <form method="dialog"><button autofocus>닫기 ✕</button></form>
   <div><img alt="분석에 사용한 차트 확대"></div>
 </dialog>
-<p id="missingChart" hidden>이 기록에는 분석 글만 남아 있어요. 차트 이미지는 새로고침하면 사라져요.</p>
+<p id="missingChart" hidden>이 기록에는 분석 글만 남아 있어요.</p>
 <div id="result"></div>
 <button id="again" class="primary" hidden>다른 차트 분석하기</button>
 </section>
@@ -64,7 +69,7 @@
 <details><summary>RSI</summary>최근 상승과 하락의 상대적 강도를 0~100으로 나타내요. 강한 추세에서는 극단적인 값이 오래 이어질 수 있어요.</details>
 <details><summary>MACD</summary>짧은 기간과 긴 기간의 지수이동평균 차이예요. 신호선과의 교차는 횡보장에서 자주 반복될 수 있어요.</details>
 </section>
-<section hidden><h1>최근 분석</h1><p>이 브라우저에 결과만 최대 20건 보관해요.</p><div id="history"></div></section>
+<section hidden><h1>최근 분석</h1><p>이 브라우저에 분석 글과 선택한 차트 영역을 최대 20건 보관해요.</p><p id="historyStatus" role="status"></p><div id="history"></div></section>
 <footer>이미지 판독에는 오류가 있을 수 있어요. 가격은 증권사 화면에서 다시 확인하세요.</footer>
 </main>
 </html>
