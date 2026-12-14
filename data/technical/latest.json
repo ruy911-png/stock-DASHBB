@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T04:35:02Z",
+  "generated_at": "2026-12-14T04:44:49Z",
   "source": "yfinance 일봉(분할 보정 종가), 코드 계산 — 판단 없음",
   "failed": [
     "KOSPI",
@@ -2261,7 +2261,7 @@
       "ret_1m_pct": -14.52,
       "ret_3m_pct": -43.63,
       "ret_6m_pct": -41.99,
-      "bars": 486,
+      "bars": 483,
       "score": {
         "met": 2,
         "total": 5,
