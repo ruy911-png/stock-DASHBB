@@ -36,19 +36,25 @@ test('rate note retains its diagrams and compares seven cycles inline',()=>{
     assert.ok(b.includes(s), s)
   assert.ok(/<div style=/.test(b), 'visual blocks')
   assert.ok(!/<img |!\[/.test(b), 'no external images')
-  const nums = (b.replace(/<[^>]+>/g,' ').match(/\d+(\.\d+)?%/g)||[])
   assert.equal(titles.filter(t=>t==='금리와 주가의 관계').length,1)
-  assert.ok(!b.includes('시기별 흐름은 **과거사례 분석**'))
-  for (const [date,us,kr] of [
-    ['2001.01.03','-13.5%','+39.6%'],['2007.09.18','-20.6%','-24.3%'],
-    ['2019.07.31','+9.8%','+11.1%'],['2024.09.18','+18.0%','+34.1%'],
-    ['2004.06.30','+4.4%','+28.3%'],['2015.12.16','+8.9%','+3.7%'],['2022.03.16','-9.1%','-10.6%']
-  ]) {
-    const line=b.split('\n').find(l=>l.includes(date))
-    assert.ok(line?.includes(us) && line.includes(kr),date)
+  assert.doesNotMatch(b,/https?:|<a |<table|^\||연준 원문|시기별 흐름은/m)
+  assert.doesNotMatch(b, /<input|<button|rate-switch|data-month/)
+  assert.equal((b.match(/class="rate-plot"/g)||[]).length,7)
+  assert.equal((b.match(/class="rate-period"/g)||[]).length,21)
+  assert.equal((b.match(/style="height:/g)||[]).length,42)
+  for (const label of ['단기 3개월','중기 6개월','장기 12개월']) assert.ok(b.includes(label))
+  for (const [date, values] of Object.entries({
+    '2001.01.03': [-17.9,-3.5,-8.4,14,-13.5,39.6],
+    '2007.09.18': [-4.3,1.2,-12.4,-13.6,-20.6,-24.3],
+    '2019.07.31': [1.9,2.9,8.2,4.7,9.8,11.1],
+    '2024.09.18': [4.5,-3.7,-0.1,1.2,18,34.1],
+    '2004.06.30': [-2.3,6.3,6.4,14,4.4,28.3],
+    '2015.12.16': [-2.2,0.3,0.2,-0.9,8.9,3.7],
+    '2022.03.16': [-15.9,-7.8,-11.1,-10.4,-9.1,-10.6]
+  })) {
+    const card=b.split(date)[1]?.split('</article>')[0]||''
+    assert.deepEqual([...card.matchAll(/([+-]\d+\.\d+)%/g)].map(m=>Number(m[1])),values,date)
   }
-  assert.equal(nums.length,14)
-  assert.equal((b.match(/www.federalreserve.gov/g)||[]).length,7)
 })
 test('SEPA note keeps every original rule and adds inline visuals',()=>{
   const b = bodyOf('SEPA 기반 종목추천 방법론')
@@ -80,4 +86,15 @@ test('Jackson Hole note is visualized with only its original numbers and stateme
 test('study upload key moves past v9 for the Jackson Hole visual',()=>{
   const key = src.match(/const studyUploadKey = '([^']+)'/)?.[1]
   assert.notEqual(key, 'stockking_study_upload_20261214_v9')
+})
+
+test('each rate chart ends with a highlighted takeaway before the overall conclusion',()=>{
+  const b = bodyOf('금리와 주가의 관계')
+  const cards = [...b.matchAll(/<article>(.*?)<\/article>/gs)]
+  assert.equal(cards.length,7)
+  for (const [,card] of cards) {
+    assert.match(card, /class="rate-plot".*<footer><strong>[^<]+<\/strong>[^<]+<\/footer>$/s)
+  }
+  assert.ok(b.indexOf('<h3>종합 결론</h3>') > b.lastIndexOf('</article>'))
+  assert.match(b, /종합 결론.*경기침체.*기업 이익/s)
 })

@@ -33,6 +33,34 @@
   ::-webkit-scrollbar { width: 10px; height: 10px; }
   ::-webkit-scrollbar-thumb { background: #D5D5E0; border-radius: 6px; border: 3px solid transparent; background-clip: padding-box; }
   ::-webkit-scrollbar-track { background: transparent; }
+
+  /* 금리 비교 */
+
+.rate-view{color:#202237;word-break:keep-all;font-variant-numeric:tabular-nums;container-type:inline-size}
+.rate-view h2{font-size:21px;letter-spacing:-.6px}
+.rate-view h3{font-size:18px;padding-top:8px;color:#5145be}
+.rate-view article{padding:18px 0;border-top:1px solid #e3e6f0}
+.rate-view header{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap;font-size:17px;font-weight:750}
+.rate-view time{font-size:13px;color:#666b82;font-weight:500}
+.rate-view footer{font-size:14px;color:#444e63;line-height:1.65;margin-top:14px;background:#f6f7fb;border-radius:12px;padding:12px 15px}
+.rate-key{font-size:13px;display:flex;gap:16px;margin:9px 0 4px}
+.rate-view .us{--ink:#5447bd;--fill:#7364df}
+.rate-view .kr{--ink:#067566;--fill:#1ba993}
+.rate-key span:before{content:'';display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--fill);margin-right:5px}
+.rate-plot{display:flex;position:relative;padding-bottom:30px}
+.rate-plot:before{content:'';position:absolute;top:var(--up);width:100%;border-top:1px solid #a7aec0}
+.rate-period{flex:1;display:flex;justify-content:center;position:relative;height:calc(var(--up) + var(--down))}
+.rate-period strong{position:absolute;top:100%;font-size:14px;white-space:nowrap}
+.rate-period span{position:relative;width:min(50%,78px)}
+.rate-period i{position:absolute;bottom:var(--down);left:24%;width:52%;background:var(--fill);border-radius:5px 5px 0 0;min-height:1px}
+.rate-period .negative i{top:var(--up);bottom:auto;border-radius:0 0 5px 5px}
+.rate-period b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font:700 14px/1.8 system-ui,sans-serif;color:var(--ink);white-space:nowrap}
+.rate-period .negative b{top:100%;bottom:auto}
+.rate-view footer strong{display:block;color:#23253d;margin-bottom:4px;font-size:15px}
+.rate-summary{background:#f2f0ff;padding:16px 18px;border-radius:12px;line-height:1.75}
+.rate-summary strong{display:block;font-size:16px;margin-bottom:6px;color:#4936ae}
+.rate-view small{display:block;color:#646c81;line-height:1.65;font-size:13px;margin:10px 0}
+@container (max-width:390px){.rate-period b{font-size:clamp(10px,3.6cqw,13px);letter-spacing:-.4px}.rate-period strong{font-size:12px}}
   #__study_peek_body table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 12.5px; }
   #__study_peek_body th, #__study_peek_body td { border: 1px solid #E6E6EE; padding: 6px 8px; text-align: left; }
   #__study_peek_body h1, #__study_peek_body h2, #__study_peek_body h3 { margin: 14px 0 8px; font-weight: 800; line-height:1.4; }
@@ -1721,11 +1749,16 @@ class Component extends DCLogic {
         // 기존 안내 문구만 새 비교 내용으로 교체하고 사용자가 작성한 노트는 유지한다.
         const oldFooter = '시기별 흐름은 **과거사례 분석**에서 확인해 보세요.';
         const rates = this.study.notes.find(n => n.title === '금리와 주가의 관계');
-        const cached = next.studyAllNotes.find(n => n.title === rates.title && n.body?.endsWith(oldFooter));
+        const cached = next.studyAllNotes.find(n => n.title === rates.title && typeof n.body === 'string');
         if (cached) {
-          const start = rates.body.indexOf('## 금리를 바꾼 뒤 1년');
-          if (start >= 0) {
-            cached.body = cached.body.slice(0, -oldFooter.length) + rates.body.slice(start);
+          // #190 기본 표의 길이와 해시가 일치할 때만 교체해 직접 편집한 내용은 보존한다.
+          const pos = cached.body.indexOf('## 금리를 바꾼 뒤 1년');
+          const suffix = pos < 0 ? '' : cached.body.slice(pos);
+          const isDefault = suffix.length === 1989 && [...suffix].reduce((h, c) => (31 * h + c.charCodeAt(0)) >>> 0, 0) === 710573077;
+          const cut = cached.body.endsWith(oldFooter) ? cached.body.length - oldFooter.length : isDefault ? pos : -1;
+          const start = rates.body.indexOf('<section class="rate-view">');
+          if (cut >= 0 && start >= 0) {
+            cached.body = cached.body.slice(0, cut) + rates.body.slice(start);
             try { localStorage.setItem(this.LS_STUDY, JSON.stringify(next.studyAllNotes)); } catch {}
           }
         }
@@ -2660,41 +2693,135 @@ Pivot은 Base 상단이나 마지막 contraction 상단처럼 **명확한 저항
 
 <div style="display:flex; flex-direction:column; gap:10px; margin:12px 0;"><div style="border:1px solid #F3D3D0; background:#FCEBEC; border-radius:14px; padding:12px;"><div style="font-size:12px; font-weight:800; color:#C0392B; margin-bottom:8px;">① 금리 인상기</div><div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:13.5px; color:#3A3A4E;"><span style="background:#fff; border:1px solid #F3D3D0; border-radius:10px; padding:6px 10px;">금리 ↑</span><span style="color:#C0392B; font-weight:800;">→</span><span style="background:#fff; border:1px solid #F3D3D0; border-radius:10px; padding:6px 10px;">미래 이익의 현재가치 ↓</span><span style="color:#C0392B; font-weight:800;">→</span><span style="background:#fff; border:1px solid #F3D3D0; border-radius:10px; padding:6px 10px; font-weight:700;">성장주가 더 크게 눌림</span></div></div><div style="border:1px solid #CDEBD9; background:#E7F6EE; border-radius:14px; padding:12px;"><div style="font-size:12px; font-weight:800; color:#1E8E5A; margin-bottom:8px;">② 금리 인하기 (보통)</div><div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:13.5px; color:#3A3A4E;"><span style="background:#fff; border:1px solid #CDEBD9; border-radius:10px; padding:6px 10px;">금리 ↓</span><span style="color:#1E8E5A; font-weight:800;">→</span><span style="background:#fff; border:1px solid #CDEBD9; border-radius:10px; padding:6px 10px; font-weight:700;">위험자산 선호가 살아남</span></div></div><div style="border:1px solid #F6DDB8; background:#FFF3E0; border-radius:14px; padding:12px;"><div style="font-size:12px; font-weight:800; color:#E0922B; margin-bottom:8px;">③ 예외: 인하 이유가 경기침체일 때</div><div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:13.5px; color:#3A3A4E;"><span style="background:#fff; border:1px solid #F6DDB8; border-radius:10px; padding:6px 10px;">경기침체</span><span style="color:#E0922B; font-weight:800;">→</span><span style="background:#fff; border:1px solid #F6DDB8; border-radius:10px; padding:6px 10px;">금리 ↓</span><span style="color:#E0922B; font-weight:800;">→</span><span style="background:#fff; border:1px solid #F6DDB8; border-radius:10px; padding:6px 10px; font-weight:700;">인하기에도 주가 하락</span></div><div style="font-size:12px; color:#8A8AA0; margin-top:8px;">2001·2007년</div></div></div>
 
-## 금리를 바꾼 뒤 1년, 주가는 어떻게 움직였을까?
-
-**같은 인하라도 결과는 달랐어요.** 2007년에는 미국과 한국 주가가 함께 내렸고, 2024년에는 두 시장 모두 올랐어요. 연준이 왜 금리를 바꿨는지 살펴보세요.
-
-### 첫 인하 이후 12개월
-
-| 연준 발표일 | S&P 500 | 코스피 |
-| --- | ---: | ---: |
-| [2001.01.03](https://www.federalreserve.gov/boarddocs/press/general/2001/20010103/) | -13.5% | +39.6% |
-| [2007.09.18](https://www.federalreserve.gov/newsevents/pressreleases/monetary20070918a.htm) | -20.6% | -24.3% |
-| [2019.07.31](https://www.federalreserve.gov/newsevents/pressreleases/monetary20190731a.htm) | +9.8% | +11.1% |
-| [2024.09.18](https://www.federalreserve.gov/newsevents/pressreleases/monetary20240918a.htm) | +18.0% | +34.1% |
-
-- **2001년 · 닷컴 버블 붕괴** — 미국은 기업 투자와 소비가 위축됐어요. 코스피도 9월에 급락했지만 연말에 반등해 미국과 다른 흐름을 보였어요.
-- **2007년 · 신용경색** — 금리가 내려가도 가계와 기업은 대출받기 어려웠어요. 주택시장 부진이 이어졌고 두 지수 모두 하락했어요.
-- **2019년 · 경기 둔화에 선제 대응** — 첫 반년은 두 시장 모두 올랐어요. 이후 코로나19로 고점에서 3분의 1 넘게 떨어졌다가 반등했어요. 1년 수익률만 보면 이 급락을 놓쳐요.
-- **2024년 · 물가 둔화** — 연준은 경기가 견조한 가운데 물가 부담이 줄었다고 봤어요. 첫 석 달은 미국만 올랐지만 1년 뒤엔 한국도 상승했어요.
-
-### 첫 인상 이후 12개월
-
-| 연준 발표일 | S&P 500 | 코스피 |
-| --- | ---: | ---: |
-| [2004.06.30](https://www.federalreserve.gov/boarddocs/press/monetary/2004/20040630/default.htm) | +4.4% | +28.3% |
-| [2015.12.16](https://www.federalreserve.gov/newsevents/pressreleases/monetary20151216a.htm) | +8.9% | +3.7% |
-| [2022.03.16](https://www.federalreserve.gov/newsevents/pressreleases/monetary20220316a.htm) | -9.1% | -10.6% |
-
-- **2004년 · 경기 확장** — 연준은 경기 회복에 맞춰 금리를 점진적으로 올렸어요. 미국 주가는 첫 석 달 약세였지만 반년 뒤 상승으로 돌아섰어요.
-- **2015년 · 긴 동결** — 고용이 개선되면서 첫 인상을 단행했지만 다음 인상까지 약 1년이 걸렸어요. 두 시장 모두 초반 조정을 거쳐 반등했어요.
-- **2022년 · 고물가와 빠른 긴축** — 연준은 물가를 잡기 위해 한 번에 올리는 금리 폭을 키웠어요. 두 지수 모두 가을 저점에서 일부 회복했지만 1년 뒤에도 출발점을 밑돌았어요.
-
-**비교할 때는** 인하로 대출 여건이 실제로 나아졌는지, 인상 속도를 기업 이익 증가가 따라갈 수 있었는지 함께 살펴보세요.
-
-발표일을 누르면 연준 원문이 열려요. 수익률은 각 시장의 발표일 또는 이후 첫 종가부터 1년 뒤 기준일까지의 마지막 종가로 계산했어요. 한국은 시차로 발표 전 종가가 포함될 수 있어요. 2024년은 추석 휴장으로 9월 19일부터 계산했어요.
-
-자료는 야후 파이낸스의 S&P 500과 코스피 종가이며 배당과 환율은 제외했어요. 일곱 사례만으로 금리가 주가에 미친 영향을 따로 구분할 수는 없어요.` },
+<section class="rate-view">
+<h2>금리가 바뀐 뒤, 주가는 어떻게 움직였을까?</h2>
+연준의 첫 인하·인상 이후 S&P 500과 코스피의 누적 등락률을 비교해 보세요.
+<h3>첫 인하 이후</h3>
+<article><header>2024년 · 물가 둔화<time>2024.09.18</time></header>
+<div class="rate-key"><span class="us">S&amp;P 500</span><span class="kr">코스피</span></div>
+<div class="rate-plot" style="--up:151px;--down:45px">
+<div class="rate-period"><strong>단기 3개월</strong>
+<span class="us"><i style="height:15.75px"><b>+4.5%</b></i></span>
+<span class="kr negative"><i style="height:12.95px"><b>-3.7%</b></i></span>
+</div>
+<div class="rate-period"><strong>중기 6개월</strong>
+<span class="us negative"><i style="height:0.35px"><b>-0.1%</b></i></span>
+<span class="kr"><i style="height:4.2px"><b>+1.2%</b></i></span>
+</div>
+<div class="rate-period"><strong>장기 12개월</strong>
+<span class="us"><i style="height:63px"><b>+18.0%</b></i></span>
+<span class="kr"><i style="height:119.35px"><b>+34.1%</b></i></span>
+</div>
+</div>
+<footer><strong>초반에 엇갈린 두 시장이 1년 뒤엔 함께 올랐어요.</strong>물가 부담이 줄면서 연준이 금리를 내렸어요. 첫 석 달 약세였던 코스피는 반년 뒤 상승으로 돌아섰어요.</footer></article>
+<article><header>2019년 · 경기 둔화에 선제 대응<time>2019.07.31</time></header>
+<div class="rate-key"><span class="us">S&amp;P 500</span><span class="kr">코스피</span></div>
+<div class="rate-plot" style="--up:71px;--down:32px">
+<div class="rate-period"><strong>단기 3개월</strong>
+<span class="us"><i style="height:6.65px"><b>+1.9%</b></i></span>
+<span class="kr"><i style="height:10.15px"><b>+2.9%</b></i></span>
+</div>
+<div class="rate-period"><strong>중기 6개월</strong>
+<span class="us"><i style="height:28.7px"><b>+8.2%</b></i></span>
+<span class="kr"><i style="height:16.45px"><b>+4.7%</b></i></span>
+</div>
+<div class="rate-period"><strong>장기 12개월</strong>
+<span class="us"><i style="height:34.3px"><b>+9.8%</b></i></span>
+<span class="kr"><i style="height:38.85px"><b>+11.1%</b></i></span>
+</div>
+</div>
+<footer><strong>1년 뒤 수익률만 보면 중간 급락을 놓쳐요.</strong>첫 반년 동안 상승한 두 지수는 코로나19로 급락했다가 1년 시점에는 다시 출발점을 넘어섰어요.</footer></article>
+<article><header>2007년 · 신용경색<time>2007.09.18</time></header>
+<div class="rate-key"><span class="us">S&amp;P 500</span><span class="kr">코스피</span></div>
+<div class="rate-plot" style="--up:36px;--down:117px">
+<div class="rate-period"><strong>단기 3개월</strong>
+<span class="us negative"><i style="height:15.05px"><b>-4.3%</b></i></span>
+<span class="kr"><i style="height:4.2px"><b>+1.2%</b></i></span>
+</div>
+<div class="rate-period"><strong>중기 6개월</strong>
+<span class="us negative"><i style="height:43.4px"><b>-12.4%</b></i></span>
+<span class="kr negative"><i style="height:47.6px"><b>-13.6%</b></i></span>
+</div>
+<div class="rate-period"><strong>장기 12개월</strong>
+<span class="us negative"><i style="height:72.1px"><b>-20.6%</b></i></span>
+<span class="kr negative"><i style="height:85.05px"><b>-24.3%</b></i></span>
+</div>
+</div>
+<footer><strong>금리 인하로도 신용경색을 막기 어려웠어요.</strong>금리가 내려도 대출받기 어려웠어요. 주택시장 부진이 이어지면서 첫 석 달 올랐던 코스피도 반년 뒤 하락세로 돌아섰어요.</footer></article>
+<article><header>2001년 · 닷컴 버블 붕괴<time>2001.01.03</time></header>
+<div class="rate-key"><span class="us">S&amp;P 500</span><span class="kr">코스피</span></div>
+<div class="rate-plot" style="--up:171px;--down:95px">
+<div class="rate-period"><strong>단기 3개월</strong>
+<span class="us negative"><i style="height:62.65px"><b>-17.9%</b></i></span>
+<span class="kr negative"><i style="height:12.25px"><b>-3.5%</b></i></span>
+</div>
+<div class="rate-period"><strong>중기 6개월</strong>
+<span class="us negative"><i style="height:29.4px"><b>-8.4%</b></i></span>
+<span class="kr"><i style="height:49px"><b>+14.0%</b></i></span>
+</div>
+<div class="rate-period"><strong>장기 12개월</strong>
+<span class="us negative"><i style="height:47.25px"><b>-13.5%</b></i></span>
+<span class="kr"><i style="height:138.6px"><b>+39.6%</b></i></span>
+</div>
+</div>
+<footer><strong>미국이 부진한 동안 한국은 반등했어요.</strong>미국은 기업 투자와 소비가 위축됐어요. 한국은 9월 급락 이후 연말에 반등했어요.</footer></article>
+<h3>첫 인상 이후</h3>
+<article><header>2022년 · 고물가와 빠른 긴축<time>2022.03.16</time></header>
+<div class="rate-key"><span class="us">S&amp;P 500</span><span class="kr">코스피</span></div>
+<div class="rate-plot" style="--up:32px;--down:88px">
+<div class="rate-period"><strong>단기 3개월</strong>
+<span class="us negative"><i style="height:55.65px"><b>-15.9%</b></i></span>
+<span class="kr negative"><i style="height:27.3px"><b>-7.8%</b></i></span>
+</div>
+<div class="rate-period"><strong>중기 6개월</strong>
+<span class="us negative"><i style="height:38.85px"><b>-11.1%</b></i></span>
+<span class="kr negative"><i style="height:36.4px"><b>-10.4%</b></i></span>
+</div>
+<div class="rate-period"><strong>장기 12개월</strong>
+<span class="us negative"><i style="height:31.85px"><b>-9.1%</b></i></span>
+<span class="kr negative"><i style="height:37.1px"><b>-10.6%</b></i></span>
+</div>
+</div>
+<footer><strong>빠른 긴축 속에 두 시장 모두 약세가 이어졌어요.</strong>연준이 물가를 잡기 위해 인상 폭을 키웠어요. 두 지수 모두 1년 뒤에도 출발점을 밑돌았어요.</footer></article>
+<article><header>2015년 · 인상 뒤 긴 동결<time>2015.12.16</time></header>
+<div class="rate-key"><span class="us">S&amp;P 500</span><span class="kr">코스피</span></div>
+<div class="rate-plot" style="--up:63px;--down:40px">
+<div class="rate-period"><strong>단기 3개월</strong>
+<span class="us negative"><i style="height:7.7px"><b>-2.2%</b></i></span>
+<span class="kr"><i style="height:1.05px"><b>+0.3%</b></i></span>
+</div>
+<div class="rate-period"><strong>중기 6개월</strong>
+<span class="us"><i style="height:0.7px"><b>+0.2%</b></i></span>
+<span class="kr negative"><i style="height:3.15px"><b>-0.9%</b></i></span>
+</div>
+<div class="rate-period"><strong>장기 12개월</strong>
+<span class="us"><i style="height:31.15px"><b>+8.9%</b></i></span>
+<span class="kr"><i style="height:12.95px"><b>+3.7%</b></i></span>
+</div>
+</div>
+<footer><strong>다음 인상까지 약 1년 동안 두 시장 모두 올랐어요.</strong>고용이 개선되면서 연준이 금리를 올렸어요. 미국은 3개월 뒤, 한국은 6개월 뒤에 하락했지만 1년 뒤에는 둘 다 회복했어요.</footer></article>
+<article><header>2004년 · 경기 확장<time>2004.06.30</time></header>
+<div class="rate-key"><span class="us">S&amp;P 500</span><span class="kr">코스피</span></div>
+<div class="rate-plot" style="--up:131px;--down:40px">
+<div class="rate-period"><strong>단기 3개월</strong>
+<span class="us negative"><i style="height:8.05px"><b>-2.3%</b></i></span>
+<span class="kr"><i style="height:22.05px"><b>+6.3%</b></i></span>
+</div>
+<div class="rate-period"><strong>중기 6개월</strong>
+<span class="us"><i style="height:22.4px"><b>+6.4%</b></i></span>
+<span class="kr"><i style="height:49px"><b>+14.0%</b></i></span>
+</div>
+<div class="rate-period"><strong>장기 12개월</strong>
+<span class="us"><i style="height:15.4px"><b>+4.4%</b></i></span>
+<span class="kr"><i style="height:99.05px"><b>+28.3%</b></i></span>
+</div>
+</div>
+<footer><strong>경기 확장기에는 금리가 올라도 주가가 오를 수 있어요.</strong>연준이 경기 회복에 맞춰 금리를 점진적으로 올렸어요. 미국 증시는 첫 석 달 약세를 보이다 반년 뒤 반등했어요.</footer></article>
+<h3>종합 결론</h3>
+<div class="rate-summary"><strong>금리가 왜 바뀌었는지 먼저 살펴보세요.</strong>2007년에는 금리를 내렸는데도 두 시장이 1년 뒤 하락했고, 2004년에는 금리를 올렸는데도 두 시장이 상승했어요. 금리 인하 때는 경기침체로 대출과 소비가 위축되는지, 인상 때는 기업 이익이 늘어 이자 부담을 감당할 수 있는지 확인해 보세요.</div>
+<small>가로선은 0%예요. 위쪽은 상승, 아래쪽은 하락을 뜻해요. 7개 사례만으로 금리가 주가에 미친 영향을 따로 구분할 수는 없어요.</small>
+<small>자료 · 연준 발표일과 야후 파이낸스 지수 종가 기준. 발표일 또는 이후 첫 거래일 종가부터 각 기간 말까지의 마지막 종가로 계산했어요. 한국은 시차로 발표 전 종가가 포함될 수 있고, 2024년은 추석 휴장으로 9월 19일부터 계산했어요. 배당과 환율은 제외했어요.</small>
+</section>` },
       { cat: '심리', catCol: '#3B72E0', catBg: '#EAF1FD', title: '공포 정점이 바닥이었나', body: '코로나(2020년 3월)·금융위기(2009년 3월)처럼 모두가 패닉일 때가 바닥인 경우가 있었어요. 반대로 2000년·2008년은 공포 뒤에도 바닥까지 1년 넘게 걸렸어요. 공포 정점은 바닥의 신호가 아니라 사례마다 달랐던 조건이에요.' },
       { cat: '기본기', catCol: '#6B62F0', catBg: '#EFEDFE', title: '수급 — 누가 사고 파는가', body: '외국인·기관의 순매수가 이어지는 종목은 추세가 살아 있을 확률이 높아요. 개인만 사는 종목은 신중하게 봐요.' },
       { cat: '시황', catCol: '#E0922B', catBg: '#FFF3E0', title: '잭슨홀 미팅과 통화정책 시그널링', body: `## 1. 잭슨홀 미팅의 성격과 역사적 의미
