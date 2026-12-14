@@ -2,10 +2,13 @@ import {maxPayloadChars} from './core.mjs'
 
 // Copy the exact source rectangle first so downsampling cannot blend outside pixels.
 function encode(img, {x,y,w,h}) {
-  const region=document.createElement('canvas')
-  region.width=w
-  region.height=h
-  region.getContext('2d').drawImage(img,x,y,w,h,0,0,w,h)
+  let region=img
+  if (w!==img.naturalWidth || h!==img.naturalHeight) {
+    region=document.createElement('canvas')
+    region.width=w
+    region.height=h
+    region.getContext('2d').drawImage(img,x,y,w,h,0,0,w,h)
+  }
   const scaled=document.createElement('canvas')
   for (const bound of [1600,1280,1024,900]) {
     const scale=Math.min(1,bound/Math.max(w,h))
@@ -29,14 +32,14 @@ export function cropPicker($) {
     original=startPoint=rect=confirmed=null
     frame.hidden=selection.hidden=crop.hidden=crop.disabled=true
     frame.classList.remove('editing')
-    $('#guide').hidden=$('#warning').hidden=$('#retry').hidden=$('#analyze').hidden=true
+    $('#full').hidden=$('#guide').hidden=$('#warning').hidden=$('#retry').hidden=$('#analyze').hidden=true
     $('#pick').hidden=$('#notice').hidden=false
   }
-  function start(url) {
+  function edit(url) {
     reset()
     original=url
     if (img.src!==url) img.src=url
-    frame.hidden=crop.hidden=$('#guide').hidden=false
+    frame.hidden=crop.hidden=$('#guide').hidden=$('#full').hidden=false
     frame.classList.add('editing')
     $('#pick').hidden=$('#notice').hidden=true
     $('#status').textContent=''
@@ -72,20 +75,39 @@ export function cropPicker($) {
     if (crop.disabled) $('#status').textContent='가로·세로 각각 160픽셀 이상 선택해 주세요.'
   }
   img.onpointercancel=()=>{startPoint=null; selection.hidden=crop.disabled=true}
-  crop.onclick=async()=>{
-    if (!rect || crop.disabled) return
+  async function confirm(area,whole) {
+    const url=original
     try {
-      confirmed=encode(img,rect)
-      img.src=confirmed
+      const payload=encode(img,area)
+      confirmed=payload
+      img.src=payload
       frame.classList.remove('editing')
-      selection.hidden=crop.hidden=$('#guide').hidden=true
-      $('#retry').hidden=false
+      selection.hidden=crop.hidden=$('#guide').hidden=$('#full').hidden=true
       await img.decode()
-      if (confirmed && img.src===confirmed) $('#warning').hidden=$('#analyze').hidden=false
+      if (original!==url || confirmed!==payload) return
+      $('#scope').textContent=whole?'사진 전체를 보냅니다.':'선택한 영역만 보냅니다.'
+      $('#analyze').textContent=whole?'바로 분석하기':'이 영역만 보내고 분석하기'
+      $('#retry').hidden=$('#warning').hidden=$('#analyze').hidden=false
     } catch {
-      $('#status').textContent='선택 영역을 읽지 못했어요. 영역 크기를 조정하거나 다른 사진을 선택하세요.'
+      if (original!==url) return
+      edit(url)
+      $('#status').textContent=whole
+        ? '전체 사진을 처리할 수 없어요. 차트 영역을 직접 선택하거나 다른 사진을 올려 주세요.'
+        : '선택 영역을 읽지 못했어요. 영역 크기를 조정하거나 다른 사진을 선택하세요.'
     }
   }
-  $('#retry').onclick=()=>start(original)
+  async function start(url) {
+    edit(url)
+    $('#full').hidden=true
+    try { await img.decode() } catch {
+      if (original===url) $('#status').textContent='사진을 다시 선택해 주세요.'
+      return
+    }
+    if (original!==url || img.src!==url) return
+    await confirm({x:0,y:0,w:img.naturalWidth,h:img.naturalHeight},true)
+  }
+  crop.onclick=()=>{ if (rect && !crop.disabled) return confirm(rect,false) }
+  $('#retry').onclick=()=>edit(original)
+  $('#full').onclick=()=>start(original)
   return {start, reset, value:()=>confirmed}
 }

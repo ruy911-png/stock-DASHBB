@@ -156,7 +156,7 @@ $('#file').onchange = async e=>{
     await preview.decode()
     $('#intro').hidden = true
     preview.hidden = $('#clear').hidden = false
-    picker.start(selected.url)
+    await picker.start(selected.url)
   } catch (error) {
     reset()
     $('#status').textContent = error.name==='EncodingError' ? '사진 파일을 읽지 못했어요.' : error.message
