@@ -29,15 +29,26 @@ test('masam rule note is a visual report (inline charts, no external image files
 })
 // 사용자 요청 2026-12-14: 금리와 주가의 관계·SEPA 노트를 '기재된 내용만 가지고' 시각화. 새 숫자·사실은 넣지 않는다.
 const bodyOf = t => notesBlock.split(`title: '${t}', body: \``)[1]?.split('` },')[0] || ''
-test('rate note is visualized with only its original statements',()=>{
+test('rate note retains its diagrams and compares seven cycles inline',()=>{
   const b = bodyOf('금리와 주가의 관계')
   assert.ok(b.trimStart().startsWith('금리가 오르면'), 'card preview starts with plain text')
-  for (const s of ['미래 이익의 현재가치','성장주','위험자산 선호','경기침체','2001·2007년','과거사례 분석'])
+  for (const s of ['미래 이익의 현재가치','성장주','위험자산 선호','경기침체','2001·2007년','첫 인하','첫 인상','S&P 500','코스피'])
     assert.ok(b.includes(s), s)
   assert.ok(/<div style=/.test(b), 'visual blocks')
   assert.ok(!/<img |!\[/.test(b), 'no external images')
   const nums = (b.replace(/<[^>]+>/g,' ').match(/\d+(\.\d+)?%/g)||[])
-  assert.deepEqual(nums, [], 'no new percentages')
+  assert.equal(titles.filter(t=>t==='금리와 주가의 관계').length,1)
+  assert.ok(!b.includes('시기별 흐름은 **과거사례 분석**'))
+  for (const [date,us,kr] of [
+    ['2001.01.03','-13.5%','+39.6%'],['2007.09.18','-20.6%','-24.3%'],
+    ['2019.07.31','+9.8%','+11.1%'],['2024.09.18','+18.0%','+34.1%'],
+    ['2004.06.30','+4.4%','+28.3%'],['2015.12.16','+8.9%','+3.7%'],['2022.03.16','-9.1%','-10.6%']
+  ]) {
+    const line=b.split('\n').find(l=>l.includes(date))
+    assert.ok(line?.includes(us) && line.includes(kr),date)
+  }
+  assert.equal(nums.length,14)
+  assert.equal((b.match(/www.federalreserve.gov/g)||[]).length,7)
 })
 test('SEPA note keeps every original rule and adds inline visuals',()=>{
   const b = bodyOf('SEPA 기반 종목추천 방법론')
