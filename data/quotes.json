@@ -1,30 +1,36 @@
 {
   "items": {
     "005930": {
-      "as_of": "2026-12-11",
-      "close": 175900.0,
-      "previous_close": 186900.0,
-      "change_pct": -5.89,
-      "currency": "KRW"
-    },
-    "035420": {
-      "as_of": "2026-12-11",
-      "close": 159000.0,
-      "previous_close": 164500.0,
-      "change_pct": -3.34,
+      "as_of": "2026-12-14",
+      "close": 175500.0,
+      "previous_close": 175900.0,
+      "change_pct": -0.23,
       "currency": "KRW",
       "headline": {
-        "date": "2026-12-11",
-        "title": "네이버 AI 비서 이름은 '버드'…이르면 다음주 출시",
-        "source": "한국경제TV",
-        "url": "https://n.news.naver.com/mnews/article/215/0001275941"
+        "date": "2026-12-14",
+        "title": "[특징주] 삼성전자 하락 마감에…반도체 소부장주 상승폭 축소(종합)",
+        "source": "연합뉴스",
+        "url": "https://n.news.naver.com/mnews/article/001/0016498266"
+      }
+    },
+    "035420": {
+      "as_of": "2026-12-14",
+      "close": 159600.0,
+      "previous_close": 159000.0,
+      "change_pct": 0.38,
+      "currency": "KRW",
+      "headline": {
+        "date": "2026-12-14",
+        "title": "네이버페이, 세계 최초 3D 이미지 기술 적용한 한정판 카드 출시",
+        "source": "디지털타임스",
+        "url": "https://n.news.naver.com/mnews/article/029/0003064346"
       }
     },
     "036930": {
-      "as_of": "2026-12-11",
-      "close": 137100.0,
-      "previous_close": 151200.0,
-      "change_pct": -9.33,
+      "as_of": "2026-12-14",
+      "close": 142000.0,
+      "previous_close": 137100.0,
+      "change_pct": 3.57,
       "currency": "KRW"
     },
     "NVDA": {
@@ -79,30 +85,30 @@
       "exchange": "NYSE"
     },
     "010120": {
-      "as_of": "2026-12-11",
-      "close": 142900.0,
-      "previous_close": 153500.0,
-      "change_pct": -6.91,
+      "as_of": "2026-12-14",
+      "close": 143900.0,
+      "previous_close": 142900.0,
+      "change_pct": 0.7,
       "currency": "KRW"
     },
     "439090": {
-      "as_of": "2026-12-11",
-      "close": 17690.0,
-      "previous_close": 17010.0,
-      "change_pct": 4.0,
+      "as_of": "2026-12-14",
+      "close": 18050.0,
+      "previous_close": 17690.0,
+      "change_pct": 2.04,
       "currency": "KRW"
     },
     "012330": {
-      "as_of": "2026-12-11",
-      "close": 374000.0,
-      "previous_close": 382000.0,
-      "change_pct": -2.09,
+      "as_of": "2026-12-14",
+      "close": 389500.0,
+      "previous_close": 374000.0,
+      "change_pct": 4.14,
       "currency": "KRW",
       "headline": {
-        "date": "2026-12-10",
-        "title": "전기차부품 적자탈출 기대…현대모비스, 달리나 [한국주식 원포인트 ...",
-        "source": "매일경제",
-        "url": "https://n.news.naver.com/mnews/article/009/0005776142"
+        "date": "2026-12-13",
+        "title": "현대모비스, 로봇 부품 매출 발생…아틀라스향 공급 시동",
+        "source": "블로터",
+        "url": "https://n.news.naver.com/mnews/article/293/0000094680"
       }
     },
     "LRCX": {
@@ -114,16 +120,16 @@
       "exchange": "NASDAQ"
     },
     "006360": {
-      "as_of": "2026-12-11",
-      "close": 30300.0,
-      "previous_close": 32600.0,
-      "change_pct": -7.06,
+      "as_of": "2026-12-14",
+      "close": 30600.0,
+      "previous_close": 30300.0,
+      "change_pct": 0.99,
       "currency": "KRW",
       "headline": {
-        "date": "2026-12-11",
-        "title": "[위기 속 기회 K건설]GS건설, 11년 만에 도시정비 최대 실적…연내 11...",
-        "source": "아시아경제",
-        "url": "https://n.news.naver.com/mnews/article/277/0005855214"
+        "date": "2026-12-14",
+        "title": "[GS건설 재편 3년]③ 역대급 정비 수주…건축·주택 반등 '채비'",
+        "source": "블로터",
+        "url": "https://n.news.naver.com/mnews/article/293/0000094725"
       }
     },
     "BBY": {
@@ -159,17 +165,11 @@
       "exchange": "NASDAQ"
     },
     "222800": {
-      "as_of": "2026-12-11",
-      "close": 97400.0,
-      "previous_close": 106000.0,
-      "change_pct": -8.11,
-      "currency": "KRW",
-      "headline": {
-        "date": "2026-12-11",
-        "title": "태성, 심텍에 46억원 규모 Via Fill 동도금장비 공급계약",
-        "source": "아시아경제",
-        "url": "https://n.news.naver.com/mnews/article/277/0005855353"
-      }
+      "as_of": "2026-12-14",
+      "close": 97800.0,
+      "previous_close": 97400.0,
+      "change_pct": 0.41,
+      "currency": "KRW"
     },
     "PANW": {
       "as_of": "2026-12-11",
@@ -196,17 +196,17 @@
       "exchange": "NYSE"
     },
     "011200": {
-      "as_of": "2026-12-11",
-      "close": 23800.0,
-      "previous_close": 24750.0,
-      "change_pct": -3.84,
+      "as_of": "2026-12-14",
+      "close": 23200.0,
+      "previous_close": 23800.0,
+      "change_pct": -2.52,
       "currency": "KRW"
     },
     "489790": {
-      "as_of": "2026-12-11",
-      "close": 43850.0,
-      "previous_close": 47750.0,
-      "change_pct": -8.17,
+      "as_of": "2026-12-14",
+      "close": 43750.0,
+      "previous_close": 43850.0,
+      "change_pct": -0.23,
       "currency": "KRW"
     },
     "MRNA": {
@@ -266,30 +266,30 @@
       "exchange": "NYSE"
     },
     "010950": {
-      "as_of": "2026-12-11",
-      "close": 99100.0,
-      "previous_close": 103300.0,
-      "change_pct": -4.07,
+      "as_of": "2026-12-14",
+      "close": 96200.0,
+      "previous_close": 99100.0,
+      "change_pct": -2.93,
       "currency": "KRW"
     },
     "035720": {
-      "as_of": "2026-12-11",
-      "close": 30350.0,
-      "previous_close": 32000.0,
-      "change_pct": -5.16,
+      "as_of": "2026-12-14",
+      "close": 31850.0,
+      "previous_close": 30350.0,
+      "change_pct": 4.94,
       "currency": "KRW",
       "headline": {
-        "date": "2026-12-11",
-        "title": "[카카오모빌리티 지배력 재편] 美 상장에 미칠 영향은",
-        "source": "블로터",
-        "url": "https://n.news.naver.com/mnews/article/293/0000094667"
+        "date": "2026-12-14",
+        "title": "SKT-KT-카카오, '모두의 AI' 출시 [TF사진관]",
+        "source": "더팩트",
+        "url": "https://n.news.naver.com/mnews/article/629/0000561495"
       }
     },
     "001450": {
-      "as_of": "2026-12-11",
-      "close": 36750.0,
-      "previous_close": 38950.0,
-      "change_pct": -5.65,
+      "as_of": "2026-12-14",
+      "close": 36500.0,
+      "previous_close": 36750.0,
+      "change_pct": -0.68,
       "currency": "KRW"
     },
     "FTNT": {
@@ -332,56 +332,38 @@
       "exchange": "NASDAQ"
     },
     "139480": {
-      "as_of": "2026-12-11",
-      "close": 73300.0,
-      "previous_close": 74900.0,
-      "change_pct": -2.14,
-      "currency": "KRW",
-      "headline": {
-        "date": "2026-12-11",
-        "title": "이마트, 배당 20% 올렸다…'고배당기업' 요건 셈법",
-        "source": "블로터",
-        "url": "https://n.news.naver.com/mnews/article/293/0000094649"
-      }
+      "as_of": "2026-12-14",
+      "close": 74500.0,
+      "previous_close": 73300.0,
+      "change_pct": 1.64,
+      "currency": "KRW"
     },
     "004170": {
-      "as_of": "2026-12-11",
-      "close": 249500.0,
-      "previous_close": 260000.0,
-      "change_pct": -4.04,
-      "currency": "KRW",
-      "headline": {
-        "date": "2026-12-10",
-        "title": "이마트, 1조원 규모 부동산 지분 인수…신세계그룹 자산 재편",
-        "source": "디지털데일리",
-        "url": "https://n.news.naver.com/mnews/article/138/0002251724"
-      }
+      "as_of": "2026-12-14",
+      "close": 256500.0,
+      "previous_close": 249500.0,
+      "change_pct": 2.81,
+      "currency": "KRW"
     },
     "011070": {
-      "as_of": "2026-12-11",
-      "close": 317000.0,
-      "previous_close": 332500.0,
-      "change_pct": -4.66,
+      "as_of": "2026-12-14",
+      "close": 321500.0,
+      "previous_close": 317000.0,
+      "change_pct": 1.42,
       "currency": "KRW",
       "headline": {
-        "date": "2026-12-10",
-        "title": "[특징주] 반도체 강세에 기판주 상승…LG이노텍 8.1%↑(종합)",
-        "source": "연합뉴스",
-        "url": "https://n.news.naver.com/mnews/article/001/0016492056"
+        "date": "2026-12-13",
+        "title": "LG이노텍, 유리기판 동맹 1년…협력사 자금난에 신사업 변수",
+        "source": "블로터",
+        "url": "https://n.news.naver.com/mnews/article/293/0000094700"
       }
     },
     "009150": {
-      "as_of": "2026-12-11",
-      "close": 895000.0,
-      "previous_close": 975000.0,
-      "change_pct": -8.21,
-      "currency": "KRW",
-      "headline": {
-        "date": "2026-12-11",
-        "title": "[ET특징주]삼성전기, 엔스케일 美 데이터센터 공사 중단에 하락세",
-        "source": "전자신문",
-        "url": "https://n.news.naver.com/mnews/article/030/0003496077"
-      }
+      "as_of": "2026-12-14",
+      "close": 914000.0,
+      "previous_close": 895000.0,
+      "change_pct": 2.12,
+      "currency": "KRW"
     },
     "KO": {
       "as_of": "2026-12-11",
@@ -432,38 +414,44 @@
       "exchange": "NASDAQ"
     },
     "240810": {
-      "as_of": "2026-12-11",
-      "close": 67700.0,
-      "previous_close": 70900.0,
-      "change_pct": -4.51,
+      "as_of": "2026-12-14",
+      "close": 67600.0,
+      "previous_close": 67700.0,
+      "change_pct": -0.15,
       "currency": "KRW"
     },
     "237690": {
-      "as_of": "2026-12-11",
-      "close": 81400.0,
-      "previous_close": 82700.0,
-      "change_pct": -1.57,
+      "as_of": "2026-12-14",
+      "close": 85600.0,
+      "previous_close": 81400.0,
+      "change_pct": 5.16,
       "currency": "KRW"
     },
     "005290": {
-      "as_of": "2026-12-11",
-      "close": 33000.0,
-      "previous_close": 35900.0,
-      "change_pct": -8.08,
+      "as_of": "2026-12-14",
+      "close": 33900.0,
+      "previous_close": 33000.0,
+      "change_pct": 2.73,
       "currency": "KRW"
     },
     "028260": {
-      "as_of": "2026-12-11",
-      "close": 296500.0,
-      "previous_close": 311000.0,
-      "change_pct": -4.66,
-      "currency": "KRW"
+      "as_of": "2026-12-14",
+      "close": 293500.0,
+      "previous_close": 296500.0,
+      "change_pct": -1.01,
+      "currency": "KRW",
+      "headline": {
+        "date": "2026-12-14",
+        "title": "삼성물산, 공사비 '2조' 광주 신가동 재개발 품나…올해 목표 달성 청...",
+        "source": "더팩트",
+        "url": "https://n.news.naver.com/mnews/article/629/0000561475"
+      }
     },
     "298040": {
-      "as_of": "2026-12-11",
-      "close": 2080000.0,
-      "previous_close": 2219000.0,
-      "change_pct": -6.26,
+      "as_of": "2026-12-14",
+      "close": 2054000.0,
+      "previous_close": 2080000.0,
+      "change_pct": -1.25,
       "currency": "KRW"
     },
     "CVS": {
@@ -507,10 +495,10 @@
       "exchange": "NYSE"
     },
     "090460": {
-      "as_of": "2026-12-11",
-      "close": 16080.0,
-      "previous_close": 16320.0,
-      "change_pct": -1.47,
+      "as_of": "2026-12-14",
+      "close": 16160.0,
+      "previous_close": 16080.0,
+      "change_pct": 0.5,
       "currency": "KRW"
     },
     "ISRG": {
@@ -522,10 +510,10 @@
       "exchange": "NASDAQ"
     },
     "095610": {
-      "as_of": "2026-12-11",
-      "close": 84300.0,
-      "previous_close": 90300.0,
-      "change_pct": -6.64,
+      "as_of": "2026-12-14",
+      "close": 85800.0,
+      "previous_close": 84300.0,
+      "change_pct": 1.78,
       "currency": "KRW"
     },
     "FROG": {
@@ -537,36 +525,30 @@
       "exchange": "NASDAQ"
     },
     "241710": {
-      "as_of": "2026-12-11",
-      "close": 116800.0,
-      "previous_close": 118700.0,
-      "change_pct": -1.6,
-      "currency": "KRW",
-      "headline": {
-        "date": "2026-12-11",
-        "title": "코스메카코리아, 분기 매출 2000억 넘긴 韓법인…증설 효과 주목",
-        "source": "파이낸셜뉴스",
-        "url": "https://n.news.naver.com/mnews/article/014/0005617867"
-      }
+      "as_of": "2026-12-14",
+      "close": 118400.0,
+      "previous_close": 116800.0,
+      "change_pct": 1.37,
+      "currency": "KRW"
     },
     "096530": {
-      "as_of": "2026-12-11",
-      "close": 25150.0,
-      "previous_close": 25900.0,
-      "change_pct": -2.9,
+      "as_of": "2026-12-14",
+      "close": 26150.0,
+      "previous_close": 25150.0,
+      "change_pct": 3.98,
       "currency": "KRW"
     },
     "257720": {
-      "as_of": "2026-12-11",
-      "close": 28550.0,
-      "previous_close": 28850.0,
-      "change_pct": -1.04,
+      "as_of": "2026-12-14",
+      "close": 31600.0,
+      "previous_close": 28550.0,
+      "change_pct": 10.68,
       "currency": "KRW",
       "headline": {
-        "date": "2026-12-09",
-        "title": "'K뷰티 수출 숨은 주역' 실리콘투, '8억불 수출의 탑' 수상",
-        "source": "아시아경제",
-        "url": "https://n.news.naver.com/mnews/article/277/0005853767"
+        "date": "2026-12-14",
+        "title": "[ET특징주]실리콘투, K-뷰티 글로벌 유통 수혜 기대감에 상승세",
+        "source": "전자신문",
+        "url": "https://n.news.naver.com/mnews/article/030/0003496635"
       }
     },
     "SHOP": {
@@ -586,21 +568,17 @@
       "exchange": "NYSE"
     },
     "483650": {
-      "as_of": "2026-12-11",
-      "close": 141000.0,
-      "previous_close": 133600.0,
-      "change_pct": 5.54,
-      "currency": "KRW",
-      "headline": {
-        "date": "2026-12-11",
-        "title": "“영업이익 73% 증가 예상, PER은 10배에 그쳐… 달바글로벌 저평가”",
-        "source": "주간동아",
-        "url": "https://n.news.naver.com/mnews/article/037/0000039298"
-      }
+      "as_of": "2026-12-14",
+      "close": 150200.0,
+      "previous_close": 141000.0,
+      "change_pct": 6.52,
+      "currency": "KRW"
     }
   },
-  "errors": {},
+  "errors": {
+    "207940": "OperationalError"
+  },
   "news_errors": [],
   "requested": 68,
-  "request_id": "47140511-024c-4b82-94c5-bc1c2e405ad7"
+  "request_id": "e19d6d41-d023-4a9f-8c46-50cb84cd7dfa"
 }
