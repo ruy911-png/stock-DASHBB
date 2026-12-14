@@ -33,6 +33,15 @@
 <p id="notice">계좌번호와 잔액을 가려 주세요. 분석을 시작하기 전까지 사진은 기기에만 있어요.</p>
 </div>
 <p role="status" id="status"></p>
+<button id="resultChart" hidden aria-haspopup="dialog">
+  <span>분석한 차트 <small>확대 보기 ↗</small></span>
+  <img alt="분석에 사용한 차트 영역">
+</button>
+<dialog id="viewer" aria-label="차트 확대 보기">
+  <form method="dialog"><button autofocus>닫기 ✕</button></form>
+  <div><img alt="분석에 사용한 차트 확대"></div>
+</dialog>
+<p id="missingChart" hidden>이 기록에는 분석 글만 남아 있어요. 차트 이미지는 새로고침하면 사라져요.</p>
 <div id="result"></div>
 <button id="again" class="primary" hidden>다른 차트 분석하기</button>
 </section>
