@@ -126,7 +126,19 @@ function renderHistory() {
   for (const row of records) {
     const line = document.createElement('div')
     const open = document.createElement('button')
-    open.textContent = new Date(row.at).toLocaleDateString('ko-KR')+' · '+row.report.summary.slice(0,40)
+    const name = document.createElement('strong')
+    const stock = row.report.stock?.trim()
+    const periodOnly = /^(?:일봉|주봉|월봉|년봉|연봉|분봉|시봉|[0-9]+\s*(?:분|시간|초|틱)봉?)$/.test(stock)
+    name.textContent = periodOnly ? '종목명 미확인 · '+stock : stock || '종목명 미확인'
+    const date = new Date(row.at)
+    const time = document.createElement('time')
+    time.dateTime = date.toISOString()
+    time.textContent = [date.getFullYear(),date.getMonth()+1,date.getDate()]
+      .map(n=>String(n).padStart(2,'0')).join('.')
+    const summary = document.createElement('span')
+    summary.className = 'history-summary'
+    summary.textContent = row.report.summary
+    open.append(name,time,summary)
     open.disabled = busy
     open.onclick = ()=>{ show(row); tab(0) }
     const remove = document.createElement('button')
