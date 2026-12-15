@@ -604,10 +604,18 @@
         "source": "뉴시스",
         "url": "https://n.news.naver.com/mnews/article/003/0014384800"
       }
+    },
+    "LSCC": {
+      "as_of": "2026-12-14",
+      "close": 153.72,
+      "previous_close": 149.03,
+      "change_pct": 3.15,
+      "currency": "USD",
+      "exchange": "NASDAQ"
     }
   },
   "errors": {},
   "news_errors": [],
   "requested": 1,
-  "request_id": "f3266168-99fe-4d15-b1e1-53a84a9fb601"
+  "request_id": "claude-lscc-1797322047"
 }
