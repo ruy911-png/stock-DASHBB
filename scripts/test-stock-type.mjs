@@ -24,3 +24,21 @@ test('stock price is not larger than the stock name', () => {
   const price = Number(src.match(/<div style="font-size:([\d.]+)px; font-weight:800;">\{\{ a.quotePrice \}\}/)?.[1])
   assert.ok(price <= px(css('.stock-name')), 'price ' + price)
 })
+// 사용자 결정 2026-12-14(시안 ②): 상단 시장 탭을 국장(🇰🇷 연보라)·미장(🇺🇸 연주황)으로 색과 국기로 구분.
+// 탭 이름 글자는 따로 둔다(ui-shot이 'NASDAQ' 등 정확한 글자로 탭을 누름).
+const lum = h => { const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(x=>x<=0.03928?x/12.92:((x+0.055)/1.055)**2.4); return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2] }
+const contrast = (a,b) => { const [x,y]=[lum(a),lum(b)].sort((p,q)=>q-p); return (x+0.05)/(y+0.05) }
+test('market tabs show a flag and keep the label in its own element', () => {
+  const tabs = src.split('<sc-for list="{{ marketTabs }}"')[1]?.split('</sc-for>')[0] || ''
+  assert.ok(tabs.includes('{{ mt.flag }}'), 'flag slot')
+  assert.match(tabs, /<span>\{\{ mt.label \}\}<\/span>/, 'label in its own span')
+})
+test('market tab groups: kospi/kosdaq = KR, nasdaq/nyse = US, readable colors', () => {
+  const grp = src.match(/const MARKET_TAB_GROUP = (\{[^;]+\});/)?.[1]
+  assert.ok(grp, 'MARKET_TAB_GROUP')
+  const g = Function('return ' + grp)()
+  for (const k of ['kospi','kosdaq']) assert.equal(g[k].flag, '🇰🇷', k)
+  for (const k of ['nasdaq','nyse']) assert.equal(g[k].flag, '🇺🇸', k)
+  assert.notEqual(g.kospi.bg, g.nasdaq.bg, 'KR and US tabs differ')
+  for (const k of ['kospi','nasdaq']) assert.ok(contrast(g[k].col, g[k].bg) >= 4.5, k + ' contrast ' + contrast(g[k].col, g[k].bg).toFixed(2))
+})
