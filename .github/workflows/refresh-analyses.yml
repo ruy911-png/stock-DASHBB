@@ -175,6 +175,26 @@ jobs:
             sleep 5
           done
           echo "푸시 실패"; exit 1
+      # 새 종목 시세(사용자 요청 2026-12-15): 등록됐지만 시세가 없는 종목만 받는다(LSCC가 가격 없이 '기타' 탭에 나왔음).
+      # 실패해도 분석 커밋은 그대로. 수동 시세 갱신과 동시에 quotes.json을 고쳐 푸시가 막히면 최신 main에서 다시 받는다
+      - name: 새 종목 시세 받기
+        continue-on-error: true
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3; do
+            git fetch origin "${GITHUB_REF_NAME}" && git reset --hard "origin/${GITHUB_REF_NAME}"
+            CODES="$(node scripts/missing-quotes.mjs "${{ matrix.chunk }}")"
+            [ -n "$CODES" ] || { echo "시세 없는 새 종목 없음"; exit 0; }
+            python3 scripts/collect-quotes.py --mode selected --codes "$CODES" --request-id "analyses-${{ github.run_id }}"
+            git add data/quotes.json
+            git diff --cached --quiet && { echo "변경 없음"; exit 0; }
+            git commit -m "새 종목 시세: $CODES"
+            git push origin "HEAD:${GITHUB_REF_NAME}" && { echo "푸시 완료"; exit 0; }
+            sleep 5
+          done
+          echo "::warning::새 종목 시세 푸시 실패 — 페이지에서 시세 갱신을 눌러 주세요"; exit 1
       - name: 빠진 종목이 있으면 실패 표시
         if: steps.refreshed.outcome == 'failure'
         run: |
