@@ -2,6 +2,90 @@
   "version": 1,
   "entries": [
     {
+      "date": "12.15",
+      "krDate": "2026-12-15",
+      "usDate": "2026-12-14",
+      "wtiDate": "2026-12-14",
+      "collectedAt": "2026-12-15T07:09:57.846Z",
+      "indices": [
+        {
+          "name": "KOSPI",
+          "value": "5,010.04",
+          "chg": -2.36
+        },
+        {
+          "name": "KOSDAQ",
+          "value": "740.52",
+          "chg": 0.86
+        },
+        {
+          "name": "원/달러",
+          "value": "1,339.70",
+          "chg": 1.07
+        },
+        {
+          "name": "S&P500",
+          "value": "6,984.58",
+          "chg": -1.15
+        },
+        {
+          "name": "나스닥",
+          "value": "23,308.75",
+          "chg": -1.18
+        },
+        {
+          "name": "VIX",
+          "value": "24.61",
+          "chg": 5.85
+        },
+        {
+          "name": "미국채 10년",
+          "value": "4.859",
+          "chg": -0.024,
+          "unit": "%p"
+        },
+        {
+          "name": "WTI",
+          "value": "77.52",
+          "chg": 0.41
+        }
+      ],
+      "flows": [
+        {
+          "name": "외국인",
+          "amount": -28043
+        },
+        {
+          "name": "기관",
+          "amount": 2995
+        },
+        {
+          "name": "개인",
+          "amount": 16938
+        }
+      ],
+      "comment": "외국인 2.8조 매도와 반도체 약세에 코스피 5000선 후퇴",
+      "keywords": [
+        "외국인",
+        "반도체 약세",
+        "코스피"
+      ],
+      "mood": "약보합 · 경계",
+      "moodUp": false,
+      "sources": {
+        "kr": "https://m.stock.naver.com/domestic/index/KOSPI/total",
+        "us": "https://m.stock.naver.com/worldstock/index/.INX/total",
+        "vix": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
+        "wti": "https://m.stock.naver.com/marketindex/energy/CLcv1",
+        "briefing": {
+          "provider": "네이버페이 증권 AI 브리핑",
+          "publishedAt": "2026-12-15T16:00:41+09:00",
+          "url": "https://m.stock.naver.com/briefing/market/posts/6220",
+          "keywordsFrom": "title"
+        }
+      }
+    },
+    {
       "date": "12.11",
       "krDate": "2026-12-11",
       "usDate": "2026-12-11",
