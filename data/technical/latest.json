@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T04:44:49Z",
+  "generated_at": "2026-12-15T03:24:31Z",
   "source": "yfinance 일봉(분할 보정 종가), 코드 계산 — 판단 없음",
   "failed": [
     "KOSPI",
@@ -3099,31 +3099,31 @@
       "name": "베리셀(Vericel, VCEL)",
       "market": "us",
       "symbol": "VCEL",
-      "as_of": "2026-12-11",
-      "close": 61.55,
-      "chg_1d_pct": 3.41,
-      "ma5": 61.676,
-      "ma20": 60.2935,
-      "ma60": 48.9017,
-      "ma120": 46.3962,
+      "as_of": "2026-12-14",
+      "close": 61.15,
+      "chg_1d_pct": -0.65,
+      "ma5": 61.478,
+      "ma20": 60.503,
+      "ma60": 49.2538,
+      "ma120": 46.5584,
       "ma_order": "정배열(5>20>60>120)",
-      "pct_vs_ma20": 2.08,
-      "pct_vs_ma120": 32.66,
-      "rsi14": 62.43,
-      "stoch_k14": 60.76,
-      "volume": 672600.0,
-      "volume_avg20": 661170.0,
-      "volume_ratio20": 1.02,
+      "pct_vs_ma20": 1.07,
+      "pct_vs_ma120": 31.34,
+      "rsi14": 60.85,
+      "stoch_k14": 48.16,
+      "volume": 552960.0,
+      "volume_avg20": 653470.0,
+      "volume_ratio20": 0.85,
       "high52": 63.04,
       "low52": 29.34,
-      "pct_from_high52": -2.36,
-      "pct_from_low52": 109.78,
-      "ret_1m_pct": 3.53,
-      "ret_3m_pct": 55.43,
-      "ret_6m_pct": 64.31,
-      "bars": 501,
+      "pct_from_high52": -3.0,
+      "pct_from_low52": 108.42,
+      "ret_1m_pct": 6.5,
+      "ret_3m_pct": 53.95,
+      "ret_6m_pct": 59.7,
+      "bars": 500,
       "score": {
-        "met": 5,
+        "met": 4,
         "total": 5,
         "unknown": 0,
         "items": [
@@ -3145,7 +3145,7 @@
           },
           {
             "label": "거래량 ≥ 20일 평균",
-            "ok": true
+            "ok": false
           }
         ]
       },
@@ -4269,6 +4269,69 @@
         "total": 3,
         "unknown": 0
       }
+    },
+    "000660": {
+      "name": "",
+      "market": "kospi",
+      "symbol": "000660.KS",
+      "as_of": "2026-12-14",
+      "close": 1191000.0,
+      "chg_1d_pct": 2.23,
+      "ma5": 1224600.0,
+      "ma20": 1185450.0,
+      "ma60": 1383650.0,
+      "ma120": 1631358.3333,
+      "ma_order": "혼조",
+      "pct_vs_ma20": 0.47,
+      "pct_vs_ma120": -26.99,
+      "rsi14": 46.71,
+      "stoch_k14": 41.32,
+      "volume": 2566726.0,
+      "volume_avg20": 3782259.0,
+      "volume_ratio20": 0.68,
+      "high52": 2919000.0,
+      "low52": 530000.0,
+      "pct_from_high52": -59.2,
+      "pct_from_low52": 124.72,
+      "ret_1m_pct": -2.06,
+      "ret_3m_pct": -35.73,
+      "ret_6m_pct": -43.31,
+      "bars": 484,
+      "score": {
+        "met": 2,
+        "total": 5,
+        "unknown": 0,
+        "items": [
+          {
+            "label": "종가 > 20일선",
+            "ok": true
+          },
+          {
+            "label": "종가 > 120일선",
+            "ok": false
+          },
+          {
+            "label": "이동평균 정배열",
+            "ok": false
+          },
+          {
+            "label": "RSI(14) 30~70",
+            "ok": true
+          },
+          {
+            "label": "거래량 ≥ 20일 평균",
+            "ok": false
+          }
+        ]
+      },
+      "heat": {
+        "over": [],
+        "under": [],
+        "total": 3,
+        "unknown": 0
+      },
+      "new": true,
+      "name_hint": "SK hynix Inc."
     }
   }
 }

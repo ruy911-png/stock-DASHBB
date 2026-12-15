@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T04:44:50Z",
+  "generated_at": "2026-12-15T03:24:31Z",
   "source": "yfinance 일봉 2년(분할 보정), 코드 계산 — 과거 통계이며 예측·매수·매도 판단 아님",
   "failed": [
     "KOSPI",
@@ -2442,13 +2442,13 @@
       "name": "베리셀(Vericel, VCEL)",
       "market": "us",
       "symbol": "VCEL",
-      "as_of": "2026-12-11",
+      "as_of": "2026-12-14",
       "window": "2y",
-      "bars": 501,
+      "bars": 500,
       "labels": [],
       "main_labels": [],
       "metrics": {
-        "years": 1.99,
+        "years": 1.98,
         "surge_days": 3,
         "surge_per_year": 1.5,
         "crash_days": 1,
@@ -2462,7 +2462,7 @@
         "above_ma60_pct_1y": 0.52,
         "ma60_cross_count_1y": 34,
         "autocorr_1d_1y": 0.1,
-        "ret_1y_pct": 63.52,
+        "ret_1y_pct": 63.55,
         "longest_up_streak": 8,
         "vol_annual_pct_1y": 43.48,
         "max_drawdown_1y_pct": -27.96,
@@ -3379,6 +3379,56 @@
         "연환산 변동성 44%, 1년 최대 낙폭 -39.8%, 3%↑ 갭 발생일 5%",
         "거래량 3배↑ 급증일 5회, 그날 상승 60%",
         "윗꼬리 긴 날 6%, 종가의 일중 위치 평균 0.46(0 저가~1 고가), 상승분의 상위 5일 집중도 18%"
+      ]
+    },
+    "000660": {
+      "name": "",
+      "market": "kospi",
+      "symbol": "000660.KS",
+      "as_of": "2026-12-14",
+      "window": "2y",
+      "bars": 484,
+      "labels": [
+        "급등 빈발형",
+        "고변동형"
+      ],
+      "main_labels": [
+        "고변동형",
+        "급등 빈발형"
+      ],
+      "metrics": {
+        "years": 1.92,
+        "surge_days": 17,
+        "surge_per_year": 8.9,
+        "crash_days": 11,
+        "limit_up_days": 1,
+        "limit_down_days": 0,
+        "after_surge_n": 17,
+        "after_surge_5d_mean_pct": 2.36,
+        "after_surge_5d_pos_rate": 0.47,
+        "after_surge_20d_mean_pct": 8.13,
+        "after_surge_20d_pos_rate": 0.5,
+        "above_ma60_pct_1y": 0.61,
+        "ma60_cross_count_1y": 11,
+        "autocorr_1d_1y": -0.1,
+        "ret_1y_pct": 113.44,
+        "longest_up_streak": 11,
+        "vol_annual_pct_1y": 94.18,
+        "max_drawdown_1y_pct": -64.71,
+        "gap3_days_rate_1y": 0.46,
+        "volume_spike_days_1y": 0,
+        "volume_spike_up_rate": null,
+        "upper_shadow_days_rate_1y": 0.12,
+        "close_position_mean_1y": 0.47,
+        "top5_gain_share_pct_1y": 13.54
+      },
+      "notes": [
+        "2년 급등일(+10%↑) 17회(연 8.9회), 급락일(−10%↓) 11회, 상한가 1회·하한가 0회",
+        "급등 뒤 5거래일 평균 +2.4%, 플러스 비율 47% · 20거래일 평균 +8.1% (표본 17회)",
+        "최근 1년 60일선 위 61%(교차 11회), 1년 수익률 +113.4%, 하루 수익률 자기상관 -0.10, 최장 연속 상승 11일",
+        "연환산 변동성 94%, 1년 최대 낙폭 -64.7%, 3%↑ 갭 발생일 46%",
+        "거래량 3배↑ 급증일 0회",
+        "윗꼬리 긴 날 12%, 종가의 일중 위치 평균 0.47(0 저가~1 고가), 상승분의 상위 5일 집중도 14%"
       ]
     }
   },
