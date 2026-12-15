@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T07:23:23Z",
+  "generated_at": "2026-12-15T07:30:41Z",
   "source": "yfinance 일봉 2년(분할 보정), 코드 계산 — 과거 통계이며 예측·매수·매도 판단 아님",
   "failed": [
     "KOSPI",
@@ -496,9 +496,9 @@
       "name": "코카콜라",
       "market": "us",
       "symbol": "KO",
-      "as_of": "2026-12-11",
+      "as_of": "2026-12-14",
       "window": "2y",
-      "bars": 501,
+      "bars": 500,
       "labels": [
         "추세 지속형",
         "저변동형"
@@ -508,7 +508,7 @@
         "저변동형"
       ],
       "metrics": {
-        "years": 1.99,
+        "years": 1.98,
         "surge_days": 0,
         "surge_per_year": 0.0,
         "crash_days": 0,
@@ -521,10 +521,10 @@
         "after_surge_20d_pos_rate": null,
         "above_ma60_pct_1y": 0.88,
         "ma60_cross_count_1y": 12,
-        "autocorr_1d_1y": -0.04,
-        "ret_1y_pct": 34.14,
+        "autocorr_1d_1y": -0.03,
+        "ret_1y_pct": 35.19,
         "longest_up_streak": 7,
-        "vol_annual_pct_1y": 19.24,
+        "vol_annual_pct_1y": 19.19,
         "max_drawdown_1y_pct": -8.5,
         "gap3_days_rate_1y": 0.01,
         "volume_spike_days_1y": 0,
@@ -536,7 +536,7 @@
       "notes": [
         "2년 급등일(+10%↑) 0회(연 0.0회), 급락일(−10%↓) 0회",
         "급등 뒤 행동: 표본 없음(2년간 +10% 마감일 없음)",
-        "최근 1년 60일선 위 88%(교차 12회), 1년 수익률 +34.1%, 하루 수익률 자기상관 -0.04, 최장 연속 상승 7일",
+        "최근 1년 60일선 위 88%(교차 12회), 1년 수익률 +35.2%, 하루 수익률 자기상관 -0.03, 최장 연속 상승 7일",
         "연환산 변동성 19%, 1년 최대 낙폭 -8.5%, 3%↑ 갭 발생일 1%",
         "거래량 3배↑ 급증일 0회",
         "윗꼬리 긴 날 1%, 종가의 일중 위치 평균 0.49(0 저가~1 고가), 상승분의 상위 5일 집중도 14%"
@@ -642,9 +642,9 @@
       "name": "뱅크오브아메리카",
       "market": "us",
       "symbol": "BAC",
-      "as_of": "2026-12-11",
+      "as_of": "2026-12-14",
       "window": "2y",
-      "bars": 501,
+      "bars": 500,
       "labels": [
         "저변동형"
       ],
@@ -652,7 +652,7 @@
         "저변동형"
       ],
       "metrics": {
-        "years": 1.99,
+        "years": 1.98,
         "surge_days": 0,
         "surge_per_year": 0.0,
         "crash_days": 1,
@@ -666,22 +666,22 @@
         "above_ma60_pct_1y": 0.53,
         "ma60_cross_count_1y": 9,
         "autocorr_1d_1y": 0.02,
-        "ret_1y_pct": -16.18,
+        "ret_1y_pct": -18.88,
         "longest_up_streak": 8,
-        "vol_annual_pct_1y": 22.71,
-        "max_drawdown_1y_pct": -30.07,
+        "vol_annual_pct_1y": 22.81,
+        "max_drawdown_1y_pct": -31.71,
         "gap3_days_rate_1y": 0.02,
         "volume_spike_days_1y": 1,
         "volume_spike_up_rate": 0.0,
         "upper_shadow_days_rate_1y": 0.0,
         "close_position_mean_1y": 0.48,
-        "top5_gain_share_pct_1y": 12.99
+        "top5_gain_share_pct_1y": 13.08
       },
       "notes": [
         "2년 급등일(+10%↑) 0회(연 0.0회), 급락일(−10%↓) 1회",
         "급등 뒤 행동: 표본 없음(2년간 +10% 마감일 없음)",
-        "최근 1년 60일선 위 53%(교차 9회), 1년 수익률 -16.2%, 하루 수익률 자기상관 +0.02, 최장 연속 상승 8일",
-        "연환산 변동성 23%, 1년 최대 낙폭 -30.1%, 3%↑ 갭 발생일 2%",
+        "최근 1년 60일선 위 53%(교차 9회), 1년 수익률 -18.9%, 하루 수익률 자기상관 +0.02, 최장 연속 상승 8일",
+        "연환산 변동성 23%, 1년 최대 낙폭 -31.7%, 3%↑ 갭 발생일 2%",
         "거래량 3배↑ 급증일 1회, 그날 상승 0%",
         "윗꼬리 긴 날 0%, 종가의 일중 위치 평균 0.48(0 저가~1 고가), 상승분의 상위 5일 집중도 13%"
       ]
@@ -1281,13 +1281,13 @@
       "name": "돌비 래버러토리스",
       "market": "us",
       "symbol": "DLB",
-      "as_of": "2026-12-11",
+      "as_of": "2026-12-14",
       "window": "2y",
-      "bars": 501,
+      "bars": 500,
       "labels": [],
       "main_labels": [],
       "metrics": {
-        "years": 1.99,
+        "years": 1.98,
         "surge_days": 1,
         "surge_per_year": 0.5,
         "crash_days": 1,
@@ -1301,9 +1301,9 @@
         "above_ma60_pct_1y": 0.35,
         "ma60_cross_count_1y": 16,
         "autocorr_1d_1y": 0.03,
-        "ret_1y_pct": -19.51,
+        "ret_1y_pct": -20.22,
         "longest_up_streak": 8,
-        "vol_annual_pct_1y": 30.42,
+        "vol_annual_pct_1y": 30.46,
         "max_drawdown_1y_pct": -29.79,
         "gap3_days_rate_1y": 0.01,
         "volume_spike_days_1y": 4,
@@ -1315,7 +1315,7 @@
       "notes": [
         "2년 급등일(+10%↑) 1회(연 0.5회), 급락일(−10%↓) 1회",
         "급등 뒤 5거래일 평균 +5.0%, 플러스 비율 100% · 20거래일 평균 +4.6% (표본 1회)",
-        "최근 1년 60일선 위 35%(교차 16회), 1년 수익률 -19.5%, 하루 수익률 자기상관 +0.03, 최장 연속 상승 8일",
+        "최근 1년 60일선 위 35%(교차 16회), 1년 수익률 -20.2%, 하루 수익률 자기상관 +0.03, 최장 연속 상승 8일",
         "연환산 변동성 30%, 1년 최대 낙폭 -29.8%, 3%↑ 갭 발생일 1%",
         "거래량 3배↑ 급증일 4회, 그날 상승 0%",
         "윗꼬리 긴 날 3%, 종가의 일중 위치 평균 0.50(0 저가~1 고가), 상승분의 상위 5일 집중도 19%"
@@ -2398,13 +2398,13 @@
       "name": "월드 키넥트(WKC)",
       "market": "us",
       "symbol": "WKC",
-      "as_of": "2026-12-11",
+      "as_of": "2026-12-14",
       "window": "2y",
-      "bars": 501,
+      "bars": 500,
       "labels": [],
       "main_labels": [],
       "metrics": {
-        "years": 1.99,
+        "years": 1.98,
         "surge_days": 2,
         "surge_per_year": 1.0,
         "crash_days": 0,
@@ -2418,21 +2418,21 @@
         "above_ma60_pct_1y": 0.6,
         "ma60_cross_count_1y": 16,
         "autocorr_1d_1y": 0.08,
-        "ret_1y_pct": 46.74,
+        "ret_1y_pct": 45.26,
         "longest_up_streak": 8,
-        "vol_annual_pct_1y": 27.39,
+        "vol_annual_pct_1y": 27.41,
         "max_drawdown_1y_pct": -19.49,
         "gap3_days_rate_1y": 0.02,
         "volume_spike_days_1y": 5,
         "volume_spike_up_rate": 0.8,
         "upper_shadow_days_rate_1y": 0.03,
         "close_position_mean_1y": 0.52,
-        "top5_gain_share_pct_1y": 17.28
+        "top5_gain_share_pct_1y": 17.32
       },
       "notes": [
         "2년 급등일(+10%↑) 2회(연 1.0회), 급락일(−10%↓) 0회",
         "급등 뒤 5거래일 평균 +0.6%, 플러스 비율 50% · 20거래일 평균 +2.1% (표본 2회)",
-        "최근 1년 60일선 위 60%(교차 16회), 1년 수익률 +46.7%, 하루 수익률 자기상관 +0.08, 최장 연속 상승 8일",
+        "최근 1년 60일선 위 60%(교차 16회), 1년 수익률 +45.3%, 하루 수익률 자기상관 +0.08, 최장 연속 상승 8일",
         "연환산 변동성 27%, 1년 최대 낙폭 -19.5%, 3%↑ 갭 발생일 2%",
         "거래량 3배↑ 급증일 5회, 그날 상승 80%",
         "윗꼬리 긴 날 3%, 종가의 일중 위치 평균 0.52(0 저가~1 고가), 상승분의 상위 5일 집중도 17%"
