@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T03:24:31Z",
+  "generated_at": "2026-12-15T07:23:23Z",
   "source": "yfinance 일봉 2년(분할 보정), 코드 계산 — 과거 통계이며 예측·매수·매도 판단 아님",
   "failed": [
     "KOSPI",
@@ -2096,13 +2096,13 @@
       "name": "일라이릴리 (LLY)",
       "market": "us",
       "symbol": "LLY",
-      "as_of": "2026-12-11",
+      "as_of": "2026-12-14",
       "window": "2y",
-      "bars": 501,
+      "bars": 500,
       "labels": [],
       "main_labels": [],
       "metrics": {
-        "years": 1.99,
+        "years": 1.98,
         "surge_days": 2,
         "surge_per_year": 1.0,
         "crash_days": 2,
@@ -2116,24 +2116,24 @@
         "above_ma60_pct_1y": 0.65,
         "ma60_cross_count_1y": 24,
         "autocorr_1d_1y": -0.09,
-        "ret_1y_pct": 38.37,
+        "ret_1y_pct": 35.07,
         "longest_up_streak": 7,
-        "vol_annual_pct_1y": 35.28,
+        "vol_annual_pct_1y": 35.26,
         "max_drawdown_1y_pct": -23.18,
         "gap3_days_rate_1y": 0.03,
         "volume_spike_days_1y": 0,
         "volume_spike_up_rate": null,
         "upper_shadow_days_rate_1y": 0.03,
         "close_position_mean_1y": 0.47,
-        "top5_gain_share_pct_1y": 17.46
+        "top5_gain_share_pct_1y": 17.59
       },
       "notes": [
         "2년 급등일(+10%↑) 2회(연 1.0회), 급락일(−10%↓) 2회",
         "급등 뒤 5거래일 평균 -1.5%, 플러스 비율 50% · 20거래일 평균 -10.5% (표본 2회)",
-        "최근 1년 60일선 위 65%(교차 24회), 1년 수익률 +38.4%, 하루 수익률 자기상관 -0.09, 최장 연속 상승 7일",
+        "최근 1년 60일선 위 65%(교차 24회), 1년 수익률 +35.1%, 하루 수익률 자기상관 -0.09, 최장 연속 상승 7일",
         "연환산 변동성 35%, 1년 최대 낙폭 -23.2%, 3%↑ 갭 발생일 3%",
         "거래량 3배↑ 급증일 0회",
-        "윗꼬리 긴 날 3%, 종가의 일중 위치 평균 0.47(0 저가~1 고가), 상승분의 상위 5일 집중도 17%"
+        "윗꼬리 긴 날 3%, 종가의 일중 위치 평균 0.47(0 저가~1 고가), 상승분의 상위 5일 집중도 18%"
       ]
     },
     "BE": {
