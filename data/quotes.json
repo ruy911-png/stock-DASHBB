@@ -606,10 +606,8 @@
       }
     }
   },
-  "errors": {
-    "207940": "OperationalError"
-  },
+  "errors": {},
   "news_errors": [],
-  "requested": 69,
-  "request_id": "ae4b4b32-2978-4859-bcca-7b6f7fa2816a"
+  "requested": 1,
+  "request_id": "f3266168-99fe-4d15-b1e1-53a84a9fb601"
 }
