@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T23:32:09Z",
+  "generated_at": "2026-12-15T03:24:33Z",
   "source": "yfinance 분기·연간 재무제표, 코드 계산 — 판단 없음",
   "failed": [],
   "items": {
@@ -4897,6 +4897,77 @@
             "label": "최근 3년 매출 연속 증가",
             "ok": false,
             "value": "3.7조 → 3.5조 → 4.6조"
+          }
+        ],
+        "as_of": "2025-12-31"
+      }
+    },
+    "000660": {
+      "name": "",
+      "symbol": "000660.KS",
+      "financial": false,
+      "fundamental": {
+        "met": 5,
+        "total": 5,
+        "unknown": 0,
+        "items": [
+          {
+            "label": "매출 전년 동기 대비 증가",
+            "ok": true,
+            "value": "+327.9%"
+          },
+          {
+            "label": "영업이익 전년 동기 대비 증가",
+            "ok": true,
+            "value": "+632.1%"
+          },
+          {
+            "label": "영업현금흐름 플러스(최근 12개월)",
+            "ok": true,
+            "value": "166.5조"
+          },
+          {
+            "label": "잉여현금흐름 플러스(최근 12개월)",
+            "ok": true,
+            "value": "122.3조"
+          },
+          {
+            "label": "부채비율 100% 이하",
+            "ok": true,
+            "value": "26.8%"
+          }
+        ],
+        "as_of": "2026-09-30"
+      },
+      "moat": {
+        "met": 4,
+        "total": 5,
+        "unknown": 0,
+        "items": [
+          {
+            "label": "ROE 15% 이상",
+            "ok": true,
+            "value": "35.6%"
+          },
+          {
+            "label": "영업이익률 15% 이상",
+            "ok": true,
+            "value": "48.6%"
+          },
+          {
+            "label": "매출총이익률 40% 이상",
+            "ok": true,
+            "value": "60.4%"
+          },
+          {
+            "label": "최근 3년 ROE 모두 10% 이상",
+            "ok": false,
+            "value": "35.6% · 26.8% · -17.0%"
+          },
+          {
+            "label": "최근 3년 매출 연속 증가",
+            "ok": true,
+            "value": "32.8조 → 66.2조 → 97.1조"
           }
         ],
         "as_of": "2025-12-31"
