@@ -606,8 +606,11 @@
       }
     }
   },
-  "errors": {},
+  "errors": {
+    "000660": "OperationalError",
+    "NEE": "IntegrityError"
+  },
   "news_errors": [],
-  "requested": 1,
-  "request_id": "fd4f2aec-0323-47e8-ae6f-f5c2e1776d91"
+  "requested": 18,
+  "request_id": "0be02e51-8b63-4c76-b637-93d744d9aa1f"
 }
