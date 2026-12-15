@@ -1,108 +1,102 @@
 {
   "items": {
     "005930": {
-      "as_of": "2026-12-14",
-      "close": 175500.0,
-      "previous_close": 175900.0,
-      "change_pct": -0.23,
+      "as_of": "2026-12-15",
+      "close": 171700.0,
+      "previous_close": 175500.0,
+      "change_pct": -2.17,
       "currency": "KRW",
       "headline": {
-        "date": "2026-12-14",
-        "title": "[특징주] 삼성전자 하락 마감에…반도체 소부장주 상승폭 축소(종합)",
-        "source": "연합뉴스",
-        "url": "https://n.news.naver.com/mnews/article/001/0016498266"
+        "date": "2026-12-15",
+        "title": "[단독] AP시스템·제이앤PE, ‘삼성전자 1차 협력사’ 우익반도체 품는...",
+        "source": "한국경제",
+        "url": "https://n.news.naver.com/mnews/article/015/0005365953"
       }
     },
     "035420": {
-      "as_of": "2026-12-14",
-      "close": 159600.0,
-      "previous_close": 159000.0,
-      "change_pct": 0.38,
+      "as_of": "2026-12-15",
+      "close": 155900.0,
+      "previous_close": 159600.0,
+      "change_pct": -2.32,
       "currency": "KRW",
       "headline": {
-        "date": "2026-12-14",
-        "title": "네이버페이, 세계 최초 3D 이미지 기술 적용한 한정판 카드 출시",
-        "source": "디지털타임스",
-        "url": "https://n.news.naver.com/mnews/article/029/0003064346"
+        "date": "2026-12-15",
+        "title": "팀네이버, AI 보안 기업 티오리와 보안 기술 협력 강화",
+        "source": "뉴스1",
+        "url": "https://n.news.naver.com/mnews/article/421/0009345479"
       }
     },
     "036930": {
-      "as_of": "2026-12-14",
-      "close": 142000.0,
-      "previous_close": 137100.0,
-      "change_pct": 3.57,
+      "as_of": "2026-12-15",
+      "close": 145800.0,
+      "previous_close": 142000.0,
+      "change_pct": 2.68,
       "currency": "KRW"
     },
     "NVDA": {
-      "as_of": "2026-12-11",
-      "close": 127.53,
-      "previous_close": 125.57,
-      "change_pct": 1.56,
+      "as_of": "2026-12-14",
+      "close": 123.62,
+      "previous_close": 127.53,
+      "change_pct": -3.07,
+      "currency": "USD",
+      "exchange": "NASDAQ",
+      "headline": {
+        "date": "2026-12-14",
+        "title": "美 상원 \"엔비디아 中·동남아 수출 허가 취소하라\"…러트닉 압박",
+        "source": "뉴시스",
+        "url": "https://n.news.naver.com/mnews/article/003/0014384023"
+      }
+    },
+    "AMD": {
+      "as_of": "2026-12-14",
+      "close": 408.5,
+      "previous_close": 420.28,
+      "change_pct": -2.8,
       "currency": "USD",
       "exchange": "NASDAQ"
     },
-    "AMD": {
-      "as_of": "2026-12-11",
-      "close": 420.28,
-      "previous_close": 407.45,
-      "change_pct": 3.15,
-      "currency": "USD",
-      "exchange": "NASDAQ",
-      "headline": {
-        "date": "2026-12-09",
-        "title": "중동 ‘AI 특수’ 잡아라… 두바이서 수주전 나선 엔비디아·AMD·인텔",
-        "source": "조선비즈",
-        "url": "https://n.news.naver.com/mnews/article/366/0001210625"
-      }
-    },
     "GOOGL": {
-      "as_of": "2026-12-11",
-      "close": 268.85,
-      "previous_close": 271.98,
-      "change_pct": -1.15,
+      "as_of": "2026-12-14",
+      "close": 266.59,
+      "previous_close": 268.85,
+      "change_pct": -0.84,
       "currency": "USD",
-      "exchange": "NASDAQ",
-      "headline": {
-        "date": "2026-12-09",
-        "title": "이메일 계정 가진 ‘AI 직원’ 등장…구글, 제미나이 에이전트 출시",
-        "source": "이데일리",
-        "url": "https://n.news.naver.com/mnews/article/018/0006423111"
-      }
+      "exchange": "NASDAQ"
     },
     "207940": {
-      "as_of": "2026-12-11",
-      "close": 1447000.0,
-      "previous_close": 1460000.0,
-      "change_pct": -0.89,
+      "as_of": "2026-12-15",
+      "close": 1425000.0,
+      "previous_close": 1520000.0,
+      "change_pct": -6.25,
       "currency": "KRW"
     },
     "NEE": {
-      "as_of": "2026-12-11",
-      "close": 80.04,
-      "previous_close": 82.43,
-      "change_pct": -2.9,
+      "as_of": "2026-12-14",
+      "close": 80.28,
+      "previous_close": 80.04,
+      "change_pct": 0.3,
       "currency": "USD",
       "exchange": "NYSE"
     },
     "010120": {
-      "as_of": "2026-12-14",
-      "close": 143900.0,
-      "previous_close": 142900.0,
-      "change_pct": 0.7,
+      "as_of": "2026-12-15",
+      "close": 145600.0,
+      "previous_close": 143900.0,
+      "change_pct": 1.18,
       "currency": "KRW"
     },
     "439090": {
-      "as_of": "2026-12-14",
-      "close": 18050.0,
-      "previous_close": 17690.0,
-      "change_pct": 2.04,
+      "as_of": "2026-12-15",
+      "close": 17770.0,
+      "previous_close": 18050.0,
+      "change_pct": -1.55,
       "currency": "KRW"
     },
     "012330": {
-      "as_of": "2026-12-14",
-      "close": 389500.0,
-      "previous_close": 374000.0,
-      "change_pct": 4.14,
+      "as_of": "2026-12-15",
+      "close": 389000.0,
+      "previous_close": 389500.0,
+      "change_pct": -0.13,
       "currency": "KRW",
       "headline": {
         "date": "2026-12-13",
@@ -112,18 +106,18 @@
       }
     },
     "LRCX": {
-      "as_of": "2026-12-11",
-      "close": 182.15,
-      "previous_close": 177.87,
-      "change_pct": 2.41,
+      "as_of": "2026-12-14",
+      "close": 174.49,
+      "previous_close": 182.15,
+      "change_pct": -4.21,
       "currency": "USD",
       "exchange": "NASDAQ"
     },
     "006360": {
-      "as_of": "2026-12-14",
-      "close": 30600.0,
-      "previous_close": 30300.0,
-      "change_pct": 0.99,
+      "as_of": "2026-12-15",
+      "close": 29300.0,
+      "previous_close": 30600.0,
+      "change_pct": -4.25,
       "currency": "KRW",
       "headline": {
         "date": "2026-12-14",
@@ -133,223 +127,235 @@
       }
     },
     "BBY": {
-      "as_of": "2026-12-11",
-      "close": 97.54,
-      "previous_close": 99.23,
-      "change_pct": -1.7,
+      "as_of": "2026-12-14",
+      "close": 94.23,
+      "previous_close": 97.54,
+      "change_pct": -3.39,
       "currency": "USD",
       "exchange": "NYSE"
     },
     "TOL": {
-      "as_of": "2026-12-11",
-      "close": 137.76,
-      "previous_close": 138.51,
-      "change_pct": -0.54,
+      "as_of": "2026-12-14",
+      "close": 132.86,
+      "previous_close": 137.76,
+      "change_pct": -3.56,
       "currency": "USD",
       "exchange": "NYSE"
     },
     "DUOL": {
-      "as_of": "2026-12-11",
-      "close": 166.38,
-      "previous_close": 157.59,
-      "change_pct": 5.58,
+      "as_of": "2026-12-14",
+      "close": 161.4,
+      "previous_close": 166.38,
+      "change_pct": -2.99,
       "currency": "USD",
       "exchange": "NASDAQ"
     },
     "FSLR": {
-      "as_of": "2026-12-11",
-      "close": 144.56,
-      "previous_close": 140.74,
-      "change_pct": 2.71,
+      "as_of": "2026-12-14",
+      "close": 143.36,
+      "previous_close": 144.56,
+      "change_pct": -0.83,
       "currency": "USD",
       "exchange": "NASDAQ"
     },
     "222800": {
-      "as_of": "2026-12-14",
-      "close": 97800.0,
-      "previous_close": 97400.0,
-      "change_pct": 0.41,
+      "as_of": "2026-12-15",
+      "close": 97300.0,
+      "previous_close": 97800.0,
+      "change_pct": -0.51,
       "currency": "KRW"
     },
     "PANW": {
-      "as_of": "2026-12-11",
-      "close": 439.82,
-      "previous_close": 439.12,
-      "change_pct": 0.16,
+      "as_of": "2026-12-14",
+      "close": 430.13,
+      "previous_close": 439.82,
+      "change_pct": -2.2,
       "currency": "USD",
       "exchange": "NASDAQ"
     },
     "VCEL": {
-      "as_of": "2026-12-11",
-      "close": 61.55,
-      "previous_close": 59.52,
-      "change_pct": 3.41,
+      "as_of": "2026-12-14",
+      "close": 61.15,
+      "previous_close": 61.55,
+      "change_pct": -0.65,
       "currency": "USD",
       "exchange": "NASDAQ"
     },
     "WKC": {
-      "as_of": "2026-12-11",
-      "close": 35.16,
-      "previous_close": 35.43,
-      "change_pct": -0.76,
+      "as_of": "2026-12-14",
+      "close": 34.92,
+      "previous_close": 35.16,
+      "change_pct": -0.68,
       "currency": "USD",
       "exchange": "NYSE"
     },
     "011200": {
-      "as_of": "2026-12-14",
-      "close": 23200.0,
-      "previous_close": 23800.0,
-      "change_pct": -2.52,
+      "as_of": "2026-12-15",
+      "close": 22250.0,
+      "previous_close": 23200.0,
+      "change_pct": -4.09,
       "currency": "KRW"
     },
     "489790": {
-      "as_of": "2026-12-14",
-      "close": 43750.0,
-      "previous_close": 43850.0,
-      "change_pct": -0.23,
-      "currency": "KRW"
+      "as_of": "2026-12-15",
+      "close": 43000.0,
+      "previous_close": 43750.0,
+      "change_pct": -1.71,
+      "currency": "KRW",
+      "headline": {
+        "date": "2026-12-15",
+        "title": "한화비전, 국내 협력사 73곳과 '파트너스 데이'…영상보안 협력 확대",
+        "source": "아이뉴스24",
+        "url": "https://n.news.naver.com/mnews/article/031/0001084204"
+      }
     },
     "MRNA": {
-      "as_of": "2026-12-11",
-      "close": 235.11,
-      "previous_close": 238.7,
-      "change_pct": -1.5,
+      "as_of": "2026-12-14",
+      "close": 227.175,
+      "previous_close": 235.11,
+      "change_pct": -3.38,
       "currency": "USD",
       "exchange": "NASDAQ"
     },
     "MU": {
-      "as_of": "2026-12-11",
-      "close": 756.75,
-      "previous_close": 709.77,
-      "change_pct": 6.62,
+      "as_of": "2026-12-14",
+      "close": 739.65,
+      "previous_close": 756.75,
+      "change_pct": -2.26,
       "currency": "USD",
       "exchange": "NASDAQ"
     },
     "BE": {
-      "as_of": "2026-12-11",
-      "close": 175.94,
-      "previous_close": 180.31,
-      "change_pct": -2.42,
+      "as_of": "2026-12-14",
+      "close": 176.65,
+      "previous_close": 175.94,
+      "change_pct": 0.4,
       "currency": "USD",
       "exchange": "NYSE"
     },
     "LLY": {
-      "as_of": "2026-12-11",
-      "close": 1374.86,
-      "previous_close": 1369.98,
-      "change_pct": 0.36,
+      "as_of": "2026-12-14",
+      "close": 1363.35,
+      "previous_close": 1374.86,
+      "change_pct": -0.84,
       "currency": "USD",
       "exchange": "NYSE"
     },
     "WM": {
-      "as_of": "2026-12-11",
-      "close": 240.53,
-      "previous_close": 242.45,
-      "change_pct": -0.79,
+      "as_of": "2026-12-14",
+      "close": 239.09,
+      "previous_close": 240.53,
+      "change_pct": -0.6,
       "currency": "USD",
       "exchange": "NYSE"
     },
     "ONDS": {
-      "as_of": "2026-12-11",
-      "close": 4.0,
-      "previous_close": 4.11,
-      "change_pct": -2.68,
+      "as_of": "2026-12-14",
+      "close": 3.72,
+      "previous_close": 4.0,
+      "change_pct": -7.0,
       "currency": "USD",
       "exchange": "NASDAQ"
     },
     "SNOW": {
-      "as_of": "2026-12-11",
-      "close": 265.0,
-      "previous_close": 279.39,
-      "change_pct": -5.15,
+      "as_of": "2026-12-14",
+      "close": 278.1,
+      "previous_close": 265.0,
+      "change_pct": 4.94,
       "currency": "USD",
       "exchange": "NYSE"
     },
     "010950": {
-      "as_of": "2026-12-14",
-      "close": 96200.0,
-      "previous_close": 99100.0,
-      "change_pct": -2.93,
+      "as_of": "2026-12-15",
+      "close": 97100.0,
+      "previous_close": 96200.0,
+      "change_pct": 0.94,
       "currency": "KRW"
     },
     "035720": {
-      "as_of": "2026-12-14",
-      "close": 31850.0,
-      "previous_close": 30350.0,
-      "change_pct": 4.94,
+      "as_of": "2026-12-15",
+      "close": 31300.0,
+      "previous_close": 31850.0,
+      "change_pct": -1.73,
       "currency": "KRW",
       "headline": {
-        "date": "2026-12-14",
-        "title": "SKT-KT-카카오, '모두의 AI' 출시 [TF사진관]",
-        "source": "더팩트",
-        "url": "https://n.news.naver.com/mnews/article/629/0000561495"
+        "date": "2026-12-15",
+        "title": "하락장 버틴 카카오, AI 증명 남았다",
+        "source": "헤럴드경제",
+        "url": "https://n.news.naver.com/mnews/article/016/0002737127"
       }
     },
     "001450": {
-      "as_of": "2026-12-14",
-      "close": 36500.0,
-      "previous_close": 36750.0,
-      "change_pct": -0.68,
-      "currency": "KRW"
+      "as_of": "2026-12-15",
+      "close": 36650.0,
+      "previous_close": 36500.0,
+      "change_pct": 0.41,
+      "currency": "KRW",
+      "headline": {
+        "date": "2026-12-15",
+        "title": "“올해도 배당 못 받나요”…현대해상·한화손보, 1년 새 1조2000억 더...",
+        "source": "매일경제",
+        "url": "https://n.news.naver.com/mnews/article/009/0005777922"
+      }
     },
     "FTNT": {
-      "as_of": "2026-12-11",
-      "close": 173.11,
-      "previous_close": 171.39,
-      "change_pct": 1.0,
+      "as_of": "2026-12-14",
+      "close": 168.37,
+      "previous_close": 173.11,
+      "change_pct": -2.74,
       "currency": "USD",
       "exchange": "NASDAQ"
     },
     "PCG": {
-      "as_of": "2026-12-11",
-      "close": 13.59,
-      "previous_close": 14.0,
-      "change_pct": -2.93,
+      "as_of": "2026-12-14",
+      "close": 14.43,
+      "previous_close": 13.59,
+      "change_pct": 6.18,
       "currency": "USD",
       "exchange": "NYSE"
     },
     "COIN": {
-      "as_of": "2026-12-11",
-      "close": 97.53,
-      "previous_close": 100.59,
-      "change_pct": -3.04,
+      "as_of": "2026-12-14",
+      "close": 94.69,
+      "previous_close": 97.53,
+      "change_pct": -2.91,
       "currency": "USD",
       "exchange": "NASDAQ"
     },
     "353200": {
-      "as_of": "2026-12-11",
-      "close": 84600.0,
-      "previous_close": 90000.0,
-      "change_pct": -6.0,
+      "as_of": "2026-12-14",
+      "close": 80800.0,
+      "previous_close": 84600.0,
+      "change_pct": -4.49,
       "currency": "KRW"
     },
     "PLTR": {
-      "as_of": "2026-12-11",
-      "close": 179.83,
-      "previous_close": 180.87,
-      "change_pct": -0.57,
+      "as_of": "2026-12-14",
+      "close": 175.89,
+      "previous_close": 179.83,
+      "change_pct": -2.19,
       "currency": "USD",
       "exchange": "NASDAQ"
     },
     "139480": {
-      "as_of": "2026-12-14",
-      "close": 74500.0,
-      "previous_close": 73300.0,
-      "change_pct": 1.64,
+      "as_of": "2026-12-15",
+      "close": 70500.0,
+      "previous_close": 74500.0,
+      "change_pct": -5.37,
       "currency": "KRW"
     },
     "004170": {
-      "as_of": "2026-12-14",
-      "close": 256500.0,
-      "previous_close": 249500.0,
-      "change_pct": 2.81,
+      "as_of": "2026-12-15",
+      "close": 244000.0,
+      "previous_close": 256500.0,
+      "change_pct": -4.87,
       "currency": "KRW"
     },
     "011070": {
-      "as_of": "2026-12-14",
-      "close": 321500.0,
-      "previous_close": 317000.0,
-      "change_pct": 1.42,
+      "as_of": "2026-12-15",
+      "close": 315500.0,
+      "previous_close": 321500.0,
+      "change_pct": -1.87,
       "currency": "KRW",
       "headline": {
         "date": "2026-12-13",
@@ -359,190 +365,196 @@
       }
     },
     "009150": {
-      "as_of": "2026-12-14",
-      "close": 914000.0,
-      "previous_close": 895000.0,
-      "change_pct": 2.12,
-      "currency": "KRW"
+      "as_of": "2026-12-15",
+      "close": 909000.0,
+      "previous_close": 914000.0,
+      "change_pct": -0.55,
+      "currency": "KRW",
+      "headline": {
+        "date": "2026-12-15",
+        "title": "역대급 실적 달성한 삼성전기, 5년만에 상여기초액의 300% 특별 보너스",
+        "source": "조선일보",
+        "url": "https://n.news.naver.com/mnews/article/023/0004015500"
+      }
     },
     "KO": {
-      "as_of": "2026-12-11",
-      "close": 94.18,
-      "previous_close": 95.18,
-      "change_pct": -1.05,
+      "as_of": "2026-12-14",
+      "close": 93.43,
+      "previous_close": 94.18,
+      "change_pct": -0.8,
       "currency": "USD",
       "exchange": "NYSE"
     },
     "WMT": {
-      "as_of": "2026-12-11",
-      "close": 124.17,
-      "previous_close": 124.62,
-      "change_pct": -0.36,
+      "as_of": "2026-12-14",
+      "close": 122.6,
+      "previous_close": 124.17,
+      "change_pct": -1.26,
       "currency": "USD",
       "exchange": "NASDAQ"
     },
     "MS": {
-      "as_of": "2026-12-11",
-      "close": 162.16,
-      "previous_close": 162.37,
-      "change_pct": -0.13,
+      "as_of": "2026-12-14",
+      "close": 160.43,
+      "previous_close": 162.16,
+      "change_pct": -1.07,
       "currency": "USD",
       "exchange": "NYSE"
     },
     "BAC": {
-      "as_of": "2026-12-11",
-      "close": 45.33,
-      "previous_close": 45.32,
-      "change_pct": 0.02,
+      "as_of": "2026-12-14",
+      "close": 44.26,
+      "previous_close": 45.33,
+      "change_pct": -2.36,
       "currency": "USD",
       "exchange": "NYSE"
     },
     "ARM": {
-      "as_of": "2026-12-11",
-      "close": 156.95,
-      "previous_close": 152.12,
-      "change_pct": 3.18,
+      "as_of": "2026-12-14",
+      "close": 151.9,
+      "previous_close": 156.95,
+      "change_pct": -3.22,
       "currency": "USD",
       "exchange": "NASDAQ"
     },
     "AMAT": {
-      "as_of": "2026-12-11",
-      "close": 309.87,
-      "previous_close": 296.9,
-      "change_pct": 4.37,
+      "as_of": "2026-12-14",
+      "close": 297.27,
+      "previous_close": 309.87,
+      "change_pct": -4.07,
       "currency": "USD",
       "exchange": "NASDAQ"
     },
     "240810": {
-      "as_of": "2026-12-14",
-      "close": 67600.0,
-      "previous_close": 67700.0,
-      "change_pct": -0.15,
+      "as_of": "2026-12-15",
+      "close": 68800.0,
+      "previous_close": 67600.0,
+      "change_pct": 1.78,
       "currency": "KRW"
     },
     "237690": {
-      "as_of": "2026-12-14",
-      "close": 85600.0,
-      "previous_close": 81400.0,
-      "change_pct": 5.16,
+      "as_of": "2026-12-15",
+      "close": 84900.0,
+      "previous_close": 85600.0,
+      "change_pct": -0.82,
       "currency": "KRW"
     },
     "005290": {
-      "as_of": "2026-12-14",
-      "close": 33900.0,
-      "previous_close": 33000.0,
-      "change_pct": 2.73,
+      "as_of": "2026-12-15",
+      "close": 34300.0,
+      "previous_close": 33900.0,
+      "change_pct": 1.18,
       "currency": "KRW"
     },
     "028260": {
-      "as_of": "2026-12-14",
-      "close": 293500.0,
-      "previous_close": 296500.0,
-      "change_pct": -1.01,
+      "as_of": "2026-12-15",
+      "close": 284000.0,
+      "previous_close": 293500.0,
+      "change_pct": -3.24,
       "currency": "KRW",
       "headline": {
-        "date": "2026-12-14",
-        "title": "삼성물산, 공사비 '2조' 광주 신가동 재개발 품나…올해 목표 달성 청...",
-        "source": "더팩트",
-        "url": "https://n.news.naver.com/mnews/article/629/0000561475"
+        "date": "2026-12-15",
+        "title": "흥국證 \"삼성물산, 건설·바이오 실적 호조…저평가 여전해\"",
+        "source": "뉴시스",
+        "url": "https://n.news.naver.com/mnews/article/003/0014383172"
       }
     },
     "298040": {
-      "as_of": "2026-12-14",
-      "close": 2054000.0,
-      "previous_close": 2080000.0,
-      "change_pct": -1.25,
+      "as_of": "2026-12-15",
+      "close": 2078000.0,
+      "previous_close": 2054000.0,
+      "change_pct": 1.17,
       "currency": "KRW"
     },
     "CVS": {
-      "as_of": "2026-12-11",
-      "close": 80.16,
-      "previous_close": 82.05,
-      "change_pct": -2.3,
+      "as_of": "2026-12-14",
+      "close": 79.7,
+      "previous_close": 80.16,
+      "change_pct": -0.57,
       "currency": "USD",
       "exchange": "NYSE"
     },
     "ONON": {
-      "as_of": "2026-12-11",
-      "close": 29.46,
-      "previous_close": 29.56,
-      "change_pct": -0.34,
+      "as_of": "2026-12-14",
+      "close": 29.01,
+      "previous_close": 29.46,
+      "change_pct": -1.53,
       "currency": "USD",
       "exchange": "NYSE"
     },
     "MRK": {
-      "as_of": "2026-12-11",
-      "close": 139.17,
-      "previous_close": 139.48,
-      "change_pct": -0.22,
+      "as_of": "2026-12-14",
+      "close": 138.99,
+      "previous_close": 139.17,
+      "change_pct": -0.13,
       "currency": "USD",
       "exchange": "NYSE"
     },
     "CRSP": {
-      "as_of": "2026-12-11",
-      "close": 42.98,
-      "previous_close": 44.62,
-      "change_pct": -3.68,
+      "as_of": "2026-12-14",
+      "close": 39.43,
+      "previous_close": 42.98,
+      "change_pct": -8.26,
       "currency": "USD",
       "exchange": "NASDAQ"
     },
     "DLB": {
-      "as_of": "2026-12-11",
-      "close": 54.97,
-      "previous_close": 55.53,
-      "change_pct": -1.01,
+      "as_of": "2026-12-14",
+      "close": 53.96,
+      "previous_close": 54.97,
+      "change_pct": -1.84,
       "currency": "USD",
       "exchange": "NYSE"
     },
     "090460": {
-      "as_of": "2026-12-14",
-      "close": 16160.0,
-      "previous_close": 16080.0,
-      "change_pct": 0.5,
+      "as_of": "2026-12-15",
+      "close": 16230.0,
+      "previous_close": 16160.0,
+      "change_pct": 0.43,
       "currency": "KRW"
     },
     "ISRG": {
-      "as_of": "2026-12-11",
-      "close": 402.67,
-      "previous_close": 395.64,
-      "change_pct": 1.78,
+      "as_of": "2026-12-14",
+      "close": 410.35,
+      "previous_close": 402.67,
+      "change_pct": 1.91,
       "currency": "USD",
       "exchange": "NASDAQ"
     },
     "095610": {
-      "as_of": "2026-12-14",
-      "close": 85800.0,
-      "previous_close": 84300.0,
-      "change_pct": 1.78,
+      "as_of": "2026-12-15",
+      "close": 86000.0,
+      "previous_close": 85800.0,
+      "change_pct": 0.23,
       "currency": "KRW"
     },
     "FROG": {
-      "as_of": "2026-12-11",
-      "close": 103.68,
-      "previous_close": 106.75,
-      "change_pct": -2.88,
+      "as_of": "2026-12-14",
+      "close": 104.28,
+      "previous_close": 103.68,
+      "change_pct": 0.58,
       "currency": "USD",
       "exchange": "NASDAQ"
     },
     "241710": {
-      "as_of": "2026-12-14",
-      "close": 118400.0,
-      "previous_close": 116800.0,
-      "change_pct": 1.37,
+      "as_of": "2026-12-15",
+      "close": 119500.0,
+      "previous_close": 118400.0,
+      "change_pct": 0.93,
       "currency": "KRW"
     },
     "096530": {
-      "as_of": "2026-12-14",
-      "close": 26150.0,
-      "previous_close": 25150.0,
-      "change_pct": 3.98,
+      "as_of": "2026-12-15",
+      "close": 26050.0,
+      "previous_close": 26150.0,
+      "change_pct": -0.38,
       "currency": "KRW"
     },
     "257720": {
-      "as_of": "2026-12-14",
-      "close": 31600.0,
-      "previous_close": 28550.0,
-      "change_pct": 10.68,
+      "as_of": "2026-12-15",
+      "close": 32200.0,
+      "previous_close": 31600.0,
+      "change_pct": 1.9,
       "currency": "KRW",
       "headline": {
         "date": "2026-12-14",
@@ -552,33 +564,39 @@
       }
     },
     "SHOP": {
-      "as_of": "2026-12-11",
-      "close": 161.28,
-      "previous_close": 146.2,
-      "change_pct": 10.31,
+      "as_of": "2026-12-14",
+      "close": 164.23,
+      "previous_close": 161.28,
+      "change_pct": 1.83,
       "currency": "USD",
       "exchange": "NASDAQ"
     },
     "SCHW": {
-      "as_of": "2026-12-11",
-      "close": 90.36,
-      "previous_close": 92.46,
-      "change_pct": -2.27,
+      "as_of": "2026-12-14",
+      "close": 91.04,
+      "previous_close": 90.36,
+      "change_pct": 0.75,
       "currency": "USD",
       "exchange": "NYSE"
     },
     "483650": {
-      "as_of": "2026-12-14",
-      "close": 150200.0,
-      "previous_close": 141000.0,
-      "change_pct": 6.52,
-      "currency": "KRW"
+      "as_of": "2026-12-15",
+      "close": 146900.0,
+      "previous_close": 150200.0,
+      "change_pct": -2.2,
+      "currency": "KRW",
+      "headline": {
+        "date": "2026-12-14",
+        "title": "달바글로벌, 한달새 20% 껑충…4분기 영업이익 전망도 '맑음'",
+        "source": "한국경제",
+        "url": "https://n.news.naver.com/mnews/article/015/0005365593"
+      }
     }
   },
   "errors": {
-    "207940": "OperationalError"
+    "000660": "OperationalError"
   },
   "news_errors": [],
-  "requested": 68,
-  "request_id": "e19d6d41-d023-4a9f-8c46-50cb84cd7dfa"
+  "requested": 69,
+  "request_id": "e938c324-34d2-48ec-bc1b-02d4278dcb1a"
 }
