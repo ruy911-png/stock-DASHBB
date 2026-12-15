@@ -36,9 +36,9 @@
       "exchange": "NASDAQ",
       "headline": {
         "date": "2026-12-15",
-        "title": "커지는 미국 물가상승 우려…엔비디아 '또' 52주 최저가[뉴스새벽배송...",
-        "source": "이데일리",
-        "url": "https://n.news.naver.com/mnews/article/018/0006426062"
+        "title": "합법이던 저사양 AI 칩마저 멈췄다…엔비디아, 美 수출규제 충족 AI 칩...",
+        "source": "디지털데일리",
+        "url": "https://n.news.naver.com/mnews/article/138/0002252241"
       }
     },
     "AMD": {
@@ -536,13 +536,7 @@
       "close": 26050.0,
       "previous_close": 26150.0,
       "change_pct": -0.38,
-      "currency": "KRW",
-      "headline": {
-        "date": "2026-12-15",
-        "title": "\"글로벌 평가 상위 12%\"…씨젠, 공급망 ESG 강화",
-        "source": "뉴시스",
-        "url": "https://n.news.naver.com/mnews/article/003/0014384278"
-      }
+      "currency": "KRW"
     },
     "257720": {
       "as_of": "2026-12-15",
@@ -591,13 +585,7 @@
       "close": 1155000.0,
       "previous_close": 1191000.0,
       "change_pct": -3.02,
-      "currency": "KRW",
-      "headline": {
-        "date": "2026-12-15",
-        "title": "‘믿었던 SK하이닉스마저’ 진짜 난리났다…자사주 매입 종료, 이젠 누...",
-        "source": "헤럴드경제",
-        "url": "https://n.news.naver.com/mnews/article/016/0002737413"
-      }
+      "currency": "KRW"
     },
     "LSCC": {
       "as_of": "2026-12-15",
@@ -611,5 +599,5 @@
   "errors": {},
   "news_errors": [],
   "requested": 70,
-  "request_id": "8a8326f0-02ad-45d3-84f8-85ce6075953b"
+  "request_id": "db400ce8-cfb2-450b-a2cc-2142e8f2c964"
 }
