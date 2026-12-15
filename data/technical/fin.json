@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T07:42:32Z",
+  "generated_at": "2026-12-15T07:46:14Z",
   "source": "yfinance 분기·연간 재무제표, 코드 계산 — 판단 없음",
   "failed": [],
   "items": {
@@ -4903,7 +4903,7 @@
       }
     },
     "000660": {
-      "name": "",
+      "name": "SK하이닉스",
       "symbol": "000660.KS",
       "financial": false,
       "fundamental": {
