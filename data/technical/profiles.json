@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T07:38:38Z",
+  "generated_at": "2026-12-15T07:42:27Z",
   "source": "yfinance 일봉 2년(분할 보정), 코드 계산 — 과거 통계이며 예측·매수·매도 판단 아님",
   "failed": [
     "KOSPI",
@@ -1952,13 +1952,13 @@
       "name": "스노우플레이크 (SNOW)",
       "market": "us",
       "symbol": "SNOW",
-      "as_of": "2026-12-11",
+      "as_of": "2026-12-14",
       "window": "2y",
-      "bars": 501,
+      "bars": 500,
       "labels": [],
       "main_labels": [],
       "metrics": {
-        "years": 1.99,
+        "years": 1.98,
         "surge_days": 7,
         "surge_per_year": 3.5,
         "crash_days": 3,
@@ -1971,22 +1971,22 @@
         "after_surge_20d_pos_rate": 0.71,
         "above_ma60_pct_1y": 0.43,
         "ma60_cross_count_1y": 4,
-        "autocorr_1d_1y": 0.04,
-        "ret_1y_pct": 22.37,
+        "autocorr_1d_1y": 0.03,
+        "ret_1y_pct": 26.12,
         "longest_up_streak": 12,
-        "vol_annual_pct_1y": 67.29,
+        "vol_annual_pct_1y": 67.44,
         "max_drawdown_1y_pct": -48.36,
         "gap3_days_rate_1y": 0.1,
         "volume_spike_days_1y": 8,
         "volume_spike_up_rate": 0.25,
         "upper_shadow_days_rate_1y": 0.13,
         "close_position_mean_1y": 0.5,
-        "top5_gain_share_pct_1y": 22.9
+        "top5_gain_share_pct_1y": 22.7
       },
       "notes": [
         "2년 급등일(+10%↑) 7회(연 3.5회), 급락일(−10%↓) 3회",
         "급등 뒤 5거래일 평균 -0.6%, 플러스 비율 43% · 20거래일 평균 +11.6% (표본 7회)",
-        "최근 1년 60일선 위 43%(교차 4회), 1년 수익률 +22.4%, 하루 수익률 자기상관 +0.04, 최장 연속 상승 12일",
+        "최근 1년 60일선 위 43%(교차 4회), 1년 수익률 +26.1%, 하루 수익률 자기상관 +0.03, 최장 연속 상승 12일",
         "연환산 변동성 67%, 1년 최대 낙폭 -48.4%, 3%↑ 갭 발생일 10%",
         "거래량 3배↑ 급증일 8회, 그날 상승 25%",
         "윗꼬리 긴 날 13%, 종가의 일중 위치 평균 0.50(0 저가~1 고가), 상승분의 상위 5일 집중도 23%"
@@ -2048,17 +2048,19 @@
       "name": "웨이스트매니지먼트 (WM)",
       "market": "us",
       "symbol": "WM",
-      "as_of": "2026-12-11",
+      "as_of": "2026-12-14",
       "window": "2y",
-      "bars": 501,
+      "bars": 500,
       "labels": [
+        "박스권형",
         "저변동형"
       ],
       "main_labels": [
+        "박스권형",
         "저변동형"
       ],
       "metrics": {
-        "years": 1.99,
+        "years": 1.98,
         "surge_days": 0,
         "surge_per_year": 0.0,
         "crash_days": 0,
@@ -2069,24 +2071,24 @@
         "after_surge_5d_pos_rate": null,
         "after_surge_20d_mean_pct": null,
         "after_surge_20d_pos_rate": null,
-        "above_ma60_pct_1y": 0.6,
-        "ma60_cross_count_1y": 17,
-        "autocorr_1d_1y": -0.0,
-        "ret_1y_pct": 15.0,
+        "above_ma60_pct_1y": 0.61,
+        "ma60_cross_count_1y": 16,
+        "autocorr_1d_1y": -0.01,
+        "ret_1y_pct": 12.75,
         "longest_up_streak": 10,
-        "vol_annual_pct_1y": 20.91,
+        "vol_annual_pct_1y": 20.88,
         "max_drawdown_1y_pct": -18.1,
         "gap3_days_rate_1y": 0.0,
         "volume_spike_days_1y": 1,
         "volume_spike_up_rate": 1.0,
         "upper_shadow_days_rate_1y": 0.01,
         "close_position_mean_1y": 0.5,
-        "top5_gain_share_pct_1y": 15.03
+        "top5_gain_share_pct_1y": 15.19
       },
       "notes": [
         "2년 급등일(+10%↑) 0회(연 0.0회), 급락일(−10%↓) 0회",
         "급등 뒤 행동: 표본 없음(2년간 +10% 마감일 없음)",
-        "최근 1년 60일선 위 60%(교차 17회), 1년 수익률 +15.0%, 하루 수익률 자기상관 -0.00, 최장 연속 상승 10일",
+        "최근 1년 60일선 위 61%(교차 16회), 1년 수익률 +12.8%, 하루 수익률 자기상관 -0.01, 최장 연속 상승 10일",
         "연환산 변동성 21%, 1년 최대 낙폭 -18.1%, 3%↑ 갭 발생일 0%",
         "거래량 3배↑ 급증일 1회, 그날 상승 100%",
         "윗꼬리 긴 날 1%, 종가의 일중 위치 평균 0.50(0 저가~1 고가), 상승분의 상위 5일 집중도 15%"
@@ -2140,9 +2142,9 @@
       "name": "블룸에너지 (BE)",
       "market": "us",
       "symbol": "BE",
-      "as_of": "2026-12-11",
+      "as_of": "2026-12-14",
       "window": "2y",
-      "bars": 501,
+      "bars": 500,
       "labels": [
         "급등 빈발형",
         "고변동형",
@@ -2153,7 +2155,7 @@
         "급등 빈발형"
       ],
       "metrics": {
-        "years": 1.99,
+        "years": 1.98,
         "surge_days": 29,
         "surge_per_year": 14.6,
         "crash_days": 20,
@@ -2165,23 +2167,23 @@
         "after_surge_20d_mean_pct": 10.75,
         "after_surge_20d_pos_rate": 0.58,
         "above_ma60_pct_1y": 0.56,
-        "ma60_cross_count_1y": 11,
-        "autocorr_1d_1y": -0.05,
-        "ret_1y_pct": 73.7,
+        "ma60_cross_count_1y": 10,
+        "autocorr_1d_1y": -0.04,
+        "ret_1y_pct": 62.08,
         "longest_up_streak": 7,
-        "vol_annual_pct_1y": 113.83,
+        "vol_annual_pct_1y": 113.6,
         "max_drawdown_1y_pct": -58.83,
         "gap3_days_rate_1y": 0.43,
         "volume_spike_days_1y": 3,
         "volume_spike_up_rate": 0.0,
         "upper_shadow_days_rate_1y": 0.21,
         "close_position_mean_1y": 0.49,
-        "top5_gain_share_pct_1y": 15.23
+        "top5_gain_share_pct_1y": 15.38
       },
       "notes": [
         "2년 급등일(+10%↑) 29회(연 14.6회), 급락일(−10%↓) 20회",
         "급등 뒤 5거래일 평균 +0.3%, 플러스 비율 52% · 20거래일 평균 +10.8% (표본 29회)",
-        "최근 1년 60일선 위 56%(교차 11회), 1년 수익률 +73.7%, 하루 수익률 자기상관 -0.05, 최장 연속 상승 7일",
+        "최근 1년 60일선 위 56%(교차 10회), 1년 수익률 +62.1%, 하루 수익률 자기상관 -0.04, 최장 연속 상승 7일",
         "연환산 변동성 114%, 1년 최대 낙폭 -58.8%, 3%↑ 갭 발생일 43%",
         "거래량 3배↑ 급증일 3회, 그날 상승 0%",
         "윗꼬리 긴 날 21%, 종가의 일중 위치 평균 0.49(0 저가~1 고가), 상승분의 상위 5일 집중도 15%"
@@ -3287,9 +3289,9 @@
       "name": "넥스트에라 에너지(NEE)",
       "market": "us",
       "symbol": "NEE",
-      "as_of": "2026-12-11",
+      "as_of": "2026-12-14",
       "window": "2y",
-      "bars": 501,
+      "bars": 500,
       "labels": [
         "박스권형",
         "저변동형"
@@ -3299,7 +3301,7 @@
         "저변동형"
       ],
       "metrics": {
-        "years": 1.99,
+        "years": 1.98,
         "surge_days": 0,
         "surge_per_year": 0.0,
         "crash_days": 0,
@@ -3313,21 +3315,21 @@
         "above_ma60_pct_1y": 0.47,
         "ma60_cross_count_1y": 12,
         "autocorr_1d_1y": -0.12,
-        "ret_1y_pct": -1.51,
+        "ret_1y_pct": -1.15,
         "longest_up_streak": 7,
-        "vol_annual_pct_1y": 21.32,
+        "vol_annual_pct_1y": 21.33,
         "max_drawdown_1y_pct": -22.87,
         "gap3_days_rate_1y": 0.0,
         "volume_spike_days_1y": 2,
         "volume_spike_up_rate": 0.0,
         "upper_shadow_days_rate_1y": 0.0,
         "close_position_mean_1y": 0.49,
-        "top5_gain_share_pct_1y": 19.16
+        "top5_gain_share_pct_1y": 19.12
       },
       "notes": [
         "2년 급등일(+10%↑) 0회(연 0.0회), 급락일(−10%↓) 0회",
         "급등 뒤 행동: 표본 없음(2년간 +10% 마감일 없음)",
-        "최근 1년 60일선 위 47%(교차 12회), 1년 수익률 -1.5%, 하루 수익률 자기상관 -0.12, 최장 연속 상승 7일",
+        "최근 1년 60일선 위 47%(교차 12회), 1년 수익률 -1.1%, 하루 수익률 자기상관 -0.12, 최장 연속 상승 7일",
         "연환산 변동성 21%, 1년 최대 낙폭 -22.9%, 3%↑ 갭 발생일 0%",
         "거래량 3배↑ 급증일 2회, 그날 상승 0%",
         "윗꼬리 긴 날 0%, 종가의 일중 위치 평균 0.49(0 저가~1 고가), 상승분의 상위 5일 집중도 19%"
