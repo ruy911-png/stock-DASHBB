@@ -15,9 +15,9 @@
       "currency": "KRW",
       "headline": {
         "date": "2026-12-15",
-        "title": "네이버 AI 에이전트 '버드' 16일 출격…앱 심사 마치고 출시 채비",
-        "source": "이데일리",
-        "url": "https://n.news.naver.com/mnews/article/018/0006425893"
+        "title": "'AI 비서' 경쟁 가열…빅테크 상륙 속 네이버 '버드' 내일 출시",
+        "source": "연합뉴스",
+        "url": "https://n.news.naver.com/mnews/article/001/0016500988"
       }
     },
     "036930": {
@@ -596,8 +596,48 @@
       "exchange": "NASDAQ"
     }
   },
-  "errors": {},
+  "errors": {
+    "LSCC": "종가 오류",
+    "NEE": "종가 오류",
+    "LRCX": "종가 오류",
+    "BBY": "종가 오류",
+    "TOL": "종가 오류",
+    "DUOL": "종가 오류",
+    "FSLR": "종가 오류",
+    "AMD": "종가 오류",
+    "PANW": "종가 오류",
+    "VCEL": "종가 오류",
+    "WKC": "종가 오류",
+    "MRNA": "종가 오류",
+    "MU": "종가 오류",
+    "BE": "종가 오류",
+    "LLY": "종가 오류",
+    "WM": "종가 오류",
+    "ONDS": "종가 오류",
+    "SNOW": "종가 오류",
+    "NVDA": "종가 오류",
+    "FTNT": "종가 오류",
+    "PCG": "종가 오류",
+    "COIN": "종가 오류",
+    "PLTR": "종가 오류",
+    "KO": "종가 오류",
+    "WMT": "종가 오류",
+    "MS": "종가 오류",
+    "BAC": "종가 오류",
+    "ARM": "종가 오류",
+    "AMAT": "종가 오류",
+    "CVS": "종가 오류",
+    "ONON": "종가 오류",
+    "MRK": "종가 오류",
+    "CRSP": "종가 오류",
+    "DLB": "종가 오류",
+    "ISRG": "종가 오류",
+    "GOOGL": "종가 오류",
+    "FROG": "종가 오류",
+    "SHOP": "종가 오류",
+    "SCHW": "종가 오류"
+  },
   "news_errors": [],
   "requested": 70,
-  "request_id": "c8b439f1-96a8-4ce4-9981-49f5e0c119d6"
+  "request_id": "1fce8089-f564-4049-87a4-a98effdb504f"
 }
