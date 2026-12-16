@@ -15,9 +15,9 @@
       "currency": "KRW",
       "headline": {
         "date": "2026-12-15",
-        "title": "'AI 비서' 경쟁 가열…빅테크 상륙 속 네이버 '버드' 내일 출시",
-        "source": "연합뉴스",
-        "url": "https://n.news.naver.com/mnews/article/001/0016500988"
+        "title": "네이버 AI 에이전트 '버드' 16일 출격…앱 심사 마치고 출시 채비",
+        "source": "이데일리",
+        "url": "https://n.news.naver.com/mnews/article/018/0006425893"
       }
     },
     "036930": {
@@ -599,5 +599,5 @@
   "errors": {},
   "news_errors": [],
   "requested": 70,
-  "request_id": "db400ce8-cfb2-450b-a2cc-2142e8f2c964"
+  "request_id": "c8b439f1-96a8-4ce4-9981-49f5e0c119d6"
 }
