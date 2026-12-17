@@ -620,10 +620,18 @@
       "change_pct": 2.36,
       "currency": "USD",
       "exchange": "NASDAQ"
+    },
+    "DDOG": {
+      "as_of": "2026-12-16",
+      "close": 186.3,
+      "previous_close": 187.03,
+      "change_pct": -0.39,
+      "currency": "USD",
+      "exchange": "NASDAQ"
     }
   },
   "errors": {},
   "news_errors": [],
-  "requested": 71,
-  "request_id": "b865e0ad-35f3-4ab0-8afa-7796fd84f11f"
+  "requested": 1,
+  "request_id": "analyses-50051542335"
 }
