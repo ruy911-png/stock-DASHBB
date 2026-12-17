@@ -2,7 +2,7 @@
 // 새 분석은 ① 미확인마다 이유를 붙이고(미확인(이유)) ② 한 분석에 미확인이 MAX_UNCONFIRMED개를 넘지 않아야 한다.
 // 걸리면 refresh-analyses 스킬이 그 항목만 다시 찾아본다. 예전 분석은 검사하지 않는다(종목을 지정해 최신 분석만 검사).
 import assert from 'node:assert/strict';
-import { findUnconfirmed, checkUnconfirmed, hasGrowth, growthProblems, moatProblems, MAX_UNCONFIRMED } from './unconfirmed.mjs';
+import { findUnconfirmed, checkUnconfirmed, hasGrowth, growthProblems, moatProblems, peerProblems, termProblems, MAX_UNCONFIRMED } from './unconfirmed.mjs';
 
 // 10/29 모더나(MRNA) 실제 분석(문장 일부 줄임) — 이유 없는 미확인 5개
 const mrna = {
@@ -38,7 +38,7 @@ const fixed = {
   // 2026-11-27 해자 규칙 강화(강점 2개·숫자 근거·리스크 1개)에 맞춰 강점 1개를 더함
   moat: mrna.moat.replace('점유율 수치는 미확인', '점유율 수치는 미확인(공개 자료 없음)').replace('• 리스크: RSV·독감 시장은 대형 제약사가 선점해 후발 진입이다. 영향 규모는 미확인', '• 강점: mRNA 파이프라인 45개로 플랫폼 재사용 폭이 넓다'),
   fundamental: mrna.fundamental.replace('3분기 실적은 11월 초 예정이라 미확인', '3분기 실적은 11월 6일 발표 예정').replace('2분기 매출 1.45억달러, 순손실 7.8억달러', '2분기 매출 1.45억달러(+2.1%), 순손실 7.8억달러(적자 축소)'),
-  valuation: mrna.valuation.replace('자체 과거평균·동종 PBR은 미확인', '5년 평균 PBR 약 4배'),
+  valuation: mrna.valuation.replace('자체 과거평균·동종 PBR은 미확인', '5년 평균 PBR 약 4배, 동종 BNTX PBR 1.1배'),
 };
 const good = checkUnconfirmed(fixed);
 assert.deepEqual(good.problems, []);
@@ -109,3 +109,21 @@ assert.equal(thin.ok, false);
 assert.ok(thin.problems.some(p => p.kind === 'thin-moat'));
 assert.equal(checkUnconfirmed({ ...fixed, moat: ftntMoat }).ok, true);
 console.log('해자 섹션 검사 테스트 통과');
+
+// 9) 동종 비교 필수(사용자 결정 2026-12-17 잭헨리: 자체 과거만 쓰고 경쟁사는 '미확인(조회 범위 밖)'):
+//    밸류에이션에 '동종' 경쟁사 값(숫자)이 있어야 한다. '동종 … 미확인'이나 출처 괄호 속 숫자는 안 친다
+const jkhyOld = '• PER 20.4배, PBR 4.93배(BPS $30.12) (StockAnalysis, 2026-12-16)\n• 자체 비교: PER 28.8→19.5배 (StockAnalysis)\n• 목표주가 평균 $198.84(21명). 동종 PER·PBR은 미확인(조회 범위 밖)';
+assert.deepEqual(peerProblems(jkhyOld).map(p => p.kind), ['no-peer']);
+assert.deepEqual(peerProblems('• 동종 비교: FIS PER 3.9배·PBR 0.83배, Fiserv PER 9.2배 (Yahoo Finance, 2026-12-17)'), []);
+assert.deepEqual(peerProblems('• 동종 비교는 아직이다 (StockAnalysis, 2026-12-17)').map(p => p.kind), ['no-peer']);
+assert.deepEqual(peerProblems(''), [], '밸류에이션이 비면 다른 검사가 잡는다');
+const noPeer = checkUnconfirmed({ ...fixed, valuation: jkhyOld });
+assert.ok(noPeer.problems.some(p => p.kind === 'no-peer'));
+console.log('동종 비교 검사 테스트 통과');
+
+// 10) 낯선 약어 풀이(사용자 지적 2026-12-17 잭헨리 "신협이 머야?"): 용어집 단어가 나오면 같은 분석 어딘가에 풀이가 있어야 한다
+assert.deepEqual(termProblems({ overview: '• 미국 은행·신협에 코어 뱅킹을 제공', moat: '• 신협 700곳+' }).map(p => p.term), ['신협']);
+assert.deepEqual(termProblems({ overview: '• 은행·신협(신용협동조합, 조합원 소유 비영리 금융기관)', moat: '• 신협 700곳+' }), []);
+assert.deepEqual(termProblems({ overview: '• 은행에 제공' }), []);
+assert.ok(checkUnconfirmed({ ...fixed, overview: '• 신협 고객' }).problems.some(p => p.kind === 'term'));
+console.log('용어 풀이 검사 테스트 통과');

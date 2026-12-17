@@ -69,6 +69,21 @@ export function moatProblems(moat) {
   return out;
 }
 
+// 동종 비교 필수(사용자 결정 2026-12-17 잭헨리): 밸류에이션에 '동종' 경쟁사 숫자가 있는 bullet이 있어야 한다
+export function peerProblems(valuation) {
+  const bullets = String(valuation || '').split('\n').map(b => stripSource(b.replace(/^•\s*/, '').trim())).filter(Boolean);
+  if (!bullets.length) return [];
+  const ok = bullets.some(b => /동종/.test(b) && !/동종[^.]*미확인/.test(b) && /\d/.test(b.slice(b.indexOf('동종'))));
+  return ok ? [] : [{ kind: 'no-peer', detail: '동종 경쟁사 2~3곳의 PER·PBR 값 없음' }];
+}
+
+// 낯선 약어 풀이(사용자 지적 2026-12-17 "신협이 머야?"): 용어집 단어가 나오면 같은 분석 어딘가에 풀이가 있어야 한다
+export const GLOSSARY = { '신협': '신용협동조합' };
+export function termProblems(analysis) {
+  const text = SECTIONS.concat('summary').map(k => analysis?.[k] || '').join('\n');
+  return Object.entries(GLOSSARY).filter(([t, full]) => text.includes(t) && !text.includes(full)).map(([term, full]) => ({ term, full }));
+}
+
 export function checkUnconfirmed(analysis, max = MAX_UNCONFIRMED) {
   const found = findUnconfirmed(analysis);
   const problems = found.filter(f => f.reason === null).map(f => ({ kind: 'no-reason', ...f }));
@@ -80,6 +95,10 @@ export function checkUnconfirmed(analysis, max = MAX_UNCONFIRMED) {
   if (typeof analysis?.moat === 'string') {
     for (const m of moatProblems(analysis.moat)) problems.push({ kind: 'thin-moat', section: 'moat', detail: m.detail });
   }
+  if (typeof analysis?.valuation === 'string') {
+    for (const m of peerProblems(analysis.valuation)) problems.push({ kind: 'no-peer', section: 'valuation', detail: m.detail });
+  }
+  for (const t of termProblems(analysis)) problems.push({ kind: 'term', ...t });
   return { ok: problems.length === 0, found, problems };
 }
 
@@ -101,6 +120,8 @@ function main(argv) {
     for (const p of r.problems) {
       if (p.kind === 'no-reason') console.log(`  - [이유 없음] ${SECTION_NAMES[p.section]}: ${p.bullet}`);
       else if (p.kind === 'thin-moat') console.log(`  - [해자 빈약] ${p.detail} — 강점 2개(점유율·고객 수·전환비용·마진 등 숫자 근거) + 리스크 1개로 다시 쓴다`);
+      else if (p.kind === 'no-peer') console.log(`  - [동종 비교] ${p.detail} — StockAnalysis statistics(국장은 네이버 '동일업종비교')에서 찾아 밸류에이션 둘째 bullet에 넣는다`);
+      else if (p.kind === 'term') console.log(`  - [용어] '${p.term}'를 처음 나올 때 '${p.term}(${p.full})'로 풀어 쓴다`);
       else if (p.kind === 'no-growth') console.log(`  - [증감률] ${p.detail} — 매출·이익 각각 전년 대비 증감률(+X%)을 넣는다: ${p.bullet}`);
       else console.log(`  - [너무 많음] ${p.count}개 > ${p.max}개: 찾을 수 있는 값을 다시 찾고, 끝내 없는 것만 미확인(이유)로 남긴다`);
     }

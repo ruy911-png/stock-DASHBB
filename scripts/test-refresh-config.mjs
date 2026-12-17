@@ -49,4 +49,17 @@ for (const [name, text] of [['refresh-analyses.yml', wf], ['stock-profiles.yml',
   assert.match(text, /git add [^\n]*data\/technical\/fin\.json/, `${name}: fin.json 커밋 필요`);
 }
 
+// ⑤ 잭헨리 지적(사용자 결정 2026-12-17): 동종 비교 필수, 밸류에이션 3줄 배분, 낯선 용어 풀이
+const claudeMd = fs.readFileSync(path.join(root, 'CLAUDE.md'), 'utf8');
+const val = fs.readFileSync(path.join(root, '.claude/agents/valuation-analyst.md'), 'utf8');
+for (const [name, text] of [['CLAUDE.md', claudeMd], ['SKILL.md', skill], ['valuation-analyst.md', val]]) {
+  assert.match(text, /자체 과거평균\s*(과|와|and)\s*동종/i, `${name}: 자체 과거와 동종 둘 다`);
+  assert.match(text, /① 현재 PER·PBR\(BPS\)\s*\+\s*자체 과거 ② 동종 2~3곳 ③ 목표주가/, `${name}: 밸류에이션 3줄 배분`);
+}
+assert.ok(!/자체 과거평균 또는 동종/.test(claudeMd), "CLAUDE.md: '또는' 문구 제거");
+for (const [name, text] of [['CLAUDE.md', claudeMd], ['SKILL.md', skill]]) {
+  assert.match(text, /신협\(신용협동조합\)/, `${name}: 낯선 용어 풀이 규칙`);
+  assert.match(text, /\[동종 비교\]/, `${name}: 검사기 표시 안내`);
+}
+
 console.log('오늘자 업데이트 실행 여유 테스트 통과');
