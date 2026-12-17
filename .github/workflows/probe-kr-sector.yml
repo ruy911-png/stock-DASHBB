@@ -1,0 +1,30 @@
+# 국장 업종 PER·PBR 출처 시험(사용자 요청 2026-12-17): 실행 서버에서 네이버 '동일업종 PER', 와이즈리포트 업종 PER·PBR,
+# 한국거래소(pykrx) 업종지수 PER·PBR이 실제로 받아지는지 Summary 표로 본다. 수동 실행만, 커밋하지 않는다.
+name: probe-kr-sector
+on:
+  workflow_dispatch:
+    inputs:
+      codes:
+        description: "국장 종목코드 쉼표 구분"
+        default: "005930,035420,240810"
+        type: string
+permissions:
+  contents: read
+jobs:
+  probe:
+    if: github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python3 -B scripts/test-probe-kr-sector.py
+      - run: pip install requests pykrx || echo "::warning::pykrx 설치 실패 — KRX 칸에 표시됨"
+      - name: 출처 시험
+        env:
+          CODES: ${{ inputs.codes }}
+        run: python3 scripts/probe-kr-sector.py --codes "$CODES" | tee -a "$GITHUB_STEP_SUMMARY"
