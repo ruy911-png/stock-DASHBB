@@ -86,7 +86,7 @@ export function termProblems(analysis) {
 
 const PRIORITY = { 'no-growth': 0, 'no-peer': 1, 'thin-moat': 2, 'no-reason': 3, 'too-many': 4, 'term': 5 };
 
-export function checkUnconfirmed(analysis, max = MAX_UNCONFIRMED) {
+export function checkUnconfirmed(analysis, max = MAX_UNCONFIRMED, { market } = {}) {
   const found = findUnconfirmed(analysis);
   const problems = found.filter(f => f.reason === null).map(f => ({ kind: 'no-reason', ...f }));
   if (found.length > max) problems.push({ kind: 'too-many', count: found.length, max });
@@ -97,7 +97,8 @@ export function checkUnconfirmed(analysis, max = MAX_UNCONFIRMED) {
   if (typeof analysis?.moat === 'string') {
     for (const m of moatProblems(analysis.moat)) problems.push({ kind: 'thin-moat', section: 'moat', detail: m.detail });
   }
-  if (typeof analysis?.valuation === 'string') {
+  // 국장은 동종 비교 제외(사용자 결정 2026-12-17: 네이버 접속이 자주 막힘)
+  if (!['kr', 'kospi', 'kosdaq'].includes(market) && typeof analysis?.valuation === 'string') {
     for (const m of peerProblems(analysis.valuation)) problems.push({ kind: 'no-peer', section: 'valuation', detail: m.detail });
   }
   for (const t of termProblems(analysis)) problems.push({ kind: 'term', ...t });
@@ -119,12 +120,12 @@ function main(argv) {
     const entry = entries.find(e => e.code === code);
     const latest = entry?.ais?.[0];
     if (!latest) { console.log(`${code}: 분석 없음`); failed = true; continue; }
-    const r = checkUnconfirmed(latest);
+    const r = checkUnconfirmed(latest, MAX_UNCONFIRMED, { market: entry.market });
     console.log(`${code} ${latest.date}: 미확인 ${r.found.length}개(한도 ${MAX_UNCONFIRMED}) — ${r.ok ? '통과' : '다시 찾기'}`);
     for (const p of r.problems) {
       if (p.kind === 'no-reason') console.log(`  - [이유 없음] ${SECTION_NAMES[p.section]}: ${p.bullet}`);
       else if (p.kind === 'thin-moat') console.log(`  - [해자 빈약] ${p.detail} — 강점 2개(점유율·고객 수·전환비용·마진 등 숫자 근거) + 리스크 1개로 다시 쓴다`);
-      else if (p.kind === 'no-peer') console.log(`  - [동종 비교] ${p.detail} — StockAnalysis statistics(국장은 네이버 '동일업종비교')에서 찾아 밸류에이션 둘째 bullet에 넣는다`);
+      else if (p.kind === 'no-peer') console.log(`  - [동종 비교] ${p.detail} — StockAnalysis statistics에서 찾아 밸류에이션 둘째 bullet에 넣는다`);
       else if (p.kind === 'term') console.log(`  - [용어] '${p.term}'를 처음 나올 때 '${p.term}(${p.full})'로 풀어 쓴다`);
       else if (p.kind === 'no-growth') console.log(`  - [증감률] ${p.detail} — 매출·이익 각각 전년 대비 증감률(+X%)을 넣는다: ${p.bullet}`);
       else console.log(`  - [너무 많음] ${p.count}개 > ${p.max}개: 찾을 수 있는 값을 다시 찾고, 끝내 없는 것만 미확인(이유)로 남긴다`);

@@ -57,6 +57,9 @@ for (const [name, text] of [['CLAUDE.md', claudeMd], ['SKILL.md', skill], ['valu
   assert.match(text, /① 현재 PER·PBR\(BPS\)\s*\+\s*자체 과거 ② 동종 2~3곳 ③ 목표주가/, `${name}: 밸류에이션 3줄 배분`);
 }
 assert.ok(!/자체 과거평균 또는 동종/.test(claudeMd), "CLAUDE.md: '또는' 문구 제거");
+for (const [name, text] of [['CLAUDE.md', claudeMd], ['SKILL.md', skill], ['valuation-analyst.md', val]]) {
+  assert.match(text, /국장(은|:)[^\n]*동종[^\n]*(제외|빼)/, `${name}: 국장은 동종 비교 제외`);
+}
 for (const [name, text] of [['CLAUDE.md', claudeMd], ['SKILL.md', skill]]) {
   assert.match(text, /신협\(신용협동조합\)/, `${name}: 낯선 용어 풀이 규칙`);
   assert.match(text, /\[동종 비교\]/, `${name}: 검사기 표시 안내`);

@@ -138,3 +138,10 @@ const crowded = checkUnconfirmed({
 assert.ok(crowded.problems.length > 3, '문제 4개 이상 상황');
 assert.ok(crowded.problems.slice(0, 3).some(p => p.kind === 'no-peer'), '동종 비교가 앞 3개 안');
 console.log('우선순위 테스트 통과');
+
+// 12) 국장은 동종 비교 제외(사용자 결정 2026-12-17: 네이버 접속이 자주 막혀 미확인만 남음 — 로그 27회 중 12회 실패)
+const krNoPeer = checkUnconfirmed({ ...fixed, valuation: jkhyOld }, MAX_UNCONFIRMED, { market: 'kr' });
+assert.ok(!krNoPeer.problems.some(p => p.kind === 'no-peer'), '국장은 [동종 비교] 안 잡음');
+assert.ok(checkUnconfirmed({ ...fixed, valuation: jkhyOld }, MAX_UNCONFIRMED, { market: 'us' }).problems.some(p => p.kind === 'no-peer'), '미장은 잡음');
+for (const market of ['kospi', 'kosdaq']) assert.ok(!checkUnconfirmed({ ...fixed, valuation: jkhyOld }, MAX_UNCONFIRMED, { market }).problems.some(p => p.kind === 'no-peer'), `${market}도 제외(실제 데이터의 market 값)`);
+console.log('국장 동종 제외 테스트 통과');
