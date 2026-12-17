@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T04:02:56Z",
+  "generated_at": "2026-12-17T12:16:39Z",
   "source": "yfinance 일봉(분할 보정 종가), 코드 계산 — 판단 없음",
   "failed": [
     "BAC",
@@ -633,28 +633,28 @@
       "name": "제이프로그",
       "market": "us",
       "symbol": "FROG",
-      "as_of": "2026-12-11",
-      "close": 103.68,
-      "chg_1d_pct": -2.88,
-      "ma5": 110.066,
-      "ma20": 110.854,
-      "ma60": 100.5882,
-      "ma120": 94.77,
+      "as_of": "2026-12-16",
+      "close": 111.47,
+      "chg_1d_pct": 4.45,
+      "ma5": 106.58,
+      "ma20": 110.5455,
+      "ma60": 101.3833,
+      "ma120": 95.432,
       "ma_order": "혼조",
-      "pct_vs_ma20": -6.47,
-      "pct_vs_ma120": 9.4,
-      "rsi14": 46.75,
-      "stoch_k14": 29.74,
-      "volume": 18464600.0,
-      "volume_avg20": 2213185.0,
-      "volume_ratio20": 8.34,
+      "pct_vs_ma20": 0.84,
+      "pct_vs_ma120": 16.81,
+      "rsi14": 53.01,
+      "stoch_k14": 47.34,
+      "volume": 1573000.0,
+      "volume_avg20": 3075860.0,
+      "volume_ratio20": 0.51,
       "high52": 120.1,
       "low52": 34.75,
-      "pct_from_high52": -13.67,
-      "pct_from_low52": 198.36,
-      "ret_1m_pct": -5.32,
-      "ret_3m_pct": 11.48,
-      "ret_6m_pct": 33.37,
+      "pct_from_high52": -7.19,
+      "pct_from_low52": 220.78,
+      "ret_1m_pct": 1.39,
+      "ret_3m_pct": 18.61,
+      "ret_6m_pct": 37.03,
       "bars": 501,
       "score": {
         "met": 3,
@@ -663,7 +663,7 @@
         "items": [
           {
             "label": "종가 > 20일선",
-            "ok": false
+            "ok": true
           },
           {
             "label": "종가 > 120일선",
@@ -679,7 +679,7 @@
           },
           {
             "label": "거래량 ≥ 20일 평균",
-            "ok": true
+            "ok": false
           }
         ]
       },
