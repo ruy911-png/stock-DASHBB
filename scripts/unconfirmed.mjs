@@ -84,6 +84,8 @@ export function termProblems(analysis) {
   return Object.entries(GLOSSARY).filter(([t, full]) => text.includes(t) && !text.includes(full)).map(([term, full]) => ({ term, full }));
 }
 
+const PRIORITY = { 'no-growth': 0, 'no-peer': 1, 'thin-moat': 2, 'no-reason': 3, 'too-many': 4, 'term': 5 };
+
 export function checkUnconfirmed(analysis, max = MAX_UNCONFIRMED) {
   const found = findUnconfirmed(analysis);
   const problems = found.filter(f => f.reason === null).map(f => ({ kind: 'no-reason', ...f }));
@@ -99,6 +101,8 @@ export function checkUnconfirmed(analysis, max = MAX_UNCONFIRMED) {
     for (const m of peerProblems(analysis.valuation)) problems.push({ kind: 'no-peer', section: 'valuation', detail: m.detail });
   }
   for (const t of termProblems(analysis)) problems.push({ kind: 'term', ...t });
+  // 다시 찾기는 종목당 3항목(SKILL 6단계) — 앞 3개 안에 실적 증감률·동종 비교가 들도록 우선순위 순으로(2026-12-17, 같은 순위는 원래 순서)
+  problems.sort((a, b) => (PRIORITY[a.kind] ?? 9) - (PRIORITY[b.kind] ?? 9));
   return { ok: problems.length === 0, found, problems };
 }
 

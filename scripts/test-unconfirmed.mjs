@@ -127,3 +127,14 @@ assert.deepEqual(termProblems({ overview: '• 은행·신협(신용협동조합
 assert.deepEqual(termProblems({ overview: '• 은행에 제공' }), []);
 assert.ok(checkUnconfirmed({ ...fixed, overview: '• 신협 고객' }).problems.some(p => p.kind === 'term'));
 console.log('용어 풀이 검사 테스트 통과');
+
+// 11) 추측 검증(2026-12-17): 다시 찾기는 종목당 3항목이라, 문제가 많은 분석에서 [동종 비교]가 목록 끝(4번째 이후)에 있으면 밀린다.
+//     실제 데이터 011070(10.12)은 문제 9개 중 동종 비교가 9번째였다 → 검사기가 우선순위 순으로 내보내 동종 비교가 앞 3개 안에 들게 한다
+const crowded = checkUnconfirmed({
+  overview: '• 매출 미확인', moat: '• 브랜드가 강하다 (A)',
+  fundamental: '• 매출 100억 미확인 (B)', technical: '• 종가',
+  valuation: '• PER 미확인\n• PBR 미확인\n• 목표주가 미확인',
+});
+assert.ok(crowded.problems.length > 3, '문제 4개 이상 상황');
+assert.ok(crowded.problems.slice(0, 3).some(p => p.kind === 'no-peer'), '동종 비교가 앞 3개 안');
+console.log('우선순위 테스트 통과');
