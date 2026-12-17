@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T07:51:50Z",
+  "generated_at": "2026-12-17T02:49:35Z",
   "source": "yfinance 일봉(분할 보정 종가), 코드 계산 — 판단 없음",
   "failed": [
     "BAC",
@@ -4403,6 +4403,72 @@
       },
       "new": true,
       "name_hint": "Lattice Semiconductor Corporation"
+    },
+    "JKHY": {
+      "name": "",
+      "market": "us",
+      "symbol": "JKHY",
+      "as_of": "2026-12-16",
+      "close": 148.45,
+      "chg_1d_pct": 2.36,
+      "ma5": 152.422,
+      "ma20": 168.559,
+      "ma60": 161.8865,
+      "ma120": 158.8827,
+      "ma_order": "혼조",
+      "pct_vs_ma20": -11.93,
+      "pct_vs_ma120": -6.57,
+      "rsi14": 32.04,
+      "stoch_k14": 16.79,
+      "volume": 1859700.0,
+      "volume_avg20": 963175.0,
+      "volume_ratio20": 1.93,
+      "high52": 192.6,
+      "low52": 123.42,
+      "pct_from_high52": -22.92,
+      "pct_from_low52": 20.28,
+      "ret_1m_pct": -17.03,
+      "ret_3m_pct": -4.97,
+      "ret_6m_pct": 19.51,
+      "bars": 501,
+      "score": {
+        "met": 2,
+        "total": 5,
+        "unknown": 0,
+        "items": [
+          {
+            "label": "종가 > 20일선",
+            "ok": false
+          },
+          {
+            "label": "종가 > 120일선",
+            "ok": false
+          },
+          {
+            "label": "이동평균 정배열",
+            "ok": false
+          },
+          {
+            "label": "RSI(14) 30~70",
+            "ok": true
+          },
+          {
+            "label": "거래량 ≥ 20일 평균",
+            "ok": true
+          }
+        ]
+      },
+      "heat": {
+        "over": [],
+        "under": [
+          "20일선 이격도",
+          "스토캐스틱 %K(14)"
+        ],
+        "total": 3,
+        "unknown": 0
+      },
+      "new": true,
+      "name_hint": "Jack Henry & Associates, Inc."
     }
   }
 }

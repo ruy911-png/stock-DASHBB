@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T07:51:51Z",
+  "generated_at": "2026-12-17T02:49:36Z",
   "source": "yfinance 일봉 2년(분할 보정), 코드 계산 — 과거 통계이며 예측·매수·매도 판단 아님",
   "failed": [
     "KOSPI",
@@ -3481,6 +3481,50 @@
         "연환산 변동성 72%, 1년 최대 낙폭 -40.1%, 3%↑ 갭 발생일 22%",
         "거래량 3배↑ 급증일 4회, 그날 상승 100%",
         "윗꼬리 긴 날 10%, 종가의 일중 위치 평균 0.52(0 저가~1 고가), 상승분의 상위 5일 집중도 16%"
+      ]
+    },
+    "JKHY": {
+      "name": "",
+      "market": "us",
+      "symbol": "JKHY",
+      "as_of": "2026-12-16",
+      "window": "2y",
+      "bars": 501,
+      "labels": [],
+      "main_labels": [],
+      "metrics": {
+        "years": 1.99,
+        "surge_days": 1,
+        "surge_per_year": 0.5,
+        "crash_days": 0,
+        "limit_up_days": null,
+        "limit_down_days": null,
+        "after_surge_n": 1,
+        "after_surge_5d_mean_pct": -1.82,
+        "after_surge_5d_pos_rate": 0.0,
+        "after_surge_20d_mean_pct": -3.63,
+        "after_surge_20d_pos_rate": 0.0,
+        "above_ma60_pct_1y": 0.48,
+        "ma60_cross_count_1y": 9,
+        "autocorr_1d_1y": -0.0,
+        "ret_1y_pct": -20.89,
+        "longest_up_streak": 8,
+        "vol_annual_pct_1y": 33.53,
+        "max_drawdown_1y_pct": -35.92,
+        "gap3_days_rate_1y": 0.01,
+        "volume_spike_days_1y": 3,
+        "volume_spike_up_rate": 0.67,
+        "upper_shadow_days_rate_1y": 0.04,
+        "close_position_mean_1y": 0.47,
+        "top5_gain_share_pct_1y": 17.83
+      },
+      "notes": [
+        "2년 급등일(+10%↑) 1회(연 0.5회), 급락일(−10%↓) 0회",
+        "급등 뒤 5거래일 평균 -1.8%, 플러스 비율 0% · 20거래일 평균 -3.6% (표본 1회)",
+        "최근 1년 60일선 위 48%(교차 9회), 1년 수익률 -20.9%, 하루 수익률 자기상관 -0.00, 최장 연속 상승 8일",
+        "연환산 변동성 34%, 1년 최대 낙폭 -35.9%, 3%↑ 갭 발생일 1%",
+        "거래량 3배↑ 급증일 3회, 그날 상승 67%",
+        "윗꼬리 긴 날 4%, 종가의 일중 위치 평균 0.47(0 저가~1 고가), 상승분의 상위 5일 집중도 18%"
       ]
     }
   },
