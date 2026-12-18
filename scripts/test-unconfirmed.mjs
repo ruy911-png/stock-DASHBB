@@ -2,7 +2,7 @@
 // 새 분석은 ① 미확인마다 이유를 붙이고(미확인(이유)) ② 한 분석에 미확인이 MAX_UNCONFIRMED개를 넘지 않아야 한다.
 // 걸리면 refresh-analyses 스킬이 그 항목만 다시 찾아본다. 예전 분석은 검사하지 않는다(종목을 지정해 최신 분석만 검사).
 import assert from 'node:assert/strict';
-import { findUnconfirmed, checkUnconfirmed, hasGrowth, growthProblems, moatProblems, peerProblems, termProblems, MAX_UNCONFIRMED } from './unconfirmed.mjs';
+import { findUnconfirmed, checkUnconfirmed, hasGrowth, growthProblems, moatProblems, peerProblems, sectorProblems, termProblems, MAX_UNCONFIRMED } from './unconfirmed.mjs';
 
 // 10/29 모더나(MRNA) 실제 분석(문장 일부 줄임) — 이유 없는 미확인 5개
 const mrna = {
@@ -145,3 +145,14 @@ assert.ok(!krNoPeer.problems.some(p => p.kind === 'no-peer'), '국장은 [동종
 assert.ok(checkUnconfirmed({ ...fixed, valuation: jkhyOld }, MAX_UNCONFIRMED, { market: 'us' }).problems.some(p => p.kind === 'no-peer'), '미장은 잡음');
 for (const market of ['kospi', 'kosdaq']) assert.ok(!checkUnconfirmed({ ...fixed, valuation: jkhyOld }, MAX_UNCONFIRMED, { market }).problems.some(p => p.kind === 'no-peer'), `${market}도 제외(실제 데이터의 market 값)`);
 console.log('국장 동종 제외 테스트 통과');
+
+// 13) 국장 업종 PER 비교(사용자 요청 2026-12-18): 코드가 받은 업종PER(data/technical/sector.json)이 있는 국장 종목은
+//     밸류에이션에 '업종 PER' 숫자가 있어야 한다. 값이 없는 종목(받기 실패)은 잡지 않는다 — 다시 찾아도 못 구하므로
+const krVal = '• PER 26.51배, PBR 2.72배(BPS 63,997원). 2021~25년 평균 PBR 1.4배보다 높다. (네이버금융, 2026-12-18)\n• 목표주가 평균 20만원 (FnGuide)';
+assert.deepEqual(sectorProblems(krVal).map(p => p.kind), ['no-sector']);
+assert.deepEqual(sectorProblems('• PER 26.51배로 업종 PER 21.10배보다 높다. (와이즈리포트, 2026-12-18)'), []);
+assert.deepEqual(sectorProblems('• 업종 PER은 미확인 (와이즈리포트)').map(p => p.kind), ['no-sector']);
+assert.ok(checkUnconfirmed({ ...fixed, valuation: krVal }, MAX_UNCONFIRMED, { market: 'kospi', sectorPer: 21.1 }).problems.some(p => p.kind === 'no-sector'));
+assert.ok(!checkUnconfirmed({ ...fixed, valuation: krVal }, MAX_UNCONFIRMED, { market: 'kospi' }).problems.some(p => p.kind === 'no-sector'), '업종PER 값이 없으면 안 잡음');
+assert.ok(!checkUnconfirmed({ ...fixed, valuation: krVal }, MAX_UNCONFIRMED, { market: 'us', sectorPer: 21.1 }).problems.some(p => p.kind === 'no-sector'), '미장은 동종 비교로 본다');
+console.log('국장 업종 PER 테스트 통과');
