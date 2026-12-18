@@ -2,7 +2,7 @@
 // 새 분석은 ① 미확인마다 이유를 붙이고(미확인(이유)) ② 한 분석에 미확인이 MAX_UNCONFIRMED개를 넘지 않아야 한다.
 // 걸리면 refresh-analyses 스킬이 그 항목만 다시 찾아본다. 예전 분석은 검사하지 않는다(종목을 지정해 최신 분석만 검사).
 import assert from 'node:assert/strict';
-import { findUnconfirmed, checkUnconfirmed, hasGrowth, growthProblems, moatProblems, peerProblems, sectorProblems, termProblems, MAX_UNCONFIRMED } from './unconfirmed.mjs';
+import { findUnconfirmed, checkUnconfirmed, hasGrowth, growthProblems, moatProblems, peerProblems, sectorProblems, krCurrentProblems, termProblems, MAX_UNCONFIRMED } from './unconfirmed.mjs';
 
 // 10/29 모더나(MRNA) 실제 분석(문장 일부 줄임) — 이유 없는 미확인 5개
 const mrna = {
@@ -156,3 +156,16 @@ assert.ok(checkUnconfirmed({ ...fixed, valuation: krVal }, MAX_UNCONFIRMED, { ma
 assert.ok(!checkUnconfirmed({ ...fixed, valuation: krVal }, MAX_UNCONFIRMED, { market: 'kospi' }).problems.some(p => p.kind === 'no-sector'), '업종PER 값이 없으면 안 잡음');
 assert.ok(!checkUnconfirmed({ ...fixed, valuation: krVal }, MAX_UNCONFIRMED, { market: 'us', sectorPer: 21.1 }).problems.some(p => p.kind === 'no-sector'), '미장은 동종 비교로 본다');
 console.log('국장 업종 PER 테스트 통과');
+
+// 14) 국장 현재 값 통일(사용자 결정 2026-12-18 코스맥스: 첫 줄 PER 18.1배(StockAnalysis)와 둘째 줄 PER 32.51배(와이즈리포트)가
+//     한 분석에 같이 있었음). 첫 bullet의 현재 PER·PBR·업종 PER은 sector.json(와이즈리포트) 값과 같아야 한다
+const cosmax = { per: 32.51, sector_per: 16.87, pbr: 6.2, bps: 56279 };
+const cosmaxOld = '• PER 18.1배·PBR 6.2배(BPS 56,279원). 자체 과거(2021~25) 평균은 PER 약 22.7배, PBR 약 2.8배. (StockAnalysis, 2026-12-17)\n• PER 32.51배, 업종 PER 16.87배. (와이즈리포트, 2026-12-18)\n• 목표주가 평균 347,000원';
+assert.deepEqual(krCurrentProblems(cosmaxOld, cosmax).map(p => p.detail), ['첫 줄 현재 PER 18.1배 ≠ 와이즈리포트 32.51배', '첫 줄에 업종 PER 없음']);
+const cosmaxNew = '• PER 32.51배·PBR 6.2배(BPS 56,279원), 업종 PER 16.87배. (와이즈리포트, 2026-12-18)\n• 자체 과거(2021~25) 평균 PER 약 22.7배, PBR 약 2.8배. (StockAnalysis)\n• 목표주가 평균 347,000원';
+assert.deepEqual(krCurrentProblems(cosmaxNew, cosmax), []);
+assert.deepEqual(krCurrentProblems('• PER 32.51배·PBR 5.0배, 업종 PER 16.87배 (와이즈리포트)', cosmax).map(p => p.detail), ['첫 줄 현재 PBR 5.0배 ≠ 와이즈리포트 6.2배']);
+assert.deepEqual(krCurrentProblems('• 적자라 PER 산정 불가, PBR 6.2배, 업종 PER 16.87배 (와이즈리포트)', { ...cosmax, per: null }), [], 'PER 값이 없으면 PER은 안 본다');
+assert.ok(checkUnconfirmed({ ...fixed, valuation: cosmaxOld }, MAX_UNCONFIRMED, { market: 'kospi', sector: cosmax }).problems.some(p => p.kind === 'kr-current'));
+assert.ok(!checkUnconfirmed({ ...fixed, valuation: cosmaxNew }, MAX_UNCONFIRMED, { market: 'kospi', sector: cosmax }).problems.some(p => p.kind === 'kr-current' || p.kind === 'no-sector'));
+console.log('국장 현재 값 통일 테스트 통과');

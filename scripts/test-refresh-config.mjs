@@ -75,4 +75,10 @@ for (const [name, text] of [['CLAUDE.md', claudeMd], ['SKILL.md', skill], ['valu
 }
 assert.match(skill, /\[업종 PER\]/, 'SKILL: 검사기 표시 안내');
 
+// ⑦ 국장 현재 값 와이즈리포트로 통일(사용자 결정 2026-12-18 코스맥스 PER 18.1배 vs 32.51배)
+for (const [name, text] of [['CLAUDE.md', claudeMd], ['SKILL.md', skill], ['valuation-analyst.md', val]]) {
+  assert.ok(text.includes("PER A배·PBR B배(BPS C원), 업종 PER D배"), `${name}: 국장 첫 줄 형식`);
+}
+assert.match(skill, /\[국장 현재 값\]/, 'SKILL: 검사기 표시 안내');
+
 console.log('오늘자 업데이트 실행 여유 테스트 통과');
