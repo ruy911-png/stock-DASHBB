@@ -628,10 +628,23 @@
       "change_pct": -0.39,
       "currency": "USD",
       "exchange": "NASDAQ"
+    },
+    "192820": {
+      "as_of": "2026-12-17",
+      "close": 352500.0,
+      "previous_close": 348500.0,
+      "change_pct": 1.15,
+      "currency": "KRW",
+      "headline": {
+        "date": "2026-12-17",
+        "title": "해외사업·연구개발 코스맥스 '별' 떴다",
+        "source": "매일경제",
+        "url": "https://n.news.naver.com/mnews/article/009/0005779400"
+      }
     }
   },
   "errors": {},
   "news_errors": [],
   "requested": 1,
-  "request_id": "analyses-50051542335"
+  "request_id": "analyses-50242963253"
 }
