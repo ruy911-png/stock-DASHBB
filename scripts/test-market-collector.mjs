@@ -273,3 +273,15 @@ assert.deepEqual(titleKeywords('외국인·기관 동반 매도에 코스피 약
 assert.deepEqual(titleKeywords('주주환원 기대에 삼성은 올랐지만 코스닥 매도 사이드카 충격'), ['주주환원 기대', '삼성', '코스닥 매도 사이드카']);
 assert.deepEqual(titleKeywords(''), []);
 console.log('제목 키워드 추출 테스트 통과');
+
+// 시황 자동수집 중단(사용자 결정 2026-12-18 "시황자동수집 필요없어", "수동업데이트는 되야지"):
+// 예약(schedule)은 없고 '⚡ 시황 업데이트' 버튼용 workflow_dispatch만 남긴다
+{
+  const fs = await import('node:fs');
+  const wf = fs.readFileSync(new URL('../.github/workflows/collect-market-data.yml', import.meta.url), 'utf8');
+  const on = wf.slice(wf.indexOf('\non:'), wf.indexOf('\njobs:'));
+  assert.ok(!/^\s*schedule:/m.test(on), '예약 실행 없음');
+  assert.ok(!/cron:/.test(on), 'cron 없음');
+  assert.ok(/workflow_dispatch:/.test(on), '수동 실행은 유지');
+  console.log('시황 수동 실행만 테스트 통과');
+}
