@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T12:21:30Z",
+  "generated_at": "2026-12-18T06:49:22Z",
   "source": "yfinance 일봉 2년(분할 보정), 코드 계산 — 과거 통계이며 예측·매수·매도 판단 아님",
   "failed": [
     "KOSPI",
@@ -3575,6 +3575,54 @@
         "연환산 변동성 73%, 1년 최대 낙폭 -46.3%, 3%↑ 갭 발생일 15%",
         "거래량 3배↑ 급증일 4회, 그날 상승 25%",
         "윗꼬리 긴 날 13%, 종가의 일중 위치 평균 0.50(0 저가~1 고가), 상승분의 상위 5일 집중도 19%"
+      ]
+    },
+    "192820": {
+      "name": "",
+      "market": "kospi",
+      "symbol": "192820.KS",
+      "as_of": "2026-12-17",
+      "window": "2y",
+      "bars": 485,
+      "labels": [
+        "급등 지속형"
+      ],
+      "main_labels": [
+        "급등 지속형"
+      ],
+      "metrics": {
+        "years": 1.92,
+        "surge_days": 6,
+        "surge_per_year": 3.1,
+        "crash_days": 3,
+        "limit_up_days": 0,
+        "limit_down_days": 0,
+        "after_surge_n": 6,
+        "after_surge_5d_mean_pct": 0.67,
+        "after_surge_5d_pos_rate": 0.67,
+        "after_surge_20d_mean_pct": 2.15,
+        "after_surge_20d_pos_rate": 0.6,
+        "above_ma60_pct_1y": 0.6,
+        "ma60_cross_count_1y": 11,
+        "autocorr_1d_1y": -0.07,
+        "ret_1y_pct": 113.38,
+        "longest_up_streak": 9,
+        "vol_annual_pct_1y": 56.6,
+        "max_drawdown_1y_pct": -36.17,
+        "gap3_days_rate_1y": 0.07,
+        "volume_spike_days_1y": 4,
+        "volume_spike_up_rate": 0.75,
+        "upper_shadow_days_rate_1y": 0.17,
+        "close_position_mean_1y": 0.49,
+        "top5_gain_share_pct_1y": 16.57
+      },
+      "notes": [
+        "2년 급등일(+10%↑) 6회(연 3.1회), 급락일(−10%↓) 3회, 상한가 0회·하한가 0회",
+        "급등 뒤 5거래일 평균 +0.7%, 플러스 비율 67% · 20거래일 평균 +2.1% (표본 6회)",
+        "최근 1년 60일선 위 60%(교차 11회), 1년 수익률 +113.4%, 하루 수익률 자기상관 -0.07, 최장 연속 상승 9일",
+        "연환산 변동성 57%, 1년 최대 낙폭 -36.2%, 3%↑ 갭 발생일 7%",
+        "거래량 3배↑ 급증일 4회, 그날 상승 75%",
+        "윗꼬리 긴 날 17%, 종가의 일중 위치 평균 0.49(0 저가~1 고가), 상승분의 상위 5일 집중도 17%"
       ]
     }
   },

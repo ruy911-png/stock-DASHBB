@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T12:21:29Z",
+  "generated_at": "2026-12-18T06:49:21Z",
   "source": "yfinance 일봉(분할 보정 종가), 코드 계산 — 판단 없음",
   "failed": [
     "BAC",
@@ -4530,6 +4530,69 @@
       },
       "new": true,
       "name_hint": "Datadog, Inc."
+    },
+    "192820": {
+      "name": "",
+      "market": "kospi",
+      "symbol": "192820.KS",
+      "as_of": "2026-12-17",
+      "close": 352500.0,
+      "chg_1d_pct": 1.15,
+      "ma5": 348900.0,
+      "ma20": 327850.0,
+      "ma60": 291466.6667,
+      "ma120": 256326.6667,
+      "ma_order": "정배열(5>20>60>120)",
+      "pct_vs_ma20": 7.52,
+      "pct_vs_ma120": 37.52,
+      "rsi14": 66.32,
+      "stoch_k14": 75.0,
+      "volume": 57670.0,
+      "volume_avg20": 101889.0,
+      "volume_ratio20": 0.57,
+      "high52": 355000.0,
+      "low52": 144900.0,
+      "pct_from_high52": -0.7,
+      "pct_from_low52": 143.27,
+      "ret_1m_pct": 19.09,
+      "ret_3m_pct": 29.12,
+      "ret_6m_pct": 111.08,
+      "bars": 485,
+      "score": {
+        "met": 4,
+        "total": 5,
+        "unknown": 0,
+        "items": [
+          {
+            "label": "종가 > 20일선",
+            "ok": true
+          },
+          {
+            "label": "종가 > 120일선",
+            "ok": true
+          },
+          {
+            "label": "이동평균 정배열",
+            "ok": true
+          },
+          {
+            "label": "RSI(14) 30~70",
+            "ok": true
+          },
+          {
+            "label": "거래량 ≥ 20일 평균",
+            "ok": false
+          }
+        ]
+      },
+      "heat": {
+        "over": [],
+        "under": [],
+        "total": 3,
+        "unknown": 0
+      },
+      "new": true,
+      "name_hint": "Cosmax, Inc."
     }
   }
 }
