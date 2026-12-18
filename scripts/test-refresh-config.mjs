@@ -65,4 +65,14 @@ for (const [name, text] of [['CLAUDE.md', claudeMd], ['SKILL.md', skill]]) {
   assert.match(text, /\[동종 비교\]/, `${name}: 검사기 표시 안내`);
 }
 
+// ⑥ 국장 업종 PER(사용자 요청 2026-12-18): 코드가 와이즈리포트 업종PER을 받아 sector.json에 두고, 분석은 그 값을 쓴다
+assert.match(wf, /python3 scripts\/sector-per\.py --tickers "\$\{\{ matrix\.chunk \}\}" \|\| echo "::warning::/, 'refresh-analyses: 업종 PER 수집(실패해도 진행)');
+assert.equal((wf.match(/git add [^\n]*data\/technical\/sector\.json/g) || []).length, 2, '두 커밋 단계 모두 sector.json');
+assert.ok(fs.existsSync(path.join(root, 'data/technical/sector.json')), 'sector.json 초기 파일(git add가 실패하지 않게)');
+for (const [name, text] of [['CLAUDE.md', claudeMd], ['SKILL.md', skill], ['valuation-analyst.md', val]]) {
+  assert.match(text, /data\/technical\/sector\.json/, `${name}: 국장 업종 PER 출처`);
+  assert.match(text, /업종 PER/, `${name}: 업종 PER 비교`);
+}
+assert.match(skill, /\[업종 PER\]/, 'SKILL: 검사기 표시 안내');
+
 console.log('오늘자 업데이트 실행 여유 테스트 통과');
