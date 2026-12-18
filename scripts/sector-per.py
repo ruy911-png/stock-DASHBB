@@ -1,4 +1,4 @@
-"""국장 종목의 PER·업종PER(사용자 요청 2026-12-18) — 숫자는 코드만.
+"""국장 종목의 PER·업종PER·PBR·BPS(사용자 요청 2026-12-18, 현재 값은 와이즈리포트로 통일) — 숫자는 코드만.
 
 출처: 와이즈리포트(FnGuide) 종목 페이지 comp.wisereport.co.kr/company/c1010001.aspx?cmp_cd=<코드>
       시험(probe-kr-sector, 2026-12-17)에서 실행 서버로 3종목 모두 받아짐. 네이버 '동일업종 PER'·KRX(pykrx)는 실패, 업종 PBR은 없음.
@@ -34,7 +34,9 @@ def _num(pattern: str, page: str):
 
 def parse(page: str) -> dict:
     return {"per": _num(r"(?<![가-힣A-Za-z])PER\s+" + NUM, page),
-            "sector_per": _num(r"업종\s*PER\s+" + NUM, page)}
+            "sector_per": _num(r"업종\s*PER\s+" + NUM, page),
+            "pbr": _num(r"(?<![가-힣A-Za-z])PBR\s+" + NUM, page),
+            "bps": _num(r"(?<![가-힣A-Za-z])BPS\s+" + NUM, page)}
 
 
 def korean_codes(codes) -> list[str]:
@@ -45,7 +47,8 @@ def merge(old: dict, fetched: dict, as_of: str) -> dict:
     items = dict((old or {}).get("items", {}))
     for code, v in fetched.items():
         if v and v.get("sector_per") is not None:
-            items[code] = {"per": v["per"], "sector_per": v["sector_per"], "as_of": as_of, "source": SOURCE}
+            items[code] = {"per": v["per"], "sector_per": v["sector_per"], "pbr": v.get("pbr"), "bps": v.get("bps"),
+                           "as_of": as_of, "source": SOURCE}
     return {"source_note": NOTE, "items": items}
 
 
@@ -66,7 +69,7 @@ def main() -> int:
             print(f"{code}: 실패 {type(e).__name__} {e}"[:200])
             fetched[code] = None
             continue
-        print(f"{code}: PER {fetched[code]['per']} / 업종PER {fetched[code]['sector_per']}")
+        print(f"{code}: PER {fetched[code]['per']} / 업종PER {fetched[code]['sector_per']} / PBR {fetched[code]['pbr']} / BPS {fetched[code]['bps']}")
     old = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
     today = (datetime.now(timezone.utc) + timedelta(hours=9)).strftime("%Y-%m-%d")
     out.write_text(json.dumps(merge(old, fetched, today), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
