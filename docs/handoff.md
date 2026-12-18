@@ -88,7 +88,7 @@
 ## 현재 상태 (2026-10-17 11시 KST)
 - main 최신 = PR #154 머지 뒤 과거사례 재계산 커밋. 열린 PR 없음(이 handoff PR 제외).
 - 페이지: GitHub Pages(ruy911-png.github.io). 머지 후 2~3분이면 배포.
-- 자동 실행: 시황 수집 평일 20:20·21:20·22:20 KST(main 직접 커밋) · 종목 특성 토요일 09:20 KST · 종목분석 글은 페이지 버튼으로만(refresh-analyses.yml).
+- 자동 실행: 시황 수집은 예약 중단(2026-12-18, 페이지 버튼으로만) · 종목 특성 토요일 09:20 KST · 종목분석 글은 페이지 버튼으로만(refresh-analyses.yml).
 - 토큰: 페이지 버튼용 GitHub PAT는 기기별 브라우저 localStorage(`stockking_gh_token`)에만. 어떤 토큰도 대화·커밋·파일에 넣지 않는다.
 
 ## 이번 세션(10/16~17)에 머지한 것
