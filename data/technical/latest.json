@@ -1,43 +1,40 @@
 {
-  "generated_at": "2026-12-18T06:49:21Z",
+  "generated_at": "2026-12-19T05:23:01Z",
   "source": "yfinance 일봉(분할 보정 종가), 코드 계산 — 판단 없음",
   "failed": [
-    "BAC",
     "KOSPI",
-    "LLY",
-    "ONDAS",
-    "SNOW"
+    "ONDAS"
   ],
   "items": {
     "005930": {
       "name": "삼성전자",
       "market": "kospi",
       "symbol": "005930.KS",
-      "as_of": "2026-12-11",
-      "close": 175900.0,
-      "chg_1d_pct": -5.89,
-      "ma5": 183540.0,
-      "ma20": 186885.0,
-      "ma60": 219620.0,
-      "ma120": 245222.5,
+      "as_of": "2026-12-18",
+      "close": 178100.0,
+      "chg_1d_pct": -0.5,
+      "ma5": 175660.0,
+      "ma20": 182710.0,
+      "ma60": 212766.6667,
+      "ma120": 238237.5,
       "ma_order": "역배열(5<20<60<120)",
-      "pct_vs_ma20": -5.88,
-      "pct_vs_ma120": -28.27,
-      "rsi14": 39.64,
-      "stoch_k14": 16.63,
-      "volume": 15840719.0,
-      "volume_avg20": 17295201.0,
-      "volume_ratio20": 0.92,
+      "pct_vs_ma20": -2.52,
+      "pct_vs_ma120": -25.24,
+      "rsi14": 42.68,
+      "stoch_k14": 26.03,
+      "volume": 19108020.0,
+      "volume_avg20": 17784774.0,
+      "volume_ratio20": 1.07,
       "high52": 362500.0,
       "low52": 102800.0,
-      "pct_from_high52": -51.48,
-      "pct_from_low52": 71.11,
-      "ret_1m_pct": -15.43,
-      "ret_3m_pct": -34.73,
-      "ret_6m_pct": -41.85,
+      "pct_from_high52": -50.87,
+      "pct_from_low52": 73.25,
+      "ret_1m_pct": -9.55,
+      "ret_3m_pct": -29.74,
+      "ret_6m_pct": -48.6,
       "bars": 486,
       "score": {
-        "met": 1,
+        "met": 2,
         "total": 5,
         "unknown": 0,
         "items": [
@@ -59,15 +56,13 @@
           },
           {
             "label": "거래량 ≥ 20일 평균",
-            "ok": false
+            "ok": true
           }
         ]
       },
       "heat": {
         "over": [],
-        "under": [
-          "스토캐스틱 %K(14)"
-        ],
+        "under": [],
         "total": 3,
         "unknown": 0
       }
@@ -76,37 +71,37 @@
       "name": "찰스 슈왑",
       "market": "us",
       "symbol": "SCHW",
-      "as_of": "2026-12-14",
-      "close": 91.04,
-      "chg_1d_pct": 0.75,
-      "ma5": 92.288,
-      "ma20": 92.3075,
-      "ma60": 93.6592,
-      "ma120": 99.3401,
+      "as_of": "2026-12-18",
+      "close": 92.78,
+      "chg_1d_pct": 0.89,
+      "ma5": 90.884,
+      "ma20": 92.0035,
+      "ma60": 92.9452,
+      "ma120": 99.3438,
       "ma_order": "역배열(5<20<60<120)",
-      "pct_vs_ma20": -1.37,
-      "pct_vs_ma120": -8.36,
-      "rsi14": 45.51,
-      "stoch_k14": 33.33,
-      "volume": 11824200.0,
-      "volume_avg20": 10646225.0,
-      "volume_ratio20": 1.11,
+      "pct_vs_ma20": 0.84,
+      "pct_vs_ma120": -6.61,
+      "rsi14": 52.41,
+      "stoch_k14": 64.54,
+      "volume": 20527000.0,
+      "volume_avg20": 10648370.0,
+      "volume_ratio20": 1.93,
       "high52": 113.65,
       "low52": 85.35,
-      "pct_from_high52": -19.89,
-      "pct_from_low52": 6.67,
-      "ret_1m_pct": -0.74,
-      "ret_3m_pct": -15.54,
-      "ret_6m_pct": 0.1,
-      "bars": 500,
+      "pct_from_high52": -18.36,
+      "pct_from_low52": 8.71,
+      "ret_1m_pct": 0.24,
+      "ret_3m_pct": -13.19,
+      "ret_6m_pct": 0.81,
+      "bars": 501,
       "score": {
-        "met": 2,
+        "met": 3,
         "total": 5,
         "unknown": 0,
         "items": [
           {
             "label": "종가 > 20일선",
-            "ok": false
+            "ok": true
           },
           {
             "label": "종가 > 120일선",
@@ -137,101 +132,37 @@
       "name": "엔비디아 (NVIDIA)",
       "market": "us",
       "symbol": "NVDA",
-      "as_of": "2026-12-11",
-      "close": 127.53,
-      "chg_1d_pct": 1.56,
-      "ma5": 129.33,
-      "ma20": 145.7055,
-      "ma60": 191.8473,
-      "ma120": 201.4693,
+      "as_of": "2026-12-18",
+      "close": 141.22,
+      "chg_1d_pct": 2.5,
+      "ma5": 129.022,
+      "ma20": 139.3915,
+      "ma60": 183.789,
+      "ma120": 198.6592,
       "ma_order": "역배열(5<20<60<120)",
-      "pct_vs_ma20": -12.47,
-      "pct_vs_ma120": -36.7,
-      "rsi14": 32.6,
-      "stoch_k14": 7.66,
-      "volume": 272607300.0,
-      "volume_avg20": 366050910.0,
-      "volume_ratio20": 0.74,
+      "pct_vs_ma20": 1.31,
+      "pct_vs_ma120": -28.91,
+      "rsi14": 46.08,
+      "stoch_k14": 55.04,
+      "volume": 377201600.0,
+      "volume_avg20": 330574745.0,
+      "volume_ratio20": 1.14,
       "high52": 239.24,
-      "low52": 125.53,
-      "pct_from_high52": -46.69,
-      "pct_from_low52": 1.59,
-      "ret_1m_pct": -26.59,
-      "ret_3m_pct": -39.55,
-      "ret_6m_pct": -37.85,
+      "low52": 119.22,
+      "pct_from_high52": -40.97,
+      "pct_from_low52": 18.45,
+      "ret_1m_pct": -6.45,
+      "ret_3m_pct": -37.89,
+      "ret_6m_pct": -32.32,
       "bars": 501,
       "score": {
-        "met": 1,
+        "met": 3,
         "total": 5,
         "unknown": 0,
         "items": [
           {
             "label": "종가 > 20일선",
-            "ok": false
-          },
-          {
-            "label": "종가 > 120일선",
-            "ok": false
-          },
-          {
-            "label": "이동평균 정배열",
-            "ok": false
-          },
-          {
-            "label": "RSI(14) 30~70",
             "ok": true
-          },
-          {
-            "label": "거래량 ≥ 20일 평균",
-            "ok": false
-          }
-        ]
-      },
-      "heat": {
-        "over": [],
-        "under": [
-          "20일선 이격도",
-          "스토캐스틱 %K(14)"
-        ],
-        "total": 3,
-        "unknown": 0
-      }
-    },
-    "035720": {
-      "name": "카카오",
-      "market": "kospi",
-      "symbol": "035720.KS",
-      "as_of": "2026-12-11",
-      "close": 30350.0,
-      "chg_1d_pct": -5.16,
-      "ma5": 31130.0,
-      "ma20": 31105.0,
-      "ma60": 31620.0,
-      "ma120": 33928.75,
-      "ma_order": "혼조",
-      "pct_vs_ma20": -2.43,
-      "pct_vs_ma120": -10.55,
-      "rsi14": 45.24,
-      "stoch_k14": 39.66,
-      "volume": 1824698.0,
-      "volume_avg20": 1278090.0,
-      "volume_ratio20": 1.43,
-      "high52": 63800.0,
-      "low52": 28800.0,
-      "pct_from_high52": -52.43,
-      "pct_from_low52": 5.38,
-      "ret_1m_pct": -4.26,
-      "ret_3m_pct": -13.41,
-      "ret_6m_pct": -20.45,
-      "bars": 486,
-      "score": {
-        "met": 2,
-        "total": 5,
-        "unknown": 0,
-        "items": [
-          {
-            "label": "종가 > 20일선",
-            "ok": false
           },
           {
             "label": "종가 > 120일선",
@@ -258,32 +189,32 @@
         "unknown": 0
       }
     },
-    "001450": {
-      "name": "현대해상",
+    "035720": {
+      "name": "카카오",
       "market": "kospi",
-      "symbol": "001450.KS",
-      "as_of": "2026-12-11",
-      "close": 36750.0,
-      "chg_1d_pct": -5.65,
-      "ma5": 38530.0,
-      "ma20": 35757.5,
-      "ma60": 41662.5,
-      "ma120": 41946.25,
-      "ma_order": "혼조",
-      "pct_vs_ma20": 2.78,
-      "pct_vs_ma120": -12.39,
-      "rsi14": 46.08,
-      "stoch_k14": 63.69,
-      "volume": 324892.0,
-      "volume_avg20": 468135.0,
-      "volume_ratio20": 0.69,
-      "high52": 53500.0,
-      "low52": 26450.0,
-      "pct_from_high52": -31.31,
-      "pct_from_low52": 38.94,
-      "ret_1m_pct": -0.14,
-      "ret_3m_pct": -25.0,
-      "ret_6m_pct": -2.13,
+      "symbol": "035720.KS",
+      "as_of": "2026-12-18",
+      "close": 29250.0,
+      "chg_1d_pct": 1.04,
+      "ma5": 30170.0,
+      "ma20": 30705.0,
+      "ma60": 31330.0,
+      "ma120": 33710.4167,
+      "ma_order": "역배열(5<20<60<120)",
+      "pct_vs_ma20": -4.74,
+      "pct_vs_ma120": -13.23,
+      "rsi14": 41.8,
+      "stoch_k14": 17.57,
+      "volume": 2066766.0,
+      "volume_avg20": 1438190.0,
+      "volume_ratio20": 1.44,
+      "high52": 63800.0,
+      "low52": 28800.0,
+      "pct_from_high52": -54.15,
+      "pct_from_low52": 1.56,
+      "ret_1m_pct": -8.31,
+      "ret_3m_pct": -12.69,
+      "ret_6m_pct": -27.87,
       "bars": 486,
       "score": {
         "met": 2,
@@ -292,7 +223,7 @@
         "items": [
           {
             "label": "종가 > 20일선",
-            "ok": true
+            "ok": false
           },
           {
             "label": "종가 > 120일선",
@@ -308,12 +239,78 @@
           },
           {
             "label": "거래량 ≥ 20일 평균",
-            "ok": false
+            "ok": true
           }
         ]
       },
       "heat": {
         "over": [],
+        "under": [
+          "스토캐스틱 %K(14)"
+        ],
+        "total": 3,
+        "unknown": 0
+      }
+    },
+    "001450": {
+      "name": "현대해상",
+      "market": "kospi",
+      "symbol": "001450.KS",
+      "as_of": "2026-12-18",
+      "close": 43700.0,
+      "chg_1d_pct": -1.8,
+      "ma5": 40000.0,
+      "ma20": 36880.0,
+      "ma60": 40914.1667,
+      "ma120": 42093.3333,
+      "ma_order": "혼조",
+      "pct_vs_ma20": 18.49,
+      "pct_vs_ma120": 3.82,
+      "rsi14": 65.98,
+      "stoch_k14": 83.48,
+      "volume": 640676.0,
+      "volume_avg20": 496797.0,
+      "volume_ratio20": 1.29,
+      "high52": 53500.0,
+      "low52": 26450.0,
+      "pct_from_high52": -18.32,
+      "pct_from_low52": 65.22,
+      "ret_1m_pct": 27.03,
+      "ret_3m_pct": -9.9,
+      "ret_6m_pct": 8.84,
+      "bars": 486,
+      "score": {
+        "met": 4,
+        "total": 5,
+        "unknown": 0,
+        "items": [
+          {
+            "label": "종가 > 20일선",
+            "ok": true
+          },
+          {
+            "label": "종가 > 120일선",
+            "ok": true
+          },
+          {
+            "label": "이동평균 정배열",
+            "ok": false
+          },
+          {
+            "label": "RSI(14) 30~70",
+            "ok": true
+          },
+          {
+            "label": "거래량 ≥ 20일 평균",
+            "ok": true
+          }
+        ]
+      },
+      "heat": {
+        "over": [
+          "20일선 이격도",
+          "스토캐스틱 %K(14)"
+        ],
         "under": [],
         "total": 3,
         "unknown": 0
@@ -323,37 +320,37 @@
       "name": "씨젠",
       "market": "kosdaq",
       "symbol": "096530.KQ",
-      "as_of": "2026-12-11",
-      "close": 25150.0,
-      "chg_1d_pct": -2.9,
-      "ma5": 26600.0,
-      "ma20": 25340.0,
-      "ma60": 30774.1667,
-      "ma120": 30160.8333,
+      "as_of": "2026-12-18",
+      "close": 25900.0,
+      "chg_1d_pct": 0.97,
+      "ma5": 25830.0,
+      "ma20": 25802.5,
+      "ma60": 30155.0,
+      "ma120": 30086.6667,
       "ma_order": "혼조",
-      "pct_vs_ma20": -0.75,
-      "pct_vs_ma120": -16.61,
-      "rsi14": 41.52,
-      "stoch_k14": 28.05,
-      "volume": 263210.0,
-      "volume_avg20": 300105.0,
-      "volume_ratio20": 0.88,
+      "pct_vs_ma20": 0.38,
+      "pct_vs_ma120": -13.92,
+      "rsi14": 46.24,
+      "stoch_k14": 30.16,
+      "volume": 190691.0,
+      "volume_avg20": 279481.0,
+      "volume_ratio20": 0.68,
       "high52": 38900.0,
       "low52": 21850.0,
-      "pct_from_high52": -35.35,
-      "pct_from_low52": 15.1,
-      "ret_1m_pct": 0.2,
-      "ret_3m_pct": -17.13,
-      "ret_6m_pct": -9.37,
+      "pct_from_high52": -33.42,
+      "pct_from_low52": 18.54,
+      "ret_1m_pct": 8.37,
+      "ret_3m_pct": -20.18,
+      "ret_6m_pct": -12.2,
       "bars": 486,
       "score": {
-        "met": 1,
+        "met": 2,
         "total": 5,
         "unknown": 0,
         "items": [
           {
             "label": "종가 > 20일선",
-            "ok": false
+            "ok": true
           },
           {
             "label": "종가 > 120일선",
@@ -384,28 +381,28 @@
       "name": "포티넷",
       "market": "us",
       "symbol": "FTNT",
-      "as_of": "2026-12-11",
-      "close": 173.11,
-      "chg_1d_pct": 1.0,
-      "ma5": 174.652,
-      "ma20": 147.7355,
-      "ma60": 159.6455,
-      "ma120": 159.4109,
+      "as_of": "2026-12-18",
+      "close": 189.82,
+      "chg_1d_pct": 5.76,
+      "ma5": 176.68,
+      "ma20": 159.9925,
+      "ma60": 159.7565,
+      "ma120": 160.4759,
       "ma_order": "혼조",
-      "pct_vs_ma20": 17.18,
-      "pct_vs_ma120": 8.59,
-      "rsi14": 61.67,
-      "stoch_k14": 77.45,
-      "volume": 6738900.0,
-      "volume_avg20": 5886605.0,
-      "volume_ratio20": 1.14,
+      "pct_vs_ma20": 18.64,
+      "pct_vs_ma120": 18.29,
+      "rsi14": 68.29,
+      "stoch_k14": 87.62,
+      "volume": 19067500.0,
+      "volume_avg20": 6211485.0,
+      "volume_ratio20": 3.07,
       "high52": 194.75,
       "low52": 75.23,
-      "pct_from_high52": -11.11,
-      "pct_from_low52": 130.11,
-      "ret_1m_pct": 35.14,
-      "ret_3m_pct": 1.72,
-      "ret_6m_pct": 18.33,
+      "pct_from_high52": -2.53,
+      "pct_from_low52": 152.32,
+      "ret_1m_pct": 44.01,
+      "ret_3m_pct": 8.33,
+      "ret_6m_pct": 30.56,
       "bars": 501,
       "score": {
         "met": 4,
@@ -436,7 +433,8 @@
       },
       "heat": {
         "over": [
-          "20일선 이격도"
+          "20일선 이격도",
+          "스토캐스틱 %K(14)"
         ],
         "under": [],
         "total": 3,
@@ -447,37 +445,37 @@
       "name": "코스메카코리아",
       "market": "kosdaq",
       "symbol": "241710.KQ",
-      "as_of": "2026-12-11",
-      "close": 116800.0,
-      "chg_1d_pct": -1.6,
-      "ma5": 116700.0,
-      "ma20": 115630.0,
-      "ma60": 111215.0,
-      "ma120": 106062.5,
-      "ma_order": "정배열(5>20>60>120)",
-      "pct_vs_ma20": 1.01,
-      "pct_vs_ma120": 10.12,
-      "rsi14": 53.47,
-      "stoch_k14": 28.9,
-      "volume": 63661.0,
-      "volume_avg20": 111766.0,
-      "volume_ratio20": 0.57,
+      "as_of": "2026-12-18",
+      "close": 116300.0,
+      "chg_1d_pct": -4.2,
+      "ma5": 118520.0,
+      "ma20": 119540.0,
+      "ma60": 110173.3333,
+      "ma120": 108276.6667,
+      "ma_order": "혼조",
+      "pct_vs_ma20": -2.71,
+      "pct_vs_ma120": 7.41,
+      "rsi14": 51.32,
+      "stoch_k14": 34.64,
+      "volume": 50586.0,
+      "volume_avg20": 98797.0,
+      "volume_ratio20": 0.51,
       "high52": 153900.0,
       "low52": 63900.0,
-      "pct_from_high52": -24.11,
-      "pct_from_low52": 82.79,
-      "ret_1m_pct": 25.59,
-      "ret_3m_pct": -5.5,
-      "ret_6m_pct": 66.86,
+      "pct_from_high52": -24.43,
+      "pct_from_low52": 82.0,
+      "ret_1m_pct": 6.99,
+      "ret_3m_pct": -14.74,
+      "ret_6m_pct": 65.91,
       "bars": 486,
       "score": {
-        "met": 4,
+        "met": 2,
         "total": 5,
         "unknown": 0,
         "items": [
           {
             "label": "종가 > 20일선",
-            "ok": true
+            "ok": false
           },
           {
             "label": "종가 > 120일선",
@@ -485,7 +483,7 @@
           },
           {
             "label": "이동평균 정배열",
-            "ok": true
+            "ok": false
           },
           {
             "label": "RSI(14) 30~70",
@@ -508,28 +506,28 @@
       "name": "쇼피파이",
       "market": "us",
       "symbol": "SHOP",
-      "as_of": "2026-12-11",
-      "close": 161.28,
-      "chg_1d_pct": 10.31,
-      "ma5": 151.886,
-      "ma20": 141.801,
-      "ma60": 152.4162,
-      "ma120": 142.6406,
+      "as_of": "2026-12-18",
+      "close": 165.71,
+      "chg_1d_pct": -0.55,
+      "ma5": 166.67,
+      "ma20": 148.059,
+      "ma60": 154.611,
+      "ma120": 144.8265,
       "ma_order": "혼조",
-      "pct_vs_ma20": 13.74,
-      "pct_vs_ma120": 13.07,
-      "rsi14": 61.0,
-      "stoch_k14": 95.62,
-      "volume": 87851700.0,
-      "volume_avg20": 7681265.0,
-      "volume_ratio20": 11.44,
+      "pct_vs_ma20": 11.92,
+      "pct_vs_ma120": 14.42,
+      "rsi14": 61.99,
+      "stoch_k14": 82.96,
+      "volume": 28589700.0,
+      "volume_avg20": 15174965.0,
+      "volume_ratio20": 1.88,
       "high52": 179.22,
       "low52": 95.4,
-      "pct_from_high52": -10.01,
-      "pct_from_low52": 69.06,
-      "ret_1m_pct": 8.05,
-      "ret_3m_pct": 20.46,
-      "ret_6m_pct": 49.0,
+      "pct_from_high52": -7.54,
+      "pct_from_low52": 73.7,
+      "ret_1m_pct": 18.86,
+      "ret_3m_pct": 20.15,
+      "ret_6m_pct": 53.46,
       "bars": 501,
       "score": {
         "met": 4,
@@ -572,28 +570,28 @@
       "name": "실리콘투",
       "market": "kosdaq",
       "symbol": "257720.KQ",
-      "as_of": "2026-12-11",
-      "close": 28550.0,
-      "chg_1d_pct": -1.04,
-      "ma5": 29250.0,
-      "ma20": 27815.0,
-      "ma60": 31376.6667,
-      "ma120": 35787.5,
+      "as_of": "2026-12-18",
+      "close": 29650.0,
+      "chg_1d_pct": -1.98,
+      "ma5": 30850.0,
+      "ma20": 29600.0,
+      "ma60": 30431.6667,
+      "ma120": 35675.8333,
       "ma_order": "혼조",
-      "pct_vs_ma20": 2.64,
-      "pct_vs_ma120": -20.22,
-      "rsi14": 48.25,
-      "stoch_k14": 53.25,
-      "volume": 498573.0,
-      "volume_avg20": 899409.0,
-      "volume_ratio20": 0.55,
+      "pct_vs_ma20": 0.17,
+      "pct_vs_ma120": -16.89,
+      "rsi14": 50.58,
+      "stoch_k14": 34.82,
+      "volume": 448027.0,
+      "volume_avg20": 945406.0,
+      "volume_ratio20": 0.47,
       "high52": 54200.0,
       "low52": 23200.0,
-      "pct_from_high52": -47.32,
-      "pct_from_low52": 23.06,
-      "ret_1m_pct": 14.66,
-      "ret_3m_pct": -35.99,
-      "ret_6m_pct": -17.25,
+      "pct_from_high52": -45.3,
+      "pct_from_low52": 27.8,
+      "ret_1m_pct": 22.52,
+      "ret_3m_pct": -30.64,
+      "ret_6m_pct": -15.41,
       "bars": 486,
       "score": {
         "met": 2,
@@ -633,31 +631,31 @@
       "name": "제이프로그",
       "market": "us",
       "symbol": "FROG",
-      "as_of": "2026-12-16",
-      "close": 111.47,
-      "chg_1d_pct": 4.45,
-      "ma5": 106.58,
-      "ma20": 110.5455,
-      "ma60": 101.3833,
-      "ma120": 95.432,
-      "ma_order": "혼조",
-      "pct_vs_ma20": 0.84,
-      "pct_vs_ma120": 16.81,
-      "rsi14": 53.01,
-      "stoch_k14": 47.34,
-      "volume": 1573000.0,
-      "volume_avg20": 3075860.0,
-      "volume_ratio20": 0.51,
-      "high52": 120.1,
+      "as_of": "2026-12-18",
+      "close": 120.49,
+      "chg_1d_pct": 1.74,
+      "ma5": 112.278,
+      "ma20": 111.309,
+      "ma60": 102.2565,
+      "ma120": 95.9149,
+      "ma_order": "정배열(5>20>60>120)",
+      "pct_vs_ma20": 8.25,
+      "pct_vs_ma120": 25.62,
+      "rsi14": 59.3,
+      "stoch_k14": 84.02,
+      "volume": 4134300.0,
+      "volume_avg20": 2985505.0,
+      "volume_ratio20": 1.38,
+      "high52": 120.49,
       "low52": 34.75,
-      "pct_from_high52": -7.19,
-      "pct_from_low52": 220.78,
-      "ret_1m_pct": 1.39,
-      "ret_3m_pct": 18.61,
-      "ret_6m_pct": 37.03,
+      "pct_from_high52": 0.0,
+      "pct_from_low52": 246.73,
+      "ret_1m_pct": 5.34,
+      "ret_3m_pct": 30.97,
+      "ret_6m_pct": 50.82,
       "bars": 501,
       "score": {
-        "met": 3,
+        "met": 5,
         "total": 5,
         "unknown": 0,
         "items": [
@@ -671,7 +669,7 @@
           },
           {
             "label": "이동평균 정배열",
-            "ok": false
+            "ok": true
           },
           {
             "label": "RSI(14) 30~70",
@@ -679,12 +677,14 @@
           },
           {
             "label": "거래량 ≥ 20일 평균",
-            "ok": false
+            "ok": true
           }
         ]
       },
       "heat": {
-        "over": [],
+        "over": [
+          "스토캐스틱 %K(14)"
+        ],
         "under": [],
         "total": 3,
         "unknown": 0
@@ -694,31 +694,31 @@
       "name": "효성중공업",
       "market": "kospi",
       "symbol": "298040.KS",
-      "as_of": "2026-12-11",
-      "close": 2080000.0,
-      "chg_1d_pct": -6.26,
-      "ma5": 2165600.0,
-      "ma20": 1914300.0,
-      "ma60": 2127216.6667,
-      "ma120": 2513316.6667,
+      "as_of": "2026-12-18",
+      "close": 2189000.0,
+      "chg_1d_pct": 0.0,
+      "ma5": 2127400.0,
+      "ma20": 2018950.0,
+      "ma60": 2068033.3333,
+      "ma120": 2452475.0,
       "ma_order": "혼조",
-      "pct_vs_ma20": 8.66,
-      "pct_vs_ma120": -17.24,
-      "rsi14": 52.97,
-      "stoch_k14": 53.78,
-      "volume": 54149.0,
-      "volume_avg20": 53451.0,
-      "volume_ratio20": 1.01,
+      "pct_vs_ma20": 8.42,
+      "pct_vs_ma120": -10.74,
+      "rsi14": 56.94,
+      "stoch_k14": 48.66,
+      "volume": 30835.0,
+      "volume_avg20": 55014.0,
+      "volume_ratio20": 0.56,
       "high52": 4601000.0,
       "low52": 1549000.0,
-      "pct_from_high52": -54.79,
-      "pct_from_low52": 34.28,
-      "ret_1m_pct": 13.23,
-      "ret_3m_pct": -29.03,
-      "ret_6m_pct": -39.48,
+      "pct_from_high52": -52.42,
+      "pct_from_low52": 41.32,
+      "ret_1m_pct": 21.88,
+      "ret_3m_pct": -21.99,
+      "ret_6m_pct": -43.22,
       "bars": 486,
       "score": {
-        "met": 3,
+        "met": 2,
         "total": 5,
         "unknown": 0,
         "items": [
@@ -740,7 +740,7 @@
           },
           {
             "label": "거래량 ≥ 20일 평균",
-            "ok": true
+            "ok": false
           }
         ]
       },
@@ -755,29 +755,29 @@
       "name": "퍼시픽 가스 & 일렉트릭",
       "market": "us",
       "symbol": "PCG",
-      "as_of": "2026-12-14",
-      "close": 14.43,
-      "chg_1d_pct": 6.18,
-      "ma5": 14.13,
-      "ma20": 14.1625,
-      "ma60": 13.3073,
-      "ma120": 14.9466,
+      "as_of": "2026-12-18",
+      "close": 14.72,
+      "chg_1d_pct": -0.14,
+      "ma5": 14.618,
+      "ma20": 14.352,
+      "ma60": 13.4425,
+      "ma120": 14.8644,
       "ma_order": "혼조",
-      "pct_vs_ma20": 1.89,
-      "pct_vs_ma120": -3.46,
-      "rsi14": 57.96,
-      "stoch_k14": 63.43,
-      "volume": 41082600.0,
-      "volume_avg20": 25424265.0,
-      "volume_ratio20": 1.62,
+      "pct_vs_ma20": 2.56,
+      "pct_vs_ma120": -0.97,
+      "rsi14": 59.67,
+      "stoch_k14": 81.43,
+      "volume": 39102600.0,
+      "volume_avg20": 28940600.0,
+      "volume_ratio20": 1.35,
       "high52": 19.11,
       "low52": 11.95,
-      "pct_from_high52": -24.49,
-      "pct_from_low52": 20.75,
-      "ret_1m_pct": 11.26,
-      "ret_3m_pct": 9.73,
-      "ret_6m_pct": -12.97,
-      "bars": 500,
+      "pct_from_high52": -22.97,
+      "pct_from_low52": 23.18,
+      "ret_1m_pct": 7.37,
+      "ret_3m_pct": 13.76,
+      "ret_6m_pct": -11.49,
+      "bars": 501,
       "score": {
         "met": 3,
         "total": 5,
@@ -806,7 +806,9 @@
         ]
       },
       "heat": {
-        "over": [],
+        "over": [
+          "스토캐스틱 %K(14)"
+        ],
         "under": [],
         "total": 3,
         "unknown": 0
@@ -816,41 +818,41 @@
       "name": "인튜이티브 서지컬",
       "market": "us",
       "symbol": "ISRG",
-      "as_of": "2026-12-11",
-      "close": 402.67,
-      "chg_1d_pct": 1.78,
-      "ma5": 410.688,
-      "ma20": 420.352,
-      "ma60": 425.3748,
-      "ma120": 402.7388,
+      "as_of": "2026-12-18",
+      "close": 417.49,
+      "chg_1d_pct": 1.77,
+      "ma5": 409.404,
+      "ma20": 415.7,
+      "ma60": 426.2437,
+      "ma120": 403.0484,
       "ma_order": "혼조",
-      "pct_vs_ma20": -4.21,
-      "pct_vs_ma120": -0.02,
-      "rsi14": 40.47,
-      "stoch_k14": 19.71,
-      "volume": 3021100.0,
-      "volume_avg20": 2074825.0,
-      "volume_ratio20": 1.46,
+      "pct_vs_ma20": 0.43,
+      "pct_vs_ma120": 3.58,
+      "rsi14": 49.5,
+      "stoch_k14": 62.81,
+      "volume": 6419500.0,
+      "volume_avg20": 2165970.0,
+      "volume_ratio20": 2.96,
       "high52": 592.85,
       "low52": 332.02,
-      "pct_from_high52": -32.08,
-      "pct_from_low52": 21.28,
-      "ret_1m_pct": -10.42,
-      "ret_3m_pct": 6.54,
-      "ret_6m_pct": -2.04,
+      "pct_from_high52": -29.58,
+      "pct_from_low52": 25.74,
+      "ret_1m_pct": -0.82,
+      "ret_3m_pct": 3.94,
+      "ret_6m_pct": 3.61,
       "bars": 501,
       "score": {
-        "met": 2,
+        "met": 4,
         "total": 5,
         "unknown": 0,
         "items": [
           {
             "label": "종가 > 20일선",
-            "ok": false
+            "ok": true
           },
           {
             "label": "종가 > 120일선",
-            "ok": false
+            "ok": true
           },
           {
             "label": "이동평균 정배열",
@@ -868,9 +870,7 @@
       },
       "heat": {
         "over": [],
-        "under": [
-          "스토캐스틱 %K(14)"
-        ],
+        "under": [],
         "total": 3,
         "unknown": 0
       }
@@ -879,28 +879,28 @@
       "name": "이마트",
       "market": "kospi",
       "symbol": "139480.KS",
-      "as_of": "2026-12-11",
-      "close": 73300.0,
-      "chg_1d_pct": -2.14,
-      "ma5": 73400.0,
-      "ma20": 66460.0,
-      "ma60": 69650.0,
-      "ma120": 74160.8333,
+      "as_of": "2026-12-18",
+      "close": 68600.0,
+      "chg_1d_pct": -0.29,
+      "ma5": 70200.0,
+      "ma20": 68015.0,
+      "ma60": 69373.3333,
+      "ma120": 73658.3333,
       "ma_order": "혼조",
-      "pct_vs_ma20": 10.29,
-      "pct_vs_ma120": -1.16,
-      "rsi14": 62.4,
-      "stoch_k14": 74.19,
-      "volume": 98577.0,
-      "volume_avg20": 130590.0,
-      "volume_ratio20": 0.75,
+      "pct_vs_ma20": 0.86,
+      "pct_vs_ma120": -6.87,
+      "rsi14": 48.92,
+      "stoch_k14": 37.86,
+      "volume": 74224.0,
+      "volume_avg20": 123425.0,
+      "volume_ratio20": 0.6,
       "high52": 127600.0,
       "low52": 61800.0,
-      "pct_from_high52": -42.55,
-      "pct_from_low52": 18.61,
-      "ret_1m_pct": 16.91,
-      "ret_3m_pct": -2.27,
-      "ret_6m_pct": -16.23,
+      "pct_from_high52": -46.24,
+      "pct_from_low52": 11.0,
+      "ret_1m_pct": 6.03,
+      "ret_3m_pct": -6.41,
+      "ret_6m_pct": -22.83,
       "bars": 486,
       "score": {
         "met": 2,
@@ -930,9 +930,7 @@
         ]
       },
       "heat": {
-        "over": [
-          "20일선 이격도"
-        ],
+        "over": [],
         "under": [],
         "total": 3,
         "unknown": 0
@@ -942,31 +940,31 @@
       "name": "비에이치",
       "market": "kospi",
       "symbol": "090460.KS",
-      "as_of": "2026-12-11",
-      "close": 16080.0,
-      "chg_1d_pct": -1.47,
-      "ma5": 16084.0,
-      "ma20": 15892.5,
-      "ma60": 17378.0,
-      "ma120": 17853.3333,
+      "as_of": "2026-12-18",
+      "close": 16330.0,
+      "chg_1d_pct": -0.97,
+      "ma5": 16210.0,
+      "ma20": 16137.0,
+      "ma60": 17096.0,
+      "ma120": 17552.9167,
       "ma_order": "혼조",
-      "pct_vs_ma20": 1.18,
-      "pct_vs_ma120": -9.93,
-      "rsi14": 49.08,
-      "stoch_k14": 41.2,
-      "volume": 312632.0,
-      "volume_avg20": 256198.0,
-      "volume_ratio20": 1.22,
+      "pct_vs_ma20": 1.2,
+      "pct_vs_ma120": -6.97,
+      "rsi14": 50.88,
+      "stoch_k14": 42.99,
+      "volume": 172943.0,
+      "volume_avg20": 254273.0,
+      "volume_ratio20": 0.68,
       "high52": 40200.0,
       "low52": 13100.0,
-      "pct_from_high52": -60.0,
-      "pct_from_low52": 22.75,
-      "ret_1m_pct": -3.19,
-      "ret_3m_pct": -19.36,
-      "ret_6m_pct": -36.82,
+      "pct_from_high52": -59.38,
+      "pct_from_low52": 24.66,
+      "ret_1m_pct": 3.42,
+      "ret_3m_pct": -12.81,
+      "ret_6m_pct": -43.4,
       "bars": 486,
       "score": {
-        "met": 3,
+        "met": 2,
         "total": 5,
         "unknown": 0,
         "items": [
@@ -988,7 +986,7 @@
           },
           {
             "label": "거래량 ≥ 20일 평균",
-            "ok": true
+            "ok": false
           }
         ]
       },
@@ -1003,28 +1001,28 @@
       "name": "삼성전기",
       "market": "kospi",
       "symbol": "009150.KS",
-      "as_of": "2026-12-11",
-      "close": 895000.0,
-      "chg_1d_pct": -8.21,
-      "ma5": 948800.0,
-      "ma20": 881200.0,
-      "ma60": 1133900.0,
-      "ma120": 1310000.0,
+      "as_of": "2026-12-18",
+      "close": 977000.0,
+      "chg_1d_pct": 0.1,
+      "ma5": 944400.0,
+      "ma20": 916900.0,
+      "ma60": 1098516.6667,
+      "ma120": 1262275.0,
       "ma_order": "혼조",
-      "pct_vs_ma20": 1.57,
-      "pct_vs_ma120": -31.68,
-      "rsi14": 45.41,
-      "stoch_k14": 42.11,
-      "volume": 548283.0,
-      "volume_avg20": 931764.0,
-      "volume_ratio20": 0.59,
+      "pct_vs_ma20": 6.55,
+      "pct_vs_ma120": -22.6,
+      "rsi14": 52.31,
+      "stoch_k14": 46.19,
+      "volume": 617711.0,
+      "volume_avg20": 830414.0,
+      "volume_ratio20": 0.74,
       "high52": 2270000.0,
       "low52": 251500.0,
-      "pct_from_high52": -60.57,
-      "pct_from_low52": 255.86,
-      "ret_1m_pct": 1.02,
-      "ret_3m_pct": -36.25,
-      "ret_6m_pct": -50.42,
+      "pct_from_high52": -56.96,
+      "pct_from_low52": 288.47,
+      "ret_1m_pct": 10.4,
+      "ret_3m_pct": -29.25,
+      "ret_6m_pct": -51.92,
       "bars": 486,
       "score": {
         "met": 2,
@@ -1064,28 +1062,28 @@
       "name": "신세계",
       "market": "kospi",
       "symbol": "004170.KS",
-      "as_of": "2026-12-11",
-      "close": 249500.0,
-      "chg_1d_pct": -4.04,
-      "ma5": 262600.0,
-      "ma20": 267175.0,
-      "ma60": 283866.6667,
-      "ma120": 397850.0,
+      "as_of": "2026-12-18",
+      "close": 253000.0,
+      "chg_1d_pct": 0.4,
+      "ma5": 249200.0,
+      "ma20": 261100.0,
+      "ma60": 274575.0,
+      "ma120": 378825.0,
       "ma_order": "역배열(5<20<60<120)",
-      "pct_vs_ma20": -6.62,
-      "pct_vs_ma120": -37.29,
-      "rsi14": 41.92,
-      "stoch_k14": 6.02,
-      "volume": 73672.0,
-      "volume_avg20": 74630.0,
-      "volume_ratio20": 0.99,
+      "pct_vs_ma20": -3.1,
+      "pct_vs_ma120": -33.21,
+      "rsi14": 45.87,
+      "stoch_k14": 33.64,
+      "volume": 58648.0,
+      "volume_avg20": 76246.0,
+      "volume_ratio20": 0.77,
       "high52": 776000.0,
       "low52": 231000.0,
-      "pct_from_high52": -67.85,
-      "pct_from_low52": 8.01,
-      "ret_1m_pct": 3.1,
-      "ret_3m_pct": -36.27,
-      "ret_6m_pct": -63.58,
+      "pct_from_high52": -67.4,
+      "pct_from_low52": 9.52,
+      "ret_1m_pct": -14.38,
+      "ret_3m_pct": -30.11,
+      "ret_6m_pct": -66.4,
       "bars": 486,
       "score": {
         "met": 1,
@@ -1116,9 +1114,7 @@
       },
       "heat": {
         "over": [],
-        "under": [
-          "스토캐스틱 %K(14)"
-        ],
+        "under": [],
         "total": 3,
         "unknown": 0
       }
@@ -1127,335 +1123,28 @@
       "name": "돌비 래버러토리스",
       "market": "us",
       "symbol": "DLB",
-      "as_of": "2026-12-14",
-      "close": 53.96,
-      "chg_1d_pct": -1.84,
-      "ma5": 55.07,
-      "ma20": 56.33,
-      "ma60": 59.4455,
-      "ma120": 58.3188,
+      "as_of": "2026-12-18",
+      "close": 50.88,
+      "chg_1d_pct": -1.83,
+      "ma5": 52.172,
+      "ma20": 55.099,
+      "ma60": 59.0385,
+      "ma120": 58.2877,
       "ma_order": "혼조",
-      "pct_vs_ma20": -4.21,
-      "pct_vs_ma120": -7.47,
-      "rsi14": 30.47,
-      "stoch_k14": 0.84,
-      "volume": 1051000.0,
-      "volume_avg20": 1408595.0,
-      "volume_ratio20": 0.75,
+      "pct_vs_ma20": -7.66,
+      "pct_vs_ma120": -12.71,
+      "rsi14": 22.14,
+      "stoch_k14": 1.01,
+      "volume": 2336100.0,
+      "volume_avg20": 1154905.0,
+      "volume_ratio20": 2.02,
       "high52": 69.09,
       "low52": 48.51,
-      "pct_from_high52": -21.9,
-      "pct_from_low52": 11.23,
-      "ret_1m_pct": -16.46,
-      "ret_3m_pct": -10.6,
-      "ret_6m_pct": 0.97,
-      "bars": 500,
-      "score": {
-        "met": 1,
-        "total": 5,
-        "unknown": 0,
-        "items": [
-          {
-            "label": "종가 > 20일선",
-            "ok": false
-          },
-          {
-            "label": "종가 > 120일선",
-            "ok": false
-          },
-          {
-            "label": "이동평균 정배열",
-            "ok": false
-          },
-          {
-            "label": "RSI(14) 30~70",
-            "ok": true
-          },
-          {
-            "label": "거래량 ≥ 20일 평균",
-            "ok": false
-          }
-        ]
-      },
-      "heat": {
-        "over": [],
-        "under": [
-          "스토캐스틱 %K(14)"
-        ],
-        "total": 3,
-        "unknown": 0
-      }
-    },
-    "005290": {
-      "name": "동진쎄미켐",
-      "market": "kosdaq",
-      "symbol": "005290.KQ",
-      "as_of": "2026-12-11",
-      "close": 33000.0,
-      "chg_1d_pct": -8.08,
-      "ma5": 35450.0,
-      "ma20": 34597.5,
-      "ma60": 39540.8333,
-      "ma120": 42087.5,
-      "ma_order": "혼조",
-      "pct_vs_ma20": -4.62,
-      "pct_vs_ma120": -21.59,
-      "rsi14": 42.8,
-      "stoch_k14": 24.18,
-      "volume": 350732.0,
-      "volume_avg20": 291745.0,
-      "volume_ratio20": 1.2,
-      "high52": 66000.0,
-      "low52": 31300.0,
-      "pct_from_high52": -50.0,
-      "pct_from_low52": 5.43,
-      "ret_1m_pct": -9.34,
-      "ret_3m_pct": -21.43,
-      "ret_6m_pct": -36.78,
-      "bars": 486,
-      "score": {
-        "met": 2,
-        "total": 5,
-        "unknown": 0,
-        "items": [
-          {
-            "label": "종가 > 20일선",
-            "ok": false
-          },
-          {
-            "label": "종가 > 120일선",
-            "ok": false
-          },
-          {
-            "label": "이동평균 정배열",
-            "ok": false
-          },
-          {
-            "label": "RSI(14) 30~70",
-            "ok": true
-          },
-          {
-            "label": "거래량 ≥ 20일 평균",
-            "ok": true
-          }
-        ]
-      },
-      "heat": {
-        "over": [],
-        "under": [],
-        "total": 3,
-        "unknown": 0
-      }
-    },
-    "028260": {
-      "name": "삼성물산",
-      "market": "kospi",
-      "symbol": "028260.KS",
-      "as_of": "2026-12-11",
-      "close": 296500.0,
-      "chg_1d_pct": -4.66,
-      "ma5": 304000.0,
-      "ma20": 278225.0,
-      "ma60": 302216.6667,
-      "ma120": 341583.3333,
-      "ma_order": "혼조",
-      "pct_vs_ma20": 6.57,
-      "pct_vs_ma120": -13.2,
-      "rsi14": 52.77,
-      "stoch_k14": 74.68,
-      "volume": 252121.0,
-      "volume_avg20": 284795.0,
-      "volume_ratio20": 0.89,
-      "high52": 535000.0,
-      "low52": 224500.0,
-      "pct_from_high52": -44.58,
-      "pct_from_low52": 32.07,
-      "ret_1m_pct": 4.22,
-      "ret_3m_pct": -21.14,
-      "ret_6m_pct": -27.24,
-      "bars": 486,
-      "score": {
-        "met": 2,
-        "total": 5,
-        "unknown": 0,
-        "items": [
-          {
-            "label": "종가 > 20일선",
-            "ok": true
-          },
-          {
-            "label": "종가 > 120일선",
-            "ok": false
-          },
-          {
-            "label": "이동평균 정배열",
-            "ok": false
-          },
-          {
-            "label": "RSI(14) 30~70",
-            "ok": true
-          },
-          {
-            "label": "거래량 ≥ 20일 평균",
-            "ok": false
-          }
-        ]
-      },
-      "heat": {
-        "over": [],
-        "under": [],
-        "total": 3,
-        "unknown": 0
-      }
-    },
-    "353200": {
-      "name": "대덕전자",
-      "market": "kosdaq",
-      "symbol": "353200.KQ",
-      "as_of": "2026-12-11",
-      "close": 84600.0,
-      "chg_1d_pct": -6.0,
-      "ma5": 85880.0,
-      "ma20": 80880.0,
-      "ma60": 106590.0,
-      "ma120": 110668.3333,
-      "ma_order": "혼조",
-      "pct_vs_ma20": 4.6,
-      "pct_vs_ma120": -23.56,
-      "rsi14": 47.06,
-      "stoch_k14": 62.81,
-      "volume": 1463644.0,
-      "volume_avg20": 1286160.0,
-      "volume_ratio20": 1.14,
-      "high52": 190900.0,
-      "low52": 42000.0,
-      "pct_from_high52": -55.68,
-      "pct_from_low52": 101.43,
-      "ret_1m_pct": -9.42,
-      "ret_3m_pct": -20.26,
-      "ret_6m_pct": -42.99,
-      "bars": 486,
-      "score": {
-        "met": 3,
-        "total": 5,
-        "unknown": 0,
-        "items": [
-          {
-            "label": "종가 > 20일선",
-            "ok": true
-          },
-          {
-            "label": "종가 > 120일선",
-            "ok": false
-          },
-          {
-            "label": "이동평균 정배열",
-            "ok": false
-          },
-          {
-            "label": "RSI(14) 30~70",
-            "ok": true
-          },
-          {
-            "label": "거래량 ≥ 20일 평균",
-            "ok": true
-          }
-        ]
-      },
-      "heat": {
-        "over": [],
-        "under": [],
-        "total": 3,
-        "unknown": 0
-      }
-    },
-    "MRK": {
-      "name": "머크",
-      "market": "us",
-      "symbol": "MRK",
-      "as_of": "2026-12-14",
-      "close": 138.99,
-      "chg_1d_pct": -0.13,
-      "ma5": 140.68,
-      "ma20": 140.5265,
-      "ma60": 144.2442,
-      "ma120": 140.1815,
-      "ma_order": "혼조",
-      "pct_vs_ma20": -1.09,
-      "pct_vs_ma120": -0.85,
-      "rsi14": 42.98,
-      "stoch_k14": 36.83,
-      "volume": 10725800.0,
-      "volume_avg20": 11213925.0,
-      "volume_ratio20": 0.96,
-      "high52": 156.45,
-      "low52": 98.27,
-      "pct_from_high52": -11.16,
-      "pct_from_low52": 41.44,
-      "ret_1m_pct": -5.42,
-      "ret_3m_pct": -3.34,
-      "ret_6m_pct": 20.97,
-      "bars": 500,
-      "score": {
-        "met": 1,
-        "total": 5,
-        "unknown": 0,
-        "items": [
-          {
-            "label": "종가 > 20일선",
-            "ok": false
-          },
-          {
-            "label": "종가 > 120일선",
-            "ok": false
-          },
-          {
-            "label": "이동평균 정배열",
-            "ok": false
-          },
-          {
-            "label": "RSI(14) 30~70",
-            "ok": true
-          },
-          {
-            "label": "거래량 ≥ 20일 평균",
-            "ok": false
-          }
-        ]
-      },
-      "heat": {
-        "over": [],
-        "under": [],
-        "total": 3,
-        "unknown": 0
-      }
-    },
-    "BAC": {
-      "name": "뱅크오브아메리카",
-      "market": "us",
-      "symbol": "BAC",
-      "as_of": "2026-12-11",
-      "close": 45.33,
-      "chg_1d_pct": 0.02,
-      "ma5": 46.034,
-      "ma20": 47.9835,
-      "ma60": 51.0688,
-      "ma120": 56.2202,
-      "ma_order": "역배열(5<20<60<120)",
-      "pct_vs_ma20": -5.53,
-      "pct_vs_ma120": -19.37,
-      "rsi14": 25.86,
-      "stoch_k14": 6.94,
-      "volume": 52624300.0,
-      "volume_avg20": 38393180.0,
-      "volume_ratio20": 1.37,
-      "high52": 64.81,
-      "low52": 45.32,
-      "pct_from_high52": -30.06,
-      "pct_from_low52": 0.02,
-      "ret_1m_pct": -10.54,
-      "ret_3m_pct": -23.78,
-      "ret_6m_pct": -19.08,
+      "pct_from_high52": -26.36,
+      "pct_from_low52": 4.89,
+      "ret_1m_pct": -10.38,
+      "ret_3m_pct": -11.25,
+      "ret_6m_pct": -2.94,
       "bars": 501,
       "score": {
         "met": 1,
@@ -1494,32 +1183,215 @@
         "unknown": 0
       }
     },
-    "GOOGL": {
-      "name": "알파벳 A",
-      "market": "us",
-      "symbol": "GOOGL",
-      "as_of": "2026-12-11",
-      "close": 268.85,
-      "chg_1d_pct": -1.15,
-      "ma5": 279.134,
-      "ma20": 282.4415,
-      "ma60": 311.6535,
-      "ma120": 329.5113,
+    "005290": {
+      "name": "동진쎄미켐",
+      "market": "kosdaq",
+      "symbol": "005290.KQ",
+      "as_of": "2026-12-18",
+      "close": 35350.0,
+      "chg_1d_pct": -0.14,
+      "ma5": 34740.0,
+      "ma20": 34795.0,
+      "ma60": 39019.1667,
+      "ma120": 41075.8333,
       "ma_order": "역배열(5<20<60<120)",
-      "pct_vs_ma20": -4.81,
-      "pct_vs_ma120": -18.41,
-      "rsi14": 37.06,
-      "stoch_k14": 17.12,
-      "volume": 44794600.0,
-      "volume_avg20": 37018265.0,
-      "volume_ratio20": 1.21,
-      "high52": 402.62,
-      "low52": 265.29,
-      "pct_from_high52": -33.22,
-      "pct_from_low52": 1.34,
-      "ret_1m_pct": -8.38,
-      "ret_3m_pct": -23.05,
-      "ret_6m_pct": -25.25,
+      "pct_vs_ma20": 1.6,
+      "pct_vs_ma120": -13.94,
+      "rsi14": 49.4,
+      "stoch_k14": 42.5,
+      "volume": 187279.0,
+      "volume_avg20": 273688.0,
+      "volume_ratio20": 0.68,
+      "high52": 66000.0,
+      "low52": 31300.0,
+      "pct_from_high52": -46.44,
+      "pct_from_low52": 12.94,
+      "ret_1m_pct": -1.94,
+      "ret_3m_pct": -13.04,
+      "ret_6m_pct": -45.19,
+      "bars": 486,
+      "score": {
+        "met": 2,
+        "total": 5,
+        "unknown": 0,
+        "items": [
+          {
+            "label": "종가 > 20일선",
+            "ok": true
+          },
+          {
+            "label": "종가 > 120일선",
+            "ok": false
+          },
+          {
+            "label": "이동평균 정배열",
+            "ok": false
+          },
+          {
+            "label": "RSI(14) 30~70",
+            "ok": true
+          },
+          {
+            "label": "거래량 ≥ 20일 평균",
+            "ok": false
+          }
+        ]
+      },
+      "heat": {
+        "over": [],
+        "under": [],
+        "total": 3,
+        "unknown": 0
+      }
+    },
+    "028260": {
+      "name": "삼성물산",
+      "market": "kospi",
+      "symbol": "028260.KS",
+      "as_of": "2026-12-18",
+      "close": 295500.0,
+      "chg_1d_pct": 0.85,
+      "ma5": 289500.0,
+      "ma20": 283425.0,
+      "ma60": 296766.6667,
+      "ma120": 333087.5,
+      "ma_order": "혼조",
+      "pct_vs_ma20": 4.26,
+      "pct_vs_ma120": -11.28,
+      "rsi14": 52.69,
+      "stoch_k14": 54.44,
+      "volume": 298814.0,
+      "volume_avg20": 283329.0,
+      "volume_ratio20": 1.05,
+      "high52": 535000.0,
+      "low52": 239500.0,
+      "pct_from_high52": -44.77,
+      "pct_from_low52": 23.38,
+      "ret_1m_pct": 8.44,
+      "ret_3m_pct": -16.41,
+      "ret_6m_pct": -39.69,
+      "bars": 486,
+      "score": {
+        "met": 3,
+        "total": 5,
+        "unknown": 0,
+        "items": [
+          {
+            "label": "종가 > 20일선",
+            "ok": true
+          },
+          {
+            "label": "종가 > 120일선",
+            "ok": false
+          },
+          {
+            "label": "이동평균 정배열",
+            "ok": false
+          },
+          {
+            "label": "RSI(14) 30~70",
+            "ok": true
+          },
+          {
+            "label": "거래량 ≥ 20일 평균",
+            "ok": true
+          }
+        ]
+      },
+      "heat": {
+        "over": [],
+        "under": [],
+        "total": 3,
+        "unknown": 0
+      }
+    },
+    "353200": {
+      "name": "대덕전자",
+      "market": "kosdaq",
+      "symbol": "353200.KQ",
+      "as_of": "2026-12-18",
+      "close": 84900.0,
+      "chg_1d_pct": -0.82,
+      "ma5": 83300.0,
+      "ma20": 81545.0,
+      "ma60": 105128.3333,
+      "ma120": 108109.1667,
+      "ma_order": "혼조",
+      "pct_vs_ma20": 4.11,
+      "pct_vs_ma120": -21.47,
+      "rsi14": 48.16,
+      "stoch_k14": 41.48,
+      "volume": 742067.0,
+      "volume_avg20": 1223220.0,
+      "volume_ratio20": 0.61,
+      "high52": 190900.0,
+      "low52": 42000.0,
+      "pct_from_high52": -55.53,
+      "pct_from_low52": 102.14,
+      "ret_1m_pct": 0.12,
+      "ret_3m_pct": -16.52,
+      "ret_6m_pct": -51.26,
+      "bars": 486,
+      "score": {
+        "met": 2,
+        "total": 5,
+        "unknown": 0,
+        "items": [
+          {
+            "label": "종가 > 20일선",
+            "ok": true
+          },
+          {
+            "label": "종가 > 120일선",
+            "ok": false
+          },
+          {
+            "label": "이동평균 정배열",
+            "ok": false
+          },
+          {
+            "label": "RSI(14) 30~70",
+            "ok": true
+          },
+          {
+            "label": "거래량 ≥ 20일 평균",
+            "ok": false
+          }
+        ]
+      },
+      "heat": {
+        "over": [],
+        "under": [],
+        "total": 3,
+        "unknown": 0
+      }
+    },
+    "MRK": {
+      "name": "머크",
+      "market": "us",
+      "symbol": "MRK",
+      "as_of": "2026-12-18",
+      "close": 136.02,
+      "chg_1d_pct": -1.36,
+      "ma5": 136.622,
+      "ma20": 139.8115,
+      "ma60": 143.3717,
+      "ma120": 140.4493,
+      "ma_order": "혼조",
+      "pct_vs_ma20": -2.71,
+      "pct_vs_ma120": -3.15,
+      "rsi14": 40.9,
+      "stoch_k14": 16.11,
+      "volume": 20798000.0,
+      "volume_avg20": 12349345.0,
+      "volume_ratio20": 1.68,
+      "high52": 156.45,
+      "low52": 100.69,
+      "pct_from_high52": -13.06,
+      "pct_from_low52": 35.09,
+      "ret_1m_pct": -1.28,
+      "ret_3m_pct": -9.02,
+      "ret_6m_pct": 17.79,
       "bars": 501,
       "score": {
         "met": 2,
@@ -1553,6 +1425,128 @@
         "under": [
           "스토캐스틱 %K(14)"
         ],
+        "total": 3,
+        "unknown": 0
+      }
+    },
+    "BAC": {
+      "name": "뱅크오브아메리카",
+      "market": "us",
+      "symbol": "BAC",
+      "as_of": "2026-12-18",
+      "close": 46.56,
+      "chg_1d_pct": 0.98,
+      "ma5": 45.184,
+      "ma20": 46.8785,
+      "ma60": 50.1022,
+      "ma120": 55.6973,
+      "ma_order": "역배열(5<20<60<120)",
+      "pct_vs_ma20": -0.68,
+      "pct_vs_ma120": -16.41,
+      "rsi14": 43.92,
+      "stoch_k14": 51.9,
+      "volume": 86562400.0,
+      "volume_avg20": 45485875.0,
+      "volume_ratio20": 1.9,
+      "high52": 64.81,
+      "low52": 44.21,
+      "pct_from_high52": -28.16,
+      "pct_from_low52": 5.32,
+      "ret_1m_pct": -4.8,
+      "ret_3m_pct": -19.67,
+      "ret_6m_pct": -18.84,
+      "bars": 501,
+      "score": {
+        "met": 2,
+        "total": 5,
+        "unknown": 0,
+        "items": [
+          {
+            "label": "종가 > 20일선",
+            "ok": false
+          },
+          {
+            "label": "종가 > 120일선",
+            "ok": false
+          },
+          {
+            "label": "이동평균 정배열",
+            "ok": false
+          },
+          {
+            "label": "RSI(14) 30~70",
+            "ok": true
+          },
+          {
+            "label": "거래량 ≥ 20일 평균",
+            "ok": true
+          }
+        ]
+      },
+      "heat": {
+        "over": [],
+        "under": [],
+        "total": 3,
+        "unknown": 0
+      }
+    },
+    "GOOGL": {
+      "name": "알파벳 A",
+      "market": "us",
+      "symbol": "GOOGL",
+      "as_of": "2026-12-18",
+      "close": 282.49,
+      "chg_1d_pct": 0.92,
+      "ma5": 271.514,
+      "ma20": 279.5805,
+      "ma60": 305.3487,
+      "ma120": 326.346,
+      "ma_order": "역배열(5<20<60<120)",
+      "pct_vs_ma20": 1.04,
+      "pct_vs_ma120": -13.44,
+      "rsi14": 49.41,
+      "stoch_k14": 55.04,
+      "volume": 59295200.0,
+      "volume_avg20": 37949285.0,
+      "volume_ratio20": 1.56,
+      "high52": 402.62,
+      "low52": 262.57,
+      "pct_from_high52": -29.84,
+      "pct_from_low52": 7.59,
+      "ret_1m_pct": 0.02,
+      "ret_3m_pct": -20.42,
+      "ret_6m_pct": -19.21,
+      "bars": 501,
+      "score": {
+        "met": 3,
+        "total": 5,
+        "unknown": 0,
+        "items": [
+          {
+            "label": "종가 > 20일선",
+            "ok": true
+          },
+          {
+            "label": "종가 > 120일선",
+            "ok": false
+          },
+          {
+            "label": "이동평균 정배열",
+            "ok": false
+          },
+          {
+            "label": "RSI(14) 30~70",
+            "ok": true
+          },
+          {
+            "label": "거래량 ≥ 20일 평균",
+            "ok": true
+          }
+        ]
+      },
+      "heat": {
+        "over": [],
+        "under": [],
         "total": 3,
         "unknown": 0
       }
@@ -1561,31 +1555,31 @@
       "name": "월마트",
       "market": "us",
       "symbol": "WMT",
-      "as_of": "2026-12-11",
-      "close": 124.17,
-      "chg_1d_pct": -0.36,
-      "ma5": 125.408,
-      "ma20": 127.8095,
-      "ma60": 119.8603,
-      "ma120": 115.223,
+      "as_of": "2026-12-18",
+      "close": 121.78,
+      "chg_1d_pct": 1.38,
+      "ma5": 120.858,
+      "ma20": 126.153,
+      "ma60": 120.8917,
+      "ma120": 115.4393,
       "ma_order": "혼조",
-      "pct_vs_ma20": -2.85,
-      "pct_vs_ma120": 7.76,
-      "rsi14": 44.81,
-      "stoch_k14": 6.91,
-      "volume": 19391800.0,
-      "volume_avg20": 23550040.0,
-      "volume_ratio20": 0.82,
+      "pct_vs_ma20": -3.47,
+      "pct_vs_ma120": 5.49,
+      "rsi14": 42.44,
+      "stoch_k14": 31.0,
+      "volume": 66788900.0,
+      "volume_avg20": 23867255.0,
+      "volume_ratio20": 2.8,
       "high52": 134.2,
       "low52": 102.63,
-      "pct_from_high52": -7.47,
-      "pct_from_low52": 20.99,
-      "ret_1m_pct": -1.19,
-      "ret_3m_pct": 13.83,
-      "ret_6m_pct": 2.59,
+      "pct_from_high52": -9.25,
+      "pct_from_low52": 18.66,
+      "ret_1m_pct": -4.38,
+      "ret_3m_pct": 13.35,
+      "ret_6m_pct": 3.93,
       "bars": 501,
       "score": {
-        "met": 2,
+        "met": 3,
         "total": 5,
         "unknown": 0,
         "items": [
@@ -1607,15 +1601,13 @@
           },
           {
             "label": "거래량 ≥ 20일 평균",
-            "ok": false
+            "ok": true
           }
         ]
       },
       "heat": {
         "over": [],
-        "under": [
-          "스토캐스틱 %K(14)"
-        ],
+        "under": [],
         "total": 3,
         "unknown": 0
       }
@@ -1624,37 +1616,37 @@
       "name": "모건스탠리",
       "market": "us",
       "symbol": "MS",
-      "as_of": "2026-12-14",
-      "close": 160.43,
-      "chg_1d_pct": -1.07,
-      "ma5": 164.38,
-      "ma20": 171.265,
-      "ma60": 182.7262,
-      "ma120": 198.6992,
+      "as_of": "2026-12-18",
+      "close": 168.21,
+      "chg_1d_pct": 0.24,
+      "ma5": 163.208,
+      "ma20": 167.783,
+      "ma60": 180.3028,
+      "ma120": 197.0473,
       "ma_order": "역배열(5<20<60<120)",
-      "pct_vs_ma20": -6.33,
-      "pct_vs_ma120": -19.26,
-      "rsi14": 31.37,
-      "stoch_k14": 3.94,
-      "volume": 6357000.0,
-      "volume_avg20": 6626175.0,
-      "volume_ratio20": 0.96,
+      "pct_vs_ma20": 0.25,
+      "pct_vs_ma120": -14.63,
+      "rsi14": 45.92,
+      "stoch_k14": 52.36,
+      "volume": 13043000.0,
+      "volume_avg20": 7073045.0,
+      "volume_ratio20": 1.84,
       "high52": 228.55,
       "low52": 154.37,
-      "pct_from_high52": -29.81,
-      "pct_from_low52": 3.93,
-      "ret_1m_pct": -15.19,
-      "ret_3m_pct": -22.23,
-      "ret_6m_pct": -26.4,
-      "bars": 500,
+      "pct_from_high52": -26.4,
+      "pct_from_low52": 8.97,
+      "ret_1m_pct": -7.15,
+      "ret_3m_pct": -18.39,
+      "ret_6m_pct": -25.93,
+      "bars": 501,
       "score": {
-        "met": 1,
+        "met": 3,
         "total": 5,
         "unknown": 0,
         "items": [
           {
             "label": "종가 > 20일선",
-            "ok": false
+            "ok": true
           },
           {
             "label": "종가 > 120일선",
@@ -1670,15 +1662,13 @@
           },
           {
             "label": "거래량 ≥ 20일 평균",
-            "ok": false
+            "ok": true
           }
         ]
       },
       "heat": {
         "over": [],
-        "under": [
-          "스토캐스틱 %K(14)"
-        ],
+        "under": [],
         "total": 3,
         "unknown": 0
       }
@@ -1687,28 +1677,28 @@
       "name": "에스티팜",
       "market": "kosdaq",
       "symbol": "237690.KQ",
-      "as_of": "2026-12-11",
-      "close": 81400.0,
-      "chg_1d_pct": -1.57,
-      "ma5": 82240.0,
-      "ma20": 78615.0,
-      "ma60": 83015.0,
-      "ma120": 96329.1667,
+      "as_of": "2026-12-18",
+      "close": 83900.0,
+      "chg_1d_pct": 1.7,
+      "ma5": 83900.0,
+      "ma20": 81625.0,
+      "ma60": 82415.0,
+      "ma120": 94827.5,
       "ma_order": "혼조",
-      "pct_vs_ma20": 3.54,
-      "pct_vs_ma120": -15.5,
-      "rsi14": 52.15,
-      "stoch_k14": 56.02,
-      "volume": 52351.0,
-      "volume_avg20": 98035.0,
-      "volume_ratio20": 0.53,
+      "pct_vs_ma20": 2.79,
+      "pct_vs_ma120": -11.52,
+      "rsi14": 55.0,
+      "stoch_k14": 52.8,
+      "volume": 85853.0,
+      "volume_avg20": 95501.0,
+      "volume_ratio20": 0.9,
       "high52": 168700.0,
       "low52": 70200.0,
-      "pct_from_high52": -51.75,
-      "pct_from_low52": 15.95,
-      "ret_1m_pct": 11.66,
-      "ret_3m_pct": -10.55,
-      "ret_6m_pct": -30.9,
+      "pct_from_high52": -50.27,
+      "pct_from_low52": 19.52,
+      "ret_1m_pct": 11.42,
+      "ret_3m_pct": -7.19,
+      "ret_6m_pct": -36.92,
       "bars": 486,
       "score": {
         "met": 2,
@@ -1748,29 +1738,29 @@
       "name": "코카콜라",
       "market": "us",
       "symbol": "KO",
-      "as_of": "2026-12-14",
-      "close": 93.43,
-      "chg_1d_pct": -0.8,
-      "ma5": 95.184,
-      "ma20": 96.263,
-      "ma60": 93.0653,
-      "ma120": 89.6825,
+      "as_of": "2026-12-18",
+      "close": 93.38,
+      "chg_1d_pct": 0.64,
+      "ma5": 93.214,
+      "ma20": 95.2725,
+      "ma60": 93.4107,
+      "ma120": 90.0631,
       "ma_order": "혼조",
-      "pct_vs_ma20": -2.94,
-      "pct_vs_ma120": 4.18,
-      "rsi14": 41.38,
-      "stoch_k14": 9.17,
-      "volume": 20342800.0,
-      "volume_avg20": 20326765.0,
-      "volume_ratio20": 1.0,
+      "pct_vs_ma20": -1.99,
+      "pct_vs_ma120": 3.68,
+      "rsi14": 42.46,
+      "stoch_k14": 30.73,
+      "volume": 40570500.0,
+      "volume_avg20": 20353115.0,
+      "volume_ratio20": 1.99,
       "high52": 99.48,
       "low52": 67.54,
-      "pct_from_high52": -6.08,
-      "pct_from_low52": 38.33,
-      "ret_1m_pct": -4.12,
-      "ret_3m_pct": 5.32,
-      "ret_6m_pct": 15.47,
-      "bars": 500,
+      "pct_from_high52": -6.13,
+      "pct_from_low52": 38.26,
+      "ret_1m_pct": -4.8,
+      "ret_3m_pct": 7.19,
+      "ret_6m_pct": 17.41,
+      "bars": 501,
       "score": {
         "met": 3,
         "total": 5,
@@ -1800,9 +1790,7 @@
       },
       "heat": {
         "over": [],
-        "under": [
-          "스토캐스틱 %K(14)"
-        ],
+        "under": [],
         "total": 3,
         "unknown": 0
       }
@@ -1811,94 +1799,31 @@
       "name": "CVS Health",
       "market": "us",
       "symbol": "CVS",
-      "as_of": "2026-12-14",
-      "close": 79.7,
-      "chg_1d_pct": -0.57,
-      "ma5": 81.796,
-      "ma20": 82.625,
-      "ma60": 86.6085,
-      "ma120": 93.1928,
+      "as_of": "2026-12-18",
+      "close": 79.01,
+      "chg_1d_pct": 0.95,
+      "ma5": 78.318,
+      "ma20": 81.43,
+      "ma60": 86.0465,
+      "ma120": 92.325,
       "ma_order": "역배열(5<20<60<120)",
-      "pct_vs_ma20": -3.54,
-      "pct_vs_ma120": -14.48,
-      "rsi14": 38.4,
-      "stoch_k14": 4.28,
-      "volume": 9867300.0,
-      "volume_avg20": 11110680.0,
-      "volume_ratio20": 0.89,
+      "pct_vs_ma20": -2.97,
+      "pct_vs_ma120": -14.42,
+      "rsi14": 40.45,
+      "stoch_k14": 31.01,
+      "volume": 24333500.0,
+      "volume_avg20": 11022170.0,
+      "volume_ratio20": 2.21,
       "high52": 110.6,
       "low52": 70.08,
-      "pct_from_high52": -27.94,
-      "pct_from_low52": 13.73,
-      "ret_1m_pct": -11.24,
-      "ret_3m_pct": -15.65,
-      "ret_6m_pct": -20.84,
-      "bars": 500,
-      "score": {
-        "met": 1,
-        "total": 5,
-        "unknown": 0,
-        "items": [
-          {
-            "label": "종가 > 20일선",
-            "ok": false
-          },
-          {
-            "label": "종가 > 120일선",
-            "ok": false
-          },
-          {
-            "label": "이동평균 정배열",
-            "ok": false
-          },
-          {
-            "label": "RSI(14) 30~70",
-            "ok": true
-          },
-          {
-            "label": "거래량 ≥ 20일 평균",
-            "ok": false
-          }
-        ]
-      },
-      "heat": {
-        "over": [],
-        "under": [
-          "스토캐스틱 %K(14)"
-        ],
-        "total": 3,
-        "unknown": 0
-      }
-    },
-    "ARM": {
-      "name": "ARM홀딩스",
-      "market": "us",
-      "symbol": "ARM",
-      "as_of": "2026-12-11",
-      "close": 156.95,
-      "chg_1d_pct": 3.18,
-      "ma5": 155.498,
-      "ma20": 168.776,
-      "ma60": 221.7607,
-      "ma120": 247.7152,
-      "ma_order": "역배열(5<20<60<120)",
-      "pct_vs_ma20": -7.01,
-      "pct_vs_ma120": -36.64,
-      "rsi14": 41.05,
-      "stoch_k14": 31.66,
-      "volume": 3820500.0,
-      "volume_avg20": 5840660.0,
-      "volume_ratio20": 0.65,
-      "high52": 439.46,
-      "low52": 104.55,
-      "pct_from_high52": -64.29,
-      "pct_from_low52": 50.12,
-      "ret_1m_pct": -22.82,
-      "ret_3m_pct": -34.33,
-      "ret_6m_pct": -58.79,
+      "pct_from_high52": -28.56,
+      "pct_from_low52": 12.74,
+      "ret_1m_pct": -2.88,
+      "ret_3m_pct": -9.81,
+      "ret_6m_pct": -22.0,
       "bars": 501,
       "score": {
-        "met": 1,
+        "met": 2,
         "total": 5,
         "unknown": 0,
         "items": [
@@ -1920,7 +1845,7 @@
           },
           {
             "label": "거래량 ≥ 20일 평균",
-            "ok": false
+            "ok": true
           }
         ]
       },
@@ -1931,41 +1856,41 @@
         "unknown": 0
       }
     },
-    "AMAT": {
-      "name": "AMAT",
+    "ARM": {
+      "name": "ARM홀딩스",
       "market": "us",
-      "symbol": "AMAT",
-      "as_of": "2026-12-11",
-      "close": 309.87,
-      "chg_1d_pct": 4.37,
-      "ma5": 312.238,
-      "ma20": 330.149,
-      "ma60": 402.382,
-      "ma120": 463.4676,
-      "ma_order": "역배열(5<20<60<120)",
-      "pct_vs_ma20": -6.14,
-      "pct_vs_ma120": -33.14,
-      "rsi14": 41.87,
-      "stoch_k14": 32.16,
-      "volume": 7129100.0,
-      "volume_avg20": 8183265.0,
-      "volume_ratio20": 0.87,
-      "high52": 723.0,
-      "low52": 248.27,
-      "pct_from_high52": -57.14,
-      "pct_from_low52": 24.81,
-      "ret_1m_pct": -21.57,
-      "ret_3m_pct": -26.95,
-      "ret_6m_pct": -45.37,
+      "symbol": "ARM",
+      "as_of": "2026-12-18",
+      "close": 195.25,
+      "chg_1d_pct": 1.38,
+      "ma5": 173.396,
+      "ma20": 166.68,
+      "ma60": 210.0335,
+      "ma120": 240.4466,
+      "ma_order": "혼조",
+      "pct_vs_ma20": 17.14,
+      "pct_vs_ma120": -18.8,
+      "rsi14": 57.77,
+      "stoch_k14": 99.83,
+      "volume": 7140700.0,
+      "volume_avg20": 6211685.0,
+      "volume_ratio20": 1.15,
+      "high52": 439.46,
+      "low52": 104.55,
+      "pct_from_high52": -55.57,
+      "pct_from_low52": 86.75,
+      "ret_1m_pct": 6.83,
+      "ret_3m_pct": -39.53,
+      "ret_6m_pct": -52.11,
       "bars": 501,
       "score": {
-        "met": 1,
+        "met": 3,
         "total": 5,
         "unknown": 0,
         "items": [
           {
             "label": "종가 > 20일선",
-            "ok": false
+            "ok": true
           },
           {
             "label": "종가 > 120일선",
@@ -1981,7 +1906,71 @@
           },
           {
             "label": "거래량 ≥ 20일 평균",
+            "ok": true
+          }
+        ]
+      },
+      "heat": {
+        "over": [
+          "20일선 이격도",
+          "스토캐스틱 %K(14)"
+        ],
+        "under": [],
+        "total": 3,
+        "unknown": 0
+      }
+    },
+    "AMAT": {
+      "name": "AMAT",
+      "market": "us",
+      "symbol": "AMAT",
+      "as_of": "2026-12-18",
+      "close": 328.26,
+      "chg_1d_pct": 0.52,
+      "ma5": 309.426,
+      "ma20": 319.445,
+      "ma60": 389.3358,
+      "ma120": 448.8482,
+      "ma_order": "역배열(5<20<60<120)",
+      "pct_vs_ma20": 2.76,
+      "pct_vs_ma120": -26.87,
+      "rsi14": 48.72,
+      "stoch_k14": 63.67,
+      "volume": 15739900.0,
+      "volume_avg20": 8044005.0,
+      "volume_ratio20": 1.96,
+      "high52": 723.0,
+      "low52": 253.5,
+      "pct_from_high52": -54.6,
+      "pct_from_low52": 29.49,
+      "ret_1m_pct": -6.82,
+      "ret_3m_pct": -29.29,
+      "ret_6m_pct": -48.72,
+      "bars": 501,
+      "score": {
+        "met": 3,
+        "total": 5,
+        "unknown": 0,
+        "items": [
+          {
+            "label": "종가 > 20일선",
+            "ok": true
+          },
+          {
+            "label": "종가 > 120일선",
             "ok": false
+          },
+          {
+            "label": "이동평균 정배열",
+            "ok": false
+          },
+          {
+            "label": "RSI(14) 30~70",
+            "ok": true
+          },
+          {
+            "label": "거래량 ≥ 20일 평균",
+            "ok": true
           }
         ]
       },
@@ -1996,29 +1985,29 @@
       "name": "On Holding",
       "market": "us",
       "symbol": "ONON",
-      "as_of": "2026-12-14",
-      "close": 29.01,
-      "chg_1d_pct": -1.53,
-      "ma5": 30.028,
-      "ma20": 30.995,
-      "ma60": 32.594,
-      "ma120": 32.9282,
+      "as_of": "2026-12-18",
+      "close": 28.5,
+      "chg_1d_pct": -0.59,
+      "ma5": 28.6,
+      "ma20": 30.3015,
+      "ma60": 32.5383,
+      "ma120": 32.674,
       "ma_order": "역배열(5<20<60<120)",
-      "pct_vs_ma20": -6.4,
-      "pct_vs_ma120": -11.9,
-      "rsi14": 34.63,
-      "stoch_k14": 10.26,
-      "volume": 9248900.0,
-      "volume_avg20": 6983490.0,
-      "volume_ratio20": 1.32,
+      "pct_vs_ma20": -5.95,
+      "pct_vs_ma120": -12.77,
+      "rsi14": 34.23,
+      "stoch_k14": 13.86,
+      "volume": 7310000.0,
+      "volume_avg20": 7128305.0,
+      "volume_ratio20": 1.03,
       "high52": 50.63,
       "low52": 26.76,
-      "pct_from_high52": -42.7,
-      "pct_from_low52": 8.41,
-      "ret_1m_pct": -12.28,
-      "ret_3m_pct": 8.41,
-      "ret_6m_pct": -25.02,
-      "bars": 500,
+      "pct_from_high52": -43.71,
+      "pct_from_low52": 6.5,
+      "ret_1m_pct": -12.12,
+      "ret_3m_pct": 4.32,
+      "ret_6m_pct": -21.29,
+      "bars": 501,
       "score": {
         "met": 2,
         "total": 5,
@@ -2059,212 +2048,29 @@
       "name": "크리스퍼 테라퓨틱스",
       "market": "us",
       "symbol": "CRSP",
-      "as_of": "2026-12-11",
-      "close": 42.98,
-      "chg_1d_pct": -3.68,
-      "ma5": 45.11,
-      "ma20": 43.414,
-      "ma60": 49.1391,
-      "ma120": 51.4201,
-      "ma_order": "혼조",
-      "pct_vs_ma20": -1.0,
-      "pct_vs_ma120": -16.41,
-      "rsi14": 42.14,
-      "stoch_k14": 31.96,
-      "volume": 1204800.0,
-      "volume_avg20": 2027095.0,
-      "volume_ratio20": 0.59,
+      "as_of": "2026-12-18",
+      "close": 41.2,
+      "chg_1d_pct": -1.97,
+      "ma5": 40.222,
+      "ma20": 43.3755,
+      "ma60": 47.7346,
+      "ma120": 50.8182,
+      "ma_order": "역배열(5<20<60<120)",
+      "pct_vs_ma20": -5.02,
+      "pct_vs_ma120": -18.93,
+      "rsi14": 42.15,
+      "stoch_k14": 27.58,
+      "volume": 2290400.0,
+      "volume_avg20": 1989640.0,
+      "volume_ratio20": 1.15,
       "high52": 61.89,
       "low52": 38.93,
-      "pct_from_high52": -30.55,
-      "pct_from_low52": 10.4,
-      "ret_1m_pct": -6.05,
-      "ret_3m_pct": -18.84,
-      "ret_6m_pct": -13.69,
+      "pct_from_high52": -33.43,
+      "pct_from_low52": 5.83,
+      "ret_1m_pct": 2.51,
+      "ret_3m_pct": -29.37,
+      "ret_6m_pct": -24.21,
       "bars": 501,
-      "score": {
-        "met": 1,
-        "total": 5,
-        "unknown": 0,
-        "items": [
-          {
-            "label": "종가 > 20일선",
-            "ok": false
-          },
-          {
-            "label": "종가 > 120일선",
-            "ok": false
-          },
-          {
-            "label": "이동평균 정배열",
-            "ok": false
-          },
-          {
-            "label": "RSI(14) 30~70",
-            "ok": true
-          },
-          {
-            "label": "거래량 ≥ 20일 평균",
-            "ok": false
-          }
-        ]
-      },
-      "heat": {
-        "over": [],
-        "under": [],
-        "total": 3,
-        "unknown": 0
-      }
-    },
-    "PLTR": {
-      "name": "팔란티어",
-      "market": "us",
-      "symbol": "PLTR",
-      "as_of": "2026-12-11",
-      "close": 179.83,
-      "chg_1d_pct": -0.57,
-      "ma5": 182.218,
-      "ma20": 169.932,
-      "ma60": 182.107,
-      "ma120": 166.7584,
-      "ma_order": "혼조",
-      "pct_vs_ma20": 5.82,
-      "pct_vs_ma120": 7.84,
-      "rsi14": 53.34,
-      "stoch_k14": 69.57,
-      "volume": 18616200.0,
-      "volume_avg20": 19849045.0,
-      "volume_ratio20": 0.94,
-      "high52": 209.05,
-      "low52": 107.27,
-      "pct_from_high52": -13.98,
-      "pct_from_low52": 67.64,
-      "ret_1m_pct": 4.31,
-      "ret_3m_pct": 3.76,
-      "ret_6m_pct": 40.5,
-      "bars": 501,
-      "score": {
-        "met": 3,
-        "total": 5,
-        "unknown": 0,
-        "items": [
-          {
-            "label": "종가 > 20일선",
-            "ok": true
-          },
-          {
-            "label": "종가 > 120일선",
-            "ok": true
-          },
-          {
-            "label": "이동평균 정배열",
-            "ok": false
-          },
-          {
-            "label": "RSI(14) 30~70",
-            "ok": true
-          },
-          {
-            "label": "거래량 ≥ 20일 평균",
-            "ok": false
-          }
-        ]
-      },
-      "heat": {
-        "over": [],
-        "under": [],
-        "total": 3,
-        "unknown": 0
-      }
-    },
-    "COIN": {
-      "name": "코인베이스",
-      "market": "us",
-      "symbol": "COIN",
-      "as_of": "2026-12-11",
-      "close": 97.53,
-      "chg_1d_pct": -3.04,
-      "ma5": 100.546,
-      "ma20": 105.939,
-      "ma60": 148.709,
-      "ma120": 156.4648,
-      "ma_order": "역배열(5<20<60<120)",
-      "pct_vs_ma20": -7.94,
-      "pct_vs_ma120": -37.67,
-      "rsi14": 36.97,
-      "stoch_k14": 30.94,
-      "volume": 6268500.0,
-      "volume_avg20": 10760260.0,
-      "volume_ratio20": 0.58,
-      "high52": 269.02,
-      "low52": 91.32,
-      "pct_from_high52": -63.75,
-      "pct_from_low52": 6.8,
-      "ret_1m_pct": -28.43,
-      "ret_3m_pct": -49.06,
-      "ret_6m_pct": -38.96,
-      "bars": 501,
-      "score": {
-        "met": 1,
-        "total": 5,
-        "unknown": 0,
-        "items": [
-          {
-            "label": "종가 > 20일선",
-            "ok": false
-          },
-          {
-            "label": "종가 > 120일선",
-            "ok": false
-          },
-          {
-            "label": "이동평균 정배열",
-            "ok": false
-          },
-          {
-            "label": "RSI(14) 30~70",
-            "ok": true
-          },
-          {
-            "label": "거래량 ≥ 20일 평균",
-            "ok": false
-          }
-        ]
-      },
-      "heat": {
-        "over": [],
-        "under": [],
-        "total": 3,
-        "unknown": 0
-      }
-    },
-    "240810": {
-      "name": "원익IPS",
-      "market": "kosdaq",
-      "symbol": "240810.KQ",
-      "as_of": "2026-12-11",
-      "close": 67700.0,
-      "chg_1d_pct": -4.51,
-      "ma5": 70440.0,
-      "ma20": 70570.0,
-      "ma60": 94806.6667,
-      "ma120": 106390.8333,
-      "ma_order": "역배열(5<20<60<120)",
-      "pct_vs_ma20": -4.07,
-      "pct_vs_ma120": -36.37,
-      "rsi14": 41.39,
-      "stoch_k14": 26.32,
-      "volume": 799650.0,
-      "volume_avg20": 716825.0,
-      "volume_ratio20": 1.12,
-      "high52": 183300.0,
-      "low52": 57100.0,
-      "pct_from_high52": -63.07,
-      "pct_from_low52": 18.56,
-      "ret_1m_pct": -14.52,
-      "ret_3m_pct": -43.63,
-      "ret_6m_pct": -41.99,
-      "bars": 483,
       "score": {
         "met": 2,
         "total": 5,
@@ -2299,41 +2105,166 @@
         "unknown": 0
       }
     },
-    "095610": {
-      "name": "테스",
-      "market": "kosdaq",
-      "symbol": "095610.KQ",
-      "as_of": "2026-12-11",
-      "close": 84300.0,
-      "chg_1d_pct": -6.64,
-      "ma5": 88160.0,
-      "ma20": 85615.0,
-      "ma60": 114396.6667,
-      "ma120": 133544.1667,
+    "PLTR": {
+      "name": "팔란티어",
+      "market": "us",
+      "symbol": "PLTR",
+      "as_of": "2026-12-18",
+      "close": 204.26,
+      "chg_1d_pct": 4.86,
+      "ma5": 187.174,
+      "ma20": 176.961,
+      "ma60": 182.2032,
+      "ma120": 169.8401,
       "ma_order": "혼조",
-      "pct_vs_ma20": -1.54,
-      "pct_vs_ma120": -36.87,
-      "rsi14": 43.1,
-      "stoch_k14": 25.82,
-      "volume": 262149.0,
-      "volume_avg20": 295599.0,
-      "volume_ratio20": 0.89,
-      "high52": 217500.0,
-      "low52": 36500.0,
-      "pct_from_high52": -61.24,
-      "pct_from_low52": 130.96,
-      "ret_1m_pct": -6.95,
-      "ret_3m_pct": -45.37,
-      "ret_6m_pct": -51.38,
-      "bars": 486,
+      "pct_vs_ma20": 15.43,
+      "pct_vs_ma120": 20.27,
+      "rsi14": 67.6,
+      "stoch_k14": 94.22,
+      "volume": 42158600.0,
+      "volume_avg20": 20269675.0,
+      "volume_ratio20": 2.08,
+      "high52": 209.05,
+      "low52": 107.27,
+      "pct_from_high52": -2.29,
+      "pct_from_low52": 90.42,
+      "ret_1m_pct": 30.38,
+      "ret_3m_pct": 11.56,
+      "ret_6m_pct": 70.93,
+      "bars": 501,
       "score": {
-        "met": 1,
+        "met": 4,
+        "total": 5,
+        "unknown": 0,
+        "items": [
+          {
+            "label": "종가 > 20일선",
+            "ok": true
+          },
+          {
+            "label": "종가 > 120일선",
+            "ok": true
+          },
+          {
+            "label": "이동평균 정배열",
+            "ok": false
+          },
+          {
+            "label": "RSI(14) 30~70",
+            "ok": true
+          },
+          {
+            "label": "거래량 ≥ 20일 평균",
+            "ok": true
+          }
+        ]
+      },
+      "heat": {
+        "over": [
+          "20일선 이격도",
+          "스토캐스틱 %K(14)"
+        ],
+        "under": [],
+        "total": 3,
+        "unknown": 0
+      }
+    },
+    "COIN": {
+      "name": "코인베이스",
+      "market": "us",
+      "symbol": "COIN",
+      "as_of": "2026-12-18",
+      "close": 93.67,
+      "chg_1d_pct": 0.86,
+      "ma5": 91.62,
+      "ma20": 99.7495,
+      "ma60": 139.7822,
+      "ma120": 154.1196,
+      "ma_order": "역배열(5<20<60<120)",
+      "pct_vs_ma20": -6.09,
+      "pct_vs_ma120": -39.22,
+      "rsi14": 38.37,
+      "stoch_k14": 31.02,
+      "volume": 11499900.0,
+      "volume_avg20": 10713150.0,
+      "volume_ratio20": 1.07,
+      "high52": 255.86,
+      "low52": 86.57,
+      "pct_from_high52": -63.39,
+      "pct_from_low52": 8.2,
+      "ret_1m_pct": -15.24,
+      "ret_3m_pct": -53.41,
+      "ret_6m_pct": -43.18,
+      "bars": 501,
+      "score": {
+        "met": 2,
         "total": 5,
         "unknown": 0,
         "items": [
           {
             "label": "종가 > 20일선",
             "ok": false
+          },
+          {
+            "label": "종가 > 120일선",
+            "ok": false
+          },
+          {
+            "label": "이동평균 정배열",
+            "ok": false
+          },
+          {
+            "label": "RSI(14) 30~70",
+            "ok": true
+          },
+          {
+            "label": "거래량 ≥ 20일 평균",
+            "ok": true
+          }
+        ]
+      },
+      "heat": {
+        "over": [],
+        "under": [],
+        "total": 3,
+        "unknown": 0
+      }
+    },
+    "240810": {
+      "name": "원익IPS",
+      "market": "kosdaq",
+      "symbol": "240810.KQ",
+      "as_of": "2026-12-18",
+      "close": 75600.0,
+      "chg_1d_pct": -2.33,
+      "ma5": 72120.0,
+      "ma20": 70995.0,
+      "ma60": 90878.3333,
+      "ma120": 102863.3333,
+      "ma_order": "혼조",
+      "pct_vs_ma20": 6.49,
+      "pct_vs_ma120": -26.5,
+      "rsi14": 51.09,
+      "stoch_k14": 61.88,
+      "volume": 602945.0,
+      "volume_avg20": 709339.0,
+      "volume_ratio20": 0.85,
+      "high52": 183300.0,
+      "low52": 57100.0,
+      "pct_from_high52": -58.76,
+      "pct_from_low52": 32.4,
+      "ret_1m_pct": -1.43,
+      "ret_3m_pct": -36.68,
+      "ret_6m_pct": -53.25,
+      "bars": 486,
+      "score": {
+        "met": 2,
+        "total": 5,
+        "unknown": 0,
+        "items": [
+          {
+            "label": "종가 > 20일선",
+            "ok": true
           },
           {
             "label": "종가 > 120일선",
@@ -2360,35 +2291,35 @@
         "unknown": 0
       }
     },
-    "011070": {
-      "name": "LG이노텍",
-      "market": "kospi",
-      "symbol": "011070.KS",
-      "as_of": "2026-12-11",
-      "close": 317000.0,
-      "chg_1d_pct": -4.66,
-      "ma5": 316600.0,
-      "ma20": 294750.0,
-      "ma60": 385275.0,
-      "ma120": 527704.1667,
+    "095610": {
+      "name": "테스",
+      "market": "kosdaq",
+      "symbol": "095610.KQ",
+      "as_of": "2026-12-18",
+      "close": 102000.0,
+      "chg_1d_pct": 1.8,
+      "ma5": 92500.0,
+      "ma20": 88770.0,
+      "ma60": 110615.0,
+      "ma120": 130432.5,
       "ma_order": "혼조",
-      "pct_vs_ma20": 7.55,
-      "pct_vs_ma120": -39.93,
-      "rsi14": 50.13,
-      "stoch_k14": 69.44,
-      "volume": 229672.0,
-      "volume_avg20": 183935.0,
-      "volume_ratio20": 1.25,
-      "high52": 1530000.0,
-      "low52": 232500.0,
-      "pct_from_high52": -79.28,
-      "pct_from_low52": 36.34,
-      "ret_1m_pct": 10.26,
-      "ret_3m_pct": -42.68,
-      "ret_6m_pct": -70.92,
+      "pct_vs_ma20": 14.9,
+      "pct_vs_ma120": -21.8,
+      "rsi14": 58.36,
+      "stoch_k14": 72.76,
+      "volume": 265977.0,
+      "volume_avg20": 281793.0,
+      "volume_ratio20": 0.94,
+      "high52": 217500.0,
+      "low52": 36500.0,
+      "pct_from_high52": -53.1,
+      "pct_from_low52": 179.45,
+      "ret_1m_pct": 12.83,
+      "ret_3m_pct": -24.83,
+      "ret_6m_pct": -39.79,
       "bars": 486,
       "score": {
-        "met": 3,
+        "met": 2,
         "total": 5,
         "unknown": 0,
         "items": [
@@ -2410,7 +2341,70 @@
           },
           {
             "label": "거래량 ≥ 20일 평균",
+            "ok": false
+          }
+        ]
+      },
+      "heat": {
+        "over": [
+          "20일선 이격도"
+        ],
+        "under": [],
+        "total": 3,
+        "unknown": 0
+      }
+    },
+    "011070": {
+      "name": "LG이노텍",
+      "market": "kospi",
+      "symbol": "011070.KS",
+      "as_of": "2026-12-18",
+      "close": 322500.0,
+      "chg_1d_pct": -0.15,
+      "ma5": 319300.0,
+      "ma20": 305125.0,
+      "ma60": 368900.0,
+      "ma120": 497875.0,
+      "ma_order": "혼조",
+      "pct_vs_ma20": 5.69,
+      "pct_vs_ma120": -35.22,
+      "rsi14": 51.66,
+      "stoch_k14": 58.88,
+      "volume": 97691.0,
+      "volume_avg20": 188901.0,
+      "volume_ratio20": 0.52,
+      "high52": 1530000.0,
+      "low52": 232500.0,
+      "pct_from_high52": -78.92,
+      "pct_from_low52": 38.71,
+      "ret_1m_pct": 10.07,
+      "ret_3m_pct": -37.38,
+      "ret_6m_pct": -74.16,
+      "bars": 486,
+      "score": {
+        "met": 2,
+        "total": 5,
+        "unknown": 0,
+        "items": [
+          {
+            "label": "종가 > 20일선",
             "ok": true
+          },
+          {
+            "label": "종가 > 120일선",
+            "ok": false
+          },
+          {
+            "label": "이동평균 정배열",
+            "ok": false
+          },
+          {
+            "label": "RSI(14) 30~70",
+            "ok": true
+          },
+          {
+            "label": "거래량 ≥ 20일 평균",
+            "ok": false
           }
         ]
       },
@@ -2425,28 +2419,28 @@
       "name": "S-Oil",
       "market": "kospi",
       "symbol": "010950.KS",
-      "as_of": "2026-12-11",
-      "close": 99100.0,
-      "chg_1d_pct": -4.07,
-      "ma5": 101520.0,
-      "ma20": 100545.0,
-      "ma60": 126748.3333,
-      "ma120": 130581.6667,
-      "ma_order": "혼조",
-      "pct_vs_ma20": -1.44,
-      "pct_vs_ma120": -24.11,
-      "rsi14": 38.82,
-      "stoch_k14": 50.0,
-      "volume": 193166.0,
-      "volume_avg20": 259590.0,
+      "as_of": "2026-12-18",
+      "close": 93200.0,
+      "chg_1d_pct": 1.97,
+      "ma5": 93600.0,
+      "ma20": 98260.0,
+      "ma60": 122075.0,
+      "ma120": 130154.1667,
+      "ma_order": "역배열(5<20<60<120)",
+      "pct_vs_ma20": -5.15,
+      "pct_vs_ma120": -28.39,
+      "rsi14": 36.3,
+      "stoch_k14": 25.3,
+      "volume": 234254.0,
+      "volume_avg20": 314649.0,
       "volume_ratio20": 0.74,
       "high52": 170600.0,
-      "low52": 79700.0,
-      "pct_from_high52": -41.91,
-      "pct_from_low52": 24.34,
-      "ret_1m_pct": -2.75,
-      "ret_3m_pct": -40.27,
-      "ret_6m_pct": -10.56,
+      "low52": 80300.0,
+      "pct_from_high52": -45.37,
+      "pct_from_low52": 16.06,
+      "ret_1m_pct": -7.72,
+      "ret_3m_pct": -35.32,
+      "ret_6m_pct": -15.12,
       "bars": 486,
       "score": {
         "met": 1,
@@ -2486,28 +2480,28 @@
       "name": "스노우플레이크 (SNOW)",
       "market": "us",
       "symbol": "SNOW",
-      "as_of": "2026-12-11",
-      "close": 265.0,
-      "chg_1d_pct": -5.15,
-      "ma5": 283.488,
-      "ma20": 280.89,
-      "ma60": 309.6908,
-      "ma120": 304.5914,
+      "as_of": "2026-12-18",
+      "close": 294.88,
+      "chg_1d_pct": 3.45,
+      "ma5": 284.16,
+      "ma20": 282.2955,
+      "ma60": 305.4172,
+      "ma120": 306.3637,
       "ma_order": "혼조",
-      "pct_vs_ma20": -5.66,
-      "pct_vs_ma120": -13.0,
-      "rsi14": 40.73,
-      "stoch_k14": 23.53,
-      "volume": 22599400.0,
-      "volume_avg20": 5835570.0,
-      "volume_ratio20": 3.87,
+      "pct_vs_ma20": 4.46,
+      "pct_vs_ma120": -3.75,
+      "rsi14": 53.23,
+      "stoch_k14": 67.92,
+      "volume": 6067700.0,
+      "volume_avg20": 7265195.0,
+      "volume_ratio20": 0.84,
       "high52": 368.89,
       "low52": 121.11,
-      "pct_from_high52": -28.16,
-      "pct_from_low52": 118.81,
-      "ret_1m_pct": -12.02,
-      "ret_3m_pct": -20.26,
-      "ret_6m_pct": 13.84,
+      "pct_from_high52": -20.06,
+      "pct_from_low52": 143.48,
+      "ret_1m_pct": 5.46,
+      "ret_3m_pct": -13.11,
+      "ret_6m_pct": 30.14,
       "bars": 501,
       "score": {
         "met": 2,
@@ -2516,7 +2510,7 @@
         "items": [
           {
             "label": "종가 > 20일선",
-            "ok": false
+            "ok": true
           },
           {
             "label": "종가 > 120일선",
@@ -2532,7 +2526,7 @@
           },
           {
             "label": "거래량 ≥ 20일 평균",
-            "ok": true
+            "ok": false
           }
         ]
       },
@@ -2547,37 +2541,37 @@
       "name": "온다스 (ONDS)",
       "market": "us",
       "symbol": "ONDS",
-      "as_of": "2026-12-11",
-      "close": 4.0,
-      "chg_1d_pct": -2.68,
-      "ma5": 4.05,
-      "ma20": 4.219,
-      "ma60": 5.7774,
-      "ma120": 6.8492,
+      "as_of": "2026-12-18",
+      "close": 4.68,
+      "chg_1d_pct": 10.9,
+      "ma5": 3.996,
+      "ma20": 4.0725,
+      "ma60": 5.4856,
+      "ma120": 6.687,
       "ma_order": "역배열(5<20<60<120)",
-      "pct_vs_ma20": -5.19,
-      "pct_vs_ma120": -41.6,
-      "rsi14": 37.69,
-      "stoch_k14": 45.02,
-      "volume": 36111800.0,
-      "volume_avg20": 39677375.0,
-      "volume_ratio20": 0.91,
+      "pct_vs_ma20": 14.92,
+      "pct_vs_ma120": -30.01,
+      "rsi14": 54.23,
+      "stoch_k14": 96.77,
+      "volume": 56671600.0,
+      "volume_avg20": 36363785.0,
+      "volume_ratio20": 1.56,
       "high52": 14.01,
-      "low52": 3.76,
-      "pct_from_high52": -71.45,
-      "pct_from_low52": 6.38,
-      "ret_1m_pct": -30.19,
-      "ret_3m_pct": -44.67,
-      "ret_6m_pct": -57.13,
+      "low52": 3.63,
+      "pct_from_high52": -66.6,
+      "pct_from_low52": 28.93,
+      "ret_1m_pct": 5.88,
+      "ret_3m_pct": -36.59,
+      "ret_6m_pct": -47.36,
       "bars": 501,
       "score": {
-        "met": 1,
+        "met": 3,
         "total": 5,
         "unknown": 0,
         "items": [
           {
             "label": "종가 > 20일선",
-            "ok": false
+            "ok": true
           },
           {
             "label": "종가 > 120일선",
@@ -2593,7 +2587,71 @@
           },
           {
             "label": "거래량 ≥ 20일 평균",
+            "ok": true
+          }
+        ]
+      },
+      "heat": {
+        "over": [
+          "20일선 이격도",
+          "스토캐스틱 %K(14)"
+        ],
+        "under": [],
+        "total": 3,
+        "unknown": 0
+      }
+    },
+    "WM": {
+      "name": "웨이스트매니지먼트 (WM)",
+      "market": "us",
+      "symbol": "WM",
+      "as_of": "2026-12-18",
+      "close": 236.37,
+      "chg_1d_pct": 0.5,
+      "ma5": 236.252,
+      "ma20": 241.666,
+      "ma60": 231.4363,
+      "ma120": 228.3158,
+      "ma_order": "혼조",
+      "pct_vs_ma20": -2.19,
+      "pct_vs_ma120": 3.53,
+      "rsi14": 44.3,
+      "stoch_k14": 31.09,
+      "volume": 3803500.0,
+      "volume_avg20": 1958145.0,
+      "volume_ratio20": 1.94,
+      "high52": 247.29,
+      "low52": 201.9,
+      "pct_from_high52": -4.42,
+      "pct_from_low52": 17.07,
+      "ret_1m_pct": -2.01,
+      "ret_3m_pct": 14.17,
+      "ret_6m_pct": 10.81,
+      "bars": 501,
+      "score": {
+        "met": 3,
+        "total": 5,
+        "unknown": 0,
+        "items": [
+          {
+            "label": "종가 > 20일선",
             "ok": false
+          },
+          {
+            "label": "종가 > 120일선",
+            "ok": true
+          },
+          {
+            "label": "이동평균 정배열",
+            "ok": false
+          },
+          {
+            "label": "RSI(14) 30~70",
+            "ok": true
+          },
+          {
+            "label": "거래량 ≥ 20일 평균",
+            "ok": true
           }
         ]
       },
@@ -2604,96 +2662,33 @@
         "unknown": 0
       }
     },
-    "WM": {
-      "name": "웨이스트매니지먼트 (WM)",
-      "market": "us",
-      "symbol": "WM",
-      "as_of": "2026-12-14",
-      "close": 239.09,
-      "chg_1d_pct": -0.6,
-      "ma5": 241.954,
-      "ma20": 242.9025,
-      "ma60": 229.5762,
-      "ma120": 227.9215,
-      "ma_order": "혼조",
-      "pct_vs_ma20": -1.57,
-      "pct_vs_ma120": 4.9,
-      "rsi14": 47.48,
-      "stoch_k14": 9.14,
-      "volume": 1497600.0,
-      "volume_avg20": 1884725.0,
-      "volume_ratio20": 0.79,
-      "high52": 247.29,
-      "low52": 201.9,
-      "pct_from_high52": -3.32,
-      "pct_from_low52": 18.42,
-      "ret_1m_pct": -2.06,
-      "ret_3m_pct": 10.05,
-      "ret_6m_pct": 10.21,
-      "bars": 500,
-      "score": {
-        "met": 2,
-        "total": 5,
-        "unknown": 0,
-        "items": [
-          {
-            "label": "종가 > 20일선",
-            "ok": false
-          },
-          {
-            "label": "종가 > 120일선",
-            "ok": true
-          },
-          {
-            "label": "이동평균 정배열",
-            "ok": false
-          },
-          {
-            "label": "RSI(14) 30~70",
-            "ok": true
-          },
-          {
-            "label": "거래량 ≥ 20일 평균",
-            "ok": false
-          }
-        ]
-      },
-      "heat": {
-        "over": [],
-        "under": [
-          "스토캐스틱 %K(14)"
-        ],
-        "total": 3,
-        "unknown": 0
-      }
-    },
     "LLY": {
       "name": "일라이릴리 (LLY)",
       "market": "us",
       "symbol": "LLY",
-      "as_of": "2026-12-14",
-      "close": 1363.35,
-      "chg_1d_pct": -0.84,
-      "ma5": 1387.996,
-      "ma20": 1392.517,
-      "ma60": 1309.175,
-      "ma120": 1245.481,
+      "as_of": "2026-12-18",
+      "close": 1315.0,
+      "chg_1d_pct": -0.75,
+      "ma5": 1336.388,
+      "ma20": 1379.392,
+      "ma60": 1320.0197,
+      "ma120": 1250.0928,
       "ma_order": "혼조",
-      "pct_vs_ma20": -2.09,
-      "pct_vs_ma120": 9.46,
-      "rsi14": 46.58,
-      "stoch_k14": 7.19,
-      "volume": 3211600.0,
-      "volume_avg20": 2987060.0,
-      "volume_ratio20": 1.08,
+      "pct_vs_ma20": -4.67,
+      "pct_vs_ma120": 5.19,
+      "rsi14": 37.99,
+      "stoch_k14": 17.87,
+      "volume": 5734600.0,
+      "volume_avg20": 3040980.0,
+      "volume_ratio20": 1.89,
       "high52": 1443.5,
       "low52": 851.21,
-      "pct_from_high52": -5.55,
-      "pct_from_low52": 60.17,
-      "ret_1m_pct": -4.48,
-      "ret_3m_pct": 20.0,
-      "ret_6m_pct": 20.72,
-      "bars": 500,
+      "pct_from_high52": -8.9,
+      "pct_from_low52": 54.49,
+      "ret_1m_pct": -4.9,
+      "ret_3m_pct": 12.89,
+      "ret_6m_pct": 19.32,
+      "bars": 501,
       "score": {
         "met": 3,
         "total": 5,
@@ -2734,37 +2729,37 @@
       "name": "블룸에너지 (BE)",
       "market": "us",
       "symbol": "BE",
-      "as_of": "2026-12-14",
-      "close": 176.65,
-      "chg_1d_pct": 0.4,
-      "ma5": 183.046,
-      "ma20": 183.5655,
-      "ma60": 220.1228,
-      "ma120": 227.1168,
-      "ma_order": "역배열(5<20<60<120)",
-      "pct_vs_ma20": -3.77,
-      "pct_vs_ma120": -22.22,
-      "rsi14": 44.32,
-      "stoch_k14": 40.89,
-      "volume": 10061400.0,
-      "volume_avg20": 16959540.0,
-      "volume_ratio20": 0.59,
+      "as_of": "2026-12-18",
+      "close": 212.87,
+      "chg_1d_pct": 0.31,
+      "ma5": 194.382,
+      "ma20": 188.837,
+      "ma60": 215.1895,
+      "ma120": 224.253,
+      "ma_order": "혼조",
+      "pct_vs_ma20": 12.73,
+      "pct_vs_ma120": -5.08,
+      "rsi14": 56.48,
+      "stoch_k14": 66.35,
+      "volume": 10482600.0,
+      "volume_avg20": 16450830.0,
+      "volume_ratio20": 0.64,
       "high52": 345.85,
-      "low52": 76.97,
-      "pct_from_high52": -48.92,
-      "pct_from_low52": 129.5,
-      "ret_1m_pct": -12.52,
-      "ret_3m_pct": -31.89,
-      "ret_6m_pct": -35.65,
-      "bars": 500,
+      "low52": 80.21,
+      "pct_from_high52": -38.45,
+      "pct_from_low52": 165.39,
+      "ret_1m_pct": 24.5,
+      "ret_3m_pct": -21.99,
+      "ret_6m_pct": -38.45,
+      "bars": 501,
       "score": {
-        "met": 1,
+        "met": 2,
         "total": 5,
         "unknown": 0,
         "items": [
           {
             "label": "종가 > 20일선",
-            "ok": false
+            "ok": true
           },
           {
             "label": "종가 > 120일선",
@@ -2785,7 +2780,9 @@
         ]
       },
       "heat": {
-        "over": [],
+        "over": [
+          "20일선 이격도"
+        ],
         "under": [],
         "total": 3,
         "unknown": 0
@@ -2795,153 +2792,29 @@
       "name": "마이크론 (MU)",
       "market": "us",
       "symbol": "MU",
-      "as_of": "2026-12-11",
-      "close": 756.75,
-      "chg_1d_pct": 6.62,
-      "ma5": 709.774,
-      "ma20": 698.213,
-      "ma60": 860.3635,
-      "ma120": 904.452,
+      "as_of": "2026-12-18",
+      "close": 806.37,
+      "chg_1d_pct": -6.22,
+      "ma5": 790.176,
+      "ma20": 715.484,
+      "ma60": 837.7393,
+      "ma120": 889.9263,
       "ma_order": "혼조",
-      "pct_vs_ma20": 8.38,
-      "pct_vs_ma120": -16.33,
-      "rsi14": 51.65,
-      "stoch_k14": 91.26,
-      "volume": 43327400.0,
-      "volume_avg20": 37203080.0,
-      "volume_ratio20": 1.16,
+      "pct_vs_ma20": 12.7,
+      "pct_vs_ma120": -9.39,
+      "rsi14": 54.7,
+      "stoch_k14": 68.34,
+      "volume": 69951600.0,
+      "volume_avg20": 41209480.0,
+      "volume_ratio20": 1.7,
       "high52": 1213.5601,
-      "low52": 225.52,
-      "pct_from_high52": -37.64,
-      "pct_from_low52": 235.56,
-      "ret_1m_pct": -6.72,
-      "ret_3m_pct": -18.1,
-      "ret_6m_pct": -22.91,
+      "low52": 248.55,
+      "pct_from_high52": -33.55,
+      "pct_from_low52": 224.43,
+      "ret_1m_pct": 14.33,
+      "ret_3m_pct": -22.76,
+      "ret_6m_pct": -33.43,
       "bars": 501,
-      "score": {
-        "met": 3,
-        "total": 5,
-        "unknown": 0,
-        "items": [
-          {
-            "label": "종가 > 20일선",
-            "ok": true
-          },
-          {
-            "label": "종가 > 120일선",
-            "ok": false
-          },
-          {
-            "label": "이동평균 정배열",
-            "ok": false
-          },
-          {
-            "label": "RSI(14) 30~70",
-            "ok": true
-          },
-          {
-            "label": "거래량 ≥ 20일 평균",
-            "ok": true
-          }
-        ]
-      },
-      "heat": {
-        "over": [
-          "스토캐스틱 %K(14)"
-        ],
-        "under": [],
-        "total": 3,
-        "unknown": 0
-      }
-    },
-    "MRNA": {
-      "name": "모더나 (MRNA)",
-      "market": "us",
-      "symbol": "MRNA",
-      "as_of": "2026-12-11",
-      "close": 235.11,
-      "chg_1d_pct": -1.5,
-      "ma5": 247.848,
-      "ma20": 229.952,
-      "ma60": 219.3791,
-      "ma120": 155.9033,
-      "ma_order": "정배열(5>20>60>120)",
-      "pct_vs_ma20": 2.24,
-      "pct_vs_ma120": 50.81,
-      "rsi14": 50.71,
-      "stoch_k14": 47.5,
-      "volume": 10337900.0,
-      "volume_avg20": 8773940.0,
-      "volume_ratio20": 1.18,
-      "high52": 269.0,
-      "low52": 29.46,
-      "pct_from_high52": -12.6,
-      "pct_from_low52": 698.07,
-      "ret_1m_pct": -5.46,
-      "ret_3m_pct": 60.28,
-      "ret_6m_pct": 371.07,
-      "bars": 501,
-      "score": {
-        "met": 5,
-        "total": 5,
-        "unknown": 0,
-        "items": [
-          {
-            "label": "종가 > 20일선",
-            "ok": true
-          },
-          {
-            "label": "종가 > 120일선",
-            "ok": true
-          },
-          {
-            "label": "이동평균 정배열",
-            "ok": true
-          },
-          {
-            "label": "RSI(14) 30~70",
-            "ok": true
-          },
-          {
-            "label": "거래량 ≥ 20일 평균",
-            "ok": true
-          }
-        ]
-      },
-      "heat": {
-        "over": [],
-        "under": [],
-        "total": 3,
-        "unknown": 0
-      }
-    },
-    "489790": {
-      "name": "한화비전",
-      "market": "kospi",
-      "symbol": "489790.KS",
-      "as_of": "2026-12-11",
-      "close": 43850.0,
-      "chg_1d_pct": -8.17,
-      "ma5": 44630.0,
-      "ma20": 38547.5,
-      "ma60": 42595.8333,
-      "ma120": 45746.25,
-      "ma_order": "혼조",
-      "pct_vs_ma20": 13.76,
-      "pct_vs_ma120": -4.15,
-      "rsi14": 55.59,
-      "stoch_k14": 68.98,
-      "volume": 405446.0,
-      "volume_avg20": 321185.0,
-      "volume_ratio20": 1.26,
-      "high52": 92700.0,
-      "low52": 31950.0,
-      "pct_from_high52": -52.7,
-      "pct_from_low52": 37.25,
-      "ret_1m_pct": 8.14,
-      "ret_3m_pct": -10.42,
-      "ret_6m_pct": -35.32,
-      "bars": 486,
       "score": {
         "met": 3,
         "total": 5,
@@ -2978,33 +2851,33 @@
         "unknown": 0
       }
     },
-    "011200": {
-      "name": "HMM",
-      "market": "kospi",
-      "symbol": "011200.KS",
-      "as_of": "2026-12-11",
-      "close": 23800.0,
-      "chg_1d_pct": -3.84,
-      "ma5": 24390.0,
-      "ma20": 22932.5,
-      "ma60": 22250.8333,
-      "ma120": 21415.0833,
-      "ma_order": "정배열(5>20>60>120)",
-      "pct_vs_ma20": 3.78,
-      "pct_vs_ma120": 11.14,
-      "rsi14": 56.29,
-      "stoch_k14": 65.79,
-      "volume": 1077343.0,
-      "volume_avg20": 1165076.0,
-      "volume_ratio20": 0.92,
-      "high52": 24850.0,
-      "low52": 18310.0,
-      "pct_from_high52": -4.23,
-      "pct_from_low52": 29.98,
-      "ret_1m_pct": 14.98,
-      "ret_3m_pct": 14.15,
-      "ret_6m_pct": 29.49,
-      "bars": 486,
+    "MRNA": {
+      "name": "모더나 (MRNA)",
+      "market": "us",
+      "symbol": "MRNA",
+      "as_of": "2026-12-18",
+      "close": 240.76,
+      "chg_1d_pct": -0.53,
+      "ma5": 229.889,
+      "ma20": 235.3463,
+      "ma60": 223.762,
+      "ma120": 162.7556,
+      "ma_order": "혼조",
+      "pct_vs_ma20": 2.3,
+      "pct_vs_ma120": 47.93,
+      "rsi14": 53.68,
+      "stoch_k14": 43.59,
+      "volume": 22309900.0,
+      "volume_avg20": 10205615.0,
+      "volume_ratio20": 2.19,
+      "high52": 269.0,
+      "low52": 29.49,
+      "pct_from_high52": -10.5,
+      "pct_from_low52": 716.41,
+      "ret_1m_pct": 22.34,
+      "ret_3m_pct": 39.22,
+      "ret_6m_pct": 305.7,
+      "bars": 501,
       "score": {
         "met": 4,
         "total": 5,
@@ -3020,7 +2893,68 @@
           },
           {
             "label": "이동평균 정배열",
+            "ok": false
+          },
+          {
+            "label": "RSI(14) 30~70",
             "ok": true
+          },
+          {
+            "label": "거래량 ≥ 20일 평균",
+            "ok": true
+          }
+        ]
+      },
+      "heat": {
+        "over": [],
+        "under": [],
+        "total": 3,
+        "unknown": 0
+      }
+    },
+    "489790": {
+      "name": "한화비전",
+      "market": "kospi",
+      "symbol": "489790.KS",
+      "as_of": "2026-12-18",
+      "close": 46250.0,
+      "chg_1d_pct": -2.84,
+      "ma5": 45020.0,
+      "ma20": 40652.5,
+      "ma60": 42530.0,
+      "ma120": 45127.9167,
+      "ma_order": "혼조",
+      "pct_vs_ma20": 13.77,
+      "pct_vs_ma120": 2.49,
+      "rsi14": 58.45,
+      "stoch_k14": 75.57,
+      "volume": 244402.0,
+      "volume_avg20": 348372.0,
+      "volume_ratio20": 0.7,
+      "high52": 92700.0,
+      "low52": 31950.0,
+      "pct_from_high52": -50.11,
+      "pct_from_low52": 44.76,
+      "ret_1m_pct": 23.83,
+      "ret_3m_pct": 2.78,
+      "ret_6m_pct": -35.76,
+      "bars": 486,
+      "score": {
+        "met": 3,
+        "total": 5,
+        "unknown": 0,
+        "items": [
+          {
+            "label": "종가 > 20일선",
+            "ok": true
+          },
+          {
+            "label": "종가 > 120일선",
+            "ok": true
+          },
+          {
+            "label": "이동평균 정배열",
+            "ok": false
           },
           {
             "label": "RSI(14) 30~70",
@@ -3029,6 +2963,69 @@
           {
             "label": "거래량 ≥ 20일 평균",
             "ok": false
+          }
+        ]
+      },
+      "heat": {
+        "over": [
+          "20일선 이격도"
+        ],
+        "under": [],
+        "total": 3,
+        "unknown": 0
+      }
+    },
+    "011200": {
+      "name": "HMM",
+      "market": "kospi",
+      "symbol": "011200.KS",
+      "as_of": "2026-12-18",
+      "close": 22750.0,
+      "chg_1d_pct": -0.66,
+      "ma5": 22740.0,
+      "ma20": 23077.5,
+      "ma60": 22418.3333,
+      "ma120": 21563.5,
+      "ma_order": "혼조",
+      "pct_vs_ma20": -1.42,
+      "pct_vs_ma120": 5.5,
+      "rsi14": 48.68,
+      "stoch_k14": 31.88,
+      "volume": 1633882.0,
+      "volume_avg20": 1179762.0,
+      "volume_ratio20": 1.38,
+      "high52": 24850.0,
+      "low52": 18310.0,
+      "pct_from_high52": -8.45,
+      "pct_from_low52": 24.25,
+      "ret_1m_pct": 0.89,
+      "ret_3m_pct": 11.79,
+      "ret_6m_pct": 2.94,
+      "bars": 486,
+      "score": {
+        "met": 3,
+        "total": 5,
+        "unknown": 0,
+        "items": [
+          {
+            "label": "종가 > 20일선",
+            "ok": false
+          },
+          {
+            "label": "종가 > 120일선",
+            "ok": true
+          },
+          {
+            "label": "이동평균 정배열",
+            "ok": false
+          },
+          {
+            "label": "RSI(14) 30~70",
+            "ok": true
+          },
+          {
+            "label": "거래량 ≥ 20일 평균",
+            "ok": true
           }
         ]
       },
@@ -3043,29 +3040,29 @@
       "name": "월드 키넥트(WKC)",
       "market": "us",
       "symbol": "WKC",
-      "as_of": "2026-12-14",
-      "close": 34.92,
-      "chg_1d_pct": -0.68,
-      "ma5": 35.698,
-      "ma20": 36.2045,
-      "ma60": 36.2195,
-      "ma120": 36.1328,
-      "ma_order": "혼조",
-      "pct_vs_ma20": -3.55,
-      "pct_vs_ma120": -3.36,
-      "rsi14": 37.62,
-      "stoch_k14": 8.94,
-      "volume": 916700.0,
-      "volume_avg20": 866245.0,
-      "volume_ratio20": 1.06,
+      "as_of": "2026-12-18",
+      "close": 35.54,
+      "chg_1d_pct": 0.17,
+      "ma5": 35.1,
+      "ma20": 36.0075,
+      "ma60": 36.1718,
+      "ma120": 36.2005,
+      "ma_order": "역배열(5<20<60<120)",
+      "pct_vs_ma20": -1.3,
+      "pct_vs_ma120": -1.82,
+      "rsi14": 45.96,
+      "stoch_k14": 38.44,
+      "volume": 2310900.0,
+      "volume_avg20": 925875.0,
+      "volume_ratio20": 2.5,
       "high52": 40.25,
       "low52": 22.59,
-      "pct_from_high52": -13.24,
-      "pct_from_low52": 54.58,
-      "ret_1m_pct": 0.37,
-      "ret_3m_pct": -1.63,
-      "ret_6m_pct": 11.67,
-      "bars": 500,
+      "pct_from_high52": -11.7,
+      "pct_from_low52": 57.33,
+      "ret_1m_pct": -3.06,
+      "ret_3m_pct": -0.14,
+      "ret_6m_pct": 12.18,
+      "bars": 501,
       "score": {
         "met": 2,
         "total": 5,
@@ -3095,9 +3092,7 @@
       },
       "heat": {
         "over": [],
-        "under": [
-          "스토캐스틱 %K(14)"
-        ],
+        "under": [],
         "total": 3,
         "unknown": 0
       }
@@ -3106,337 +3101,28 @@
       "name": "베리셀(Vericel, VCEL)",
       "market": "us",
       "symbol": "VCEL",
-      "as_of": "2026-12-14",
-      "close": 61.15,
-      "chg_1d_pct": -0.65,
-      "ma5": 61.478,
-      "ma20": 60.503,
-      "ma60": 49.2538,
-      "ma120": 46.5584,
+      "as_of": "2026-12-18",
+      "close": 63.04,
+      "chg_1d_pct": 2.12,
+      "ma5": 61.922,
+      "ma20": 61.3125,
+      "ma60": 50.7638,
+      "ma120": 47.1398,
       "ma_order": "정배열(5>20>60>120)",
-      "pct_vs_ma20": 1.07,
-      "pct_vs_ma120": 31.34,
-      "rsi14": 60.85,
-      "stoch_k14": 48.16,
-      "volume": 552960.0,
-      "volume_avg20": 653470.0,
-      "volume_ratio20": 0.85,
+      "pct_vs_ma20": 2.82,
+      "pct_vs_ma120": 33.73,
+      "rsi14": 65.12,
+      "stoch_k14": 78.92,
+      "volume": 1929300.0,
+      "volume_avg20": 609590.0,
+      "volume_ratio20": 3.16,
       "high52": 63.04,
       "low52": 29.34,
-      "pct_from_high52": -3.0,
-      "pct_from_low52": 108.42,
-      "ret_1m_pct": 6.5,
-      "ret_3m_pct": 53.95,
-      "ret_6m_pct": 59.7,
-      "bars": 500,
-      "score": {
-        "met": 4,
-        "total": 5,
-        "unknown": 0,
-        "items": [
-          {
-            "label": "종가 > 20일선",
-            "ok": true
-          },
-          {
-            "label": "종가 > 120일선",
-            "ok": true
-          },
-          {
-            "label": "이동평균 정배열",
-            "ok": true
-          },
-          {
-            "label": "RSI(14) 30~70",
-            "ok": true
-          },
-          {
-            "label": "거래량 ≥ 20일 평균",
-            "ok": false
-          }
-        ]
-      },
-      "heat": {
-        "over": [],
-        "under": [],
-        "total": 3,
-        "unknown": 0
-      }
-    },
-    "PANW": {
-      "name": "팰로앨토 네트웍스(Palo Alto Networks, PANW)",
-      "market": "us",
-      "symbol": "PANW",
-      "as_of": "2026-12-11",
-      "close": 439.82,
-      "chg_1d_pct": 0.16,
-      "ma5": 452.212,
-      "ma20": 390.88,
-      "ma60": 378.2725,
-      "ma120": 363.1739,
-      "ma_order": "정배열(5>20>60>120)",
-      "pct_vs_ma20": 12.52,
-      "pct_vs_ma120": 21.1,
-      "rsi14": 61.77,
-      "stoch_k14": 71.24,
-      "volume": 8201500.0,
-      "volume_avg20": 9533400.0,
-      "volume_ratio20": 0.86,
-      "high52": 471.11,
-      "low52": 141.67,
-      "pct_from_high52": -6.64,
-      "pct_from_low52": 210.45,
-      "ret_1m_pct": 31.5,
-      "ret_3m_pct": 17.62,
-      "ret_6m_pct": 57.29,
-      "bars": 501,
-      "score": {
-        "met": 4,
-        "total": 5,
-        "unknown": 0,
-        "items": [
-          {
-            "label": "종가 > 20일선",
-            "ok": true
-          },
-          {
-            "label": "종가 > 120일선",
-            "ok": true
-          },
-          {
-            "label": "이동평균 정배열",
-            "ok": true
-          },
-          {
-            "label": "RSI(14) 30~70",
-            "ok": true
-          },
-          {
-            "label": "거래량 ≥ 20일 평균",
-            "ok": false
-          }
-        ]
-      },
-      "heat": {
-        "over": [
-          "20일선 이격도"
-        ],
-        "under": [],
-        "total": 3,
-        "unknown": 0
-      }
-    },
-    "AMD": {
-      "name": "어드밴스드 마이크로 디바이시스(AMD)",
-      "market": "us",
-      "symbol": "AMD",
-      "as_of": "2026-12-11",
-      "close": 420.28,
-      "chg_1d_pct": 3.15,
-      "ma5": 422.646,
-      "ma20": 454.34,
-      "ma60": 528.3502,
-      "ma120": 515.1568,
-      "ma_order": "혼조",
-      "pct_vs_ma20": -7.5,
-      "pct_vs_ma120": -18.42,
-      "rsi14": 43.22,
-      "stoch_k14": 40.76,
-      "volume": 24085700.0,
-      "volume_avg20": 38293855.0,
-      "volume_ratio20": 0.63,
-      "high52": 649.42,
-      "low52": 190.95,
-      "pct_from_high52": -35.28,
-      "pct_from_low52": 120.1,
-      "ret_1m_pct": -23.99,
-      "ret_3m_pct": -14.82,
-      "ret_6m_pct": -17.85,
-      "bars": 501,
-      "score": {
-        "met": 1,
-        "total": 5,
-        "unknown": 0,
-        "items": [
-          {
-            "label": "종가 > 20일선",
-            "ok": false
-          },
-          {
-            "label": "종가 > 120일선",
-            "ok": false
-          },
-          {
-            "label": "이동평균 정배열",
-            "ok": false
-          },
-          {
-            "label": "RSI(14) 30~70",
-            "ok": true
-          },
-          {
-            "label": "거래량 ≥ 20일 평균",
-            "ok": false
-          }
-        ]
-      },
-      "heat": {
-        "over": [],
-        "under": [],
-        "total": 3,
-        "unknown": 0
-      }
-    },
-    "222800": {
-      "name": "심텍",
-      "market": "kosdaq",
-      "symbol": "222800.KQ",
-      "as_of": "2026-12-11",
-      "close": 97400.0,
-      "chg_1d_pct": -8.11,
-      "ma5": 104280.0,
-      "ma20": 107970.0,
-      "ma60": 123588.3333,
-      "ma120": 118190.8333,
-      "ma_order": "혼조",
-      "pct_vs_ma20": -9.79,
-      "pct_vs_ma120": -17.59,
-      "rsi14": 41.11,
-      "stoch_k14": 3.17,
-      "volume": 913819.0,
-      "volume_avg20": 1003087.0,
-      "volume_ratio20": 0.91,
-      "high52": 175000.0,
-      "low52": 42800.0,
-      "pct_from_high52": -44.34,
-      "pct_from_low52": 127.57,
-      "ret_1m_pct": -21.39,
-      "ret_3m_pct": -26.55,
-      "ret_6m_pct": -11.05,
-      "bars": 486,
-      "score": {
-        "met": 1,
-        "total": 5,
-        "unknown": 0,
-        "items": [
-          {
-            "label": "종가 > 20일선",
-            "ok": false
-          },
-          {
-            "label": "종가 > 120일선",
-            "ok": false
-          },
-          {
-            "label": "이동평균 정배열",
-            "ok": false
-          },
-          {
-            "label": "RSI(14) 30~70",
-            "ok": true
-          },
-          {
-            "label": "거래량 ≥ 20일 평균",
-            "ok": false
-          }
-        ]
-      },
-      "heat": {
-        "over": [],
-        "under": [
-          "스토캐스틱 %K(14)"
-        ],
-        "total": 3,
-        "unknown": 0
-      }
-    },
-    "FSLR": {
-      "name": "퍼스트솔라(FSLR)",
-      "market": "us",
-      "symbol": "FSLR",
-      "as_of": "2026-12-11",
-      "close": 144.56,
-      "chg_1d_pct": 2.71,
-      "ma5": 144.76,
-      "ma20": 150.082,
-      "ma60": 170.3282,
-      "ma120": 194.1967,
-      "ma_order": "역배열(5<20<60<120)",
-      "pct_vs_ma20": -3.68,
-      "pct_vs_ma120": -25.56,
-      "rsi14": 38.63,
-      "stoch_k14": 27.27,
-      "volume": 1811500.0,
-      "volume_avg20": 2708745.0,
-      "volume_ratio20": 0.67,
-      "high52": 318.25,
-      "low52": 137.59,
-      "pct_from_high52": -54.58,
-      "pct_from_low52": 5.07,
-      "ret_1m_pct": -18.84,
-      "ret_3m_pct": -30.18,
-      "ret_6m_pct": -45.92,
-      "bars": 501,
-      "score": {
-        "met": 1,
-        "total": 5,
-        "unknown": 0,
-        "items": [
-          {
-            "label": "종가 > 20일선",
-            "ok": false
-          },
-          {
-            "label": "종가 > 120일선",
-            "ok": false
-          },
-          {
-            "label": "이동평균 정배열",
-            "ok": false
-          },
-          {
-            "label": "RSI(14) 30~70",
-            "ok": true
-          },
-          {
-            "label": "거래량 ≥ 20일 평균",
-            "ok": false
-          }
-        ]
-      },
-      "heat": {
-        "over": [],
-        "under": [],
-        "total": 3,
-        "unknown": 0
-      }
-    },
-    "DUOL": {
-      "name": "듀오링고(DUOL)",
-      "market": "us",
-      "symbol": "DUOL",
-      "as_of": "2026-12-11",
-      "close": 166.38,
-      "chg_1d_pct": 5.58,
-      "ma5": 163.988,
-      "ma20": 157.5395,
-      "ma60": 149.4092,
-      "ma120": 142.9179,
-      "ma_order": "정배열(5>20>60>120)",
-      "pct_vs_ma20": 5.61,
-      "pct_vs_ma120": 16.42,
-      "rsi14": 57.64,
-      "stoch_k14": 77.5,
-      "volume": 1780400.0,
-      "volume_avg20": 1035490.0,
-      "volume_ratio20": 1.72,
-      "high52": 200.96,
-      "low52": 90.03,
-      "pct_from_high52": -17.21,
-      "pct_from_low52": 84.81,
-      "ret_1m_pct": 1.38,
-      "ret_3m_pct": 10.08,
-      "ret_6m_pct": 35.68,
+      "pct_from_high52": 0.0,
+      "pct_from_low52": 114.86,
+      "ret_1m_pct": 7.49,
+      "ret_3m_pct": 59.39,
+      "ret_6m_pct": 55.77,
       "bars": 501,
       "score": {
         "met": 5,
@@ -3472,33 +3158,347 @@
         "unknown": 0
       }
     },
+    "PANW": {
+      "name": "팰로앨토 네트웍스(Palo Alto Networks, PANW)",
+      "market": "us",
+      "symbol": "PANW",
+      "as_of": "2026-12-18",
+      "close": 487.45,
+      "chg_1d_pct": 4.61,
+      "ma5": 455.696,
+      "ma20": 422.3405,
+      "ma60": 384.695,
+      "ma120": 369.1982,
+      "ma_order": "정배열(5>20>60>120)",
+      "pct_vs_ma20": 15.42,
+      "pct_vs_ma120": 32.03,
+      "rsi14": 69.96,
+      "stoch_k14": 86.29,
+      "volume": 15429400.0,
+      "volume_avg20": 9156700.0,
+      "volume_ratio20": 1.69,
+      "high52": 487.45,
+      "low52": 141.67,
+      "pct_from_high52": 0.0,
+      "pct_from_low52": 244.07,
+      "ret_1m_pct": 43.4,
+      "ret_3m_pct": 31.12,
+      "ret_6m_pct": 70.2,
+      "bars": 501,
+      "score": {
+        "met": 5,
+        "total": 5,
+        "unknown": 0,
+        "items": [
+          {
+            "label": "종가 > 20일선",
+            "ok": true
+          },
+          {
+            "label": "종가 > 120일선",
+            "ok": true
+          },
+          {
+            "label": "이동평균 정배열",
+            "ok": true
+          },
+          {
+            "label": "RSI(14) 30~70",
+            "ok": true
+          },
+          {
+            "label": "거래량 ≥ 20일 평균",
+            "ok": true
+          }
+        ]
+      },
+      "heat": {
+        "over": [
+          "20일선 이격도",
+          "스토캐스틱 %K(14)"
+        ],
+        "under": [],
+        "total": 3,
+        "unknown": 0
+      }
+    },
+    "AMD": {
+      "name": "어드밴스드 마이크로 디바이시스(AMD)",
+      "market": "us",
+      "symbol": "AMD",
+      "as_of": "2026-12-18",
+      "close": 512.84,
+      "chg_1d_pct": 1.12,
+      "ma5": 459.752,
+      "ma20": 441.224,
+      "ma60": 515.9465,
+      "ma120": 511.8608,
+      "ma_order": "혼조",
+      "pct_vs_ma20": 16.23,
+      "pct_vs_ma120": 0.19,
+      "rsi14": 57.64,
+      "stoch_k14": 97.52,
+      "volume": 35012400.0,
+      "volume_avg20": 34295285.0,
+      "volume_ratio20": 1.02,
+      "high52": 649.42,
+      "low52": 190.95,
+      "pct_from_high52": -21.03,
+      "pct_from_low52": 168.57,
+      "ret_1m_pct": -3.26,
+      "ret_3m_pct": -16.68,
+      "ret_6m_pct": -7.03,
+      "bars": 501,
+      "score": {
+        "met": 4,
+        "total": 5,
+        "unknown": 0,
+        "items": [
+          {
+            "label": "종가 > 20일선",
+            "ok": true
+          },
+          {
+            "label": "종가 > 120일선",
+            "ok": true
+          },
+          {
+            "label": "이동평균 정배열",
+            "ok": false
+          },
+          {
+            "label": "RSI(14) 30~70",
+            "ok": true
+          },
+          {
+            "label": "거래량 ≥ 20일 평균",
+            "ok": true
+          }
+        ]
+      },
+      "heat": {
+        "over": [
+          "20일선 이격도",
+          "스토캐스틱 %K(14)"
+        ],
+        "under": [],
+        "total": 3,
+        "unknown": 0
+      }
+    },
+    "222800": {
+      "name": "심텍",
+      "market": "kosdaq",
+      "symbol": "222800.KQ",
+      "as_of": "2026-12-18",
+      "close": 109500.0,
+      "chg_1d_pct": -0.45,
+      "ma5": 103860.0,
+      "ma20": 107150.0,
+      "ma60": 121563.3333,
+      "ma120": 117329.1667,
+      "ma_order": "혼조",
+      "pct_vs_ma20": 2.19,
+      "pct_vs_ma120": -6.67,
+      "rsi14": 50.5,
+      "stoch_k14": 47.28,
+      "volume": 554160.0,
+      "volume_avg20": 918397.0,
+      "volume_ratio20": 0.6,
+      "high52": 175000.0,
+      "low52": 42800.0,
+      "pct_from_high52": -37.43,
+      "pct_from_low52": 155.84,
+      "ret_1m_pct": -2.93,
+      "ret_3m_pct": -16.22,
+      "ret_6m_pct": -15.7,
+      "bars": 486,
+      "score": {
+        "met": 2,
+        "total": 5,
+        "unknown": 0,
+        "items": [
+          {
+            "label": "종가 > 20일선",
+            "ok": true
+          },
+          {
+            "label": "종가 > 120일선",
+            "ok": false
+          },
+          {
+            "label": "이동평균 정배열",
+            "ok": false
+          },
+          {
+            "label": "RSI(14) 30~70",
+            "ok": true
+          },
+          {
+            "label": "거래량 ≥ 20일 평균",
+            "ok": false
+          }
+        ]
+      },
+      "heat": {
+        "over": [],
+        "under": [],
+        "total": 3,
+        "unknown": 0
+      }
+    },
+    "FSLR": {
+      "name": "퍼스트솔라(FSLR)",
+      "market": "us",
+      "symbol": "FSLR",
+      "as_of": "2026-12-18",
+      "close": 149.51,
+      "chg_1d_pct": 0.88,
+      "ma5": 143.962,
+      "ma20": 146.5855,
+      "ma60": 166.3132,
+      "ma120": 190.1548,
+      "ma_order": "역배열(5<20<60<120)",
+      "pct_vs_ma20": 2.0,
+      "pct_vs_ma120": -21.37,
+      "rsi14": 46.92,
+      "stoch_k14": 67.48,
+      "volume": 3569500.0,
+      "volume_avg20": 2567000.0,
+      "volume_ratio20": 1.39,
+      "high52": 318.25,
+      "low52": 137.59,
+      "pct_from_high52": -53.02,
+      "pct_from_low52": 8.66,
+      "ret_1m_pct": -0.97,
+      "ret_3m_pct": -25.19,
+      "ret_6m_pct": -43.18,
+      "bars": 501,
+      "score": {
+        "met": 3,
+        "total": 5,
+        "unknown": 0,
+        "items": [
+          {
+            "label": "종가 > 20일선",
+            "ok": true
+          },
+          {
+            "label": "종가 > 120일선",
+            "ok": false
+          },
+          {
+            "label": "이동평균 정배열",
+            "ok": false
+          },
+          {
+            "label": "RSI(14) 30~70",
+            "ok": true
+          },
+          {
+            "label": "거래량 ≥ 20일 평균",
+            "ok": true
+          }
+        ]
+      },
+      "heat": {
+        "over": [],
+        "under": [],
+        "total": 3,
+        "unknown": 0
+      }
+    },
+    "DUOL": {
+      "name": "듀오링고(DUOL)",
+      "market": "us",
+      "symbol": "DUOL",
+      "as_of": "2026-12-18",
+      "close": 176.68,
+      "chg_1d_pct": 2.61,
+      "ma5": 167.192,
+      "ma20": 159.147,
+      "ma60": 151.1292,
+      "ma120": 144.8456,
+      "ma_order": "정배열(5>20>60>120)",
+      "pct_vs_ma20": 11.02,
+      "pct_vs_ma120": 21.98,
+      "rsi14": 63.4,
+      "stoch_k14": 85.3,
+      "volume": 1981000.0,
+      "volume_avg20": 998970.0,
+      "volume_ratio20": 1.98,
+      "high52": 185.96,
+      "low52": 90.03,
+      "pct_from_high52": -4.99,
+      "pct_from_low52": 96.25,
+      "ret_1m_pct": 10.23,
+      "ret_3m_pct": 18.24,
+      "ret_6m_pct": 38.84,
+      "bars": 501,
+      "score": {
+        "met": 5,
+        "total": 5,
+        "unknown": 0,
+        "items": [
+          {
+            "label": "종가 > 20일선",
+            "ok": true
+          },
+          {
+            "label": "종가 > 120일선",
+            "ok": true
+          },
+          {
+            "label": "이동평균 정배열",
+            "ok": true
+          },
+          {
+            "label": "RSI(14) 30~70",
+            "ok": true
+          },
+          {
+            "label": "거래량 ≥ 20일 평균",
+            "ok": true
+          }
+        ]
+      },
+      "heat": {
+        "over": [
+          "20일선 이격도",
+          "스토캐스틱 %K(14)"
+        ],
+        "under": [],
+        "total": 3,
+        "unknown": 0
+      }
+    },
     "TOL": {
       "name": "톨브라더스(TOL)",
       "market": "us",
       "symbol": "TOL",
-      "as_of": "2026-12-14",
-      "close": 132.86,
-      "chg_1d_pct": -3.56,
-      "ma5": 137.706,
-      "ma20": 144.551,
-      "ma60": 141.8413,
-      "ma120": 144.8269,
+      "as_of": "2026-12-18",
+      "close": 129.92,
+      "chg_1d_pct": -0.03,
+      "ma5": 129.946,
+      "ma20": 141.4435,
+      "ma60": 141.3848,
+      "ma120": 143.6688,
       "ma_order": "혼조",
-      "pct_vs_ma20": -8.09,
-      "pct_vs_ma120": -8.26,
-      "rsi14": 36.66,
-      "stoch_k14": 0.31,
-      "volume": 1678100.0,
-      "volume_avg20": 1139125.0,
-      "volume_ratio20": 1.47,
+      "pct_vs_ma20": -8.15,
+      "pct_vs_ma120": -9.57,
+      "rsi14": 35.92,
+      "stoch_k14": 19.46,
+      "volume": 3636000.0,
+      "volume_avg20": 1275590.0,
+      "volume_ratio20": 2.85,
       "high52": 166.12,
       "low52": 124.14,
-      "pct_from_high52": -20.02,
-      "pct_from_low52": 7.02,
-      "ret_1m_pct": -10.22,
-      "ret_3m_pct": -1.0,
-      "ret_6m_pct": -10.66,
-      "bars": 500,
+      "pct_from_high52": -21.79,
+      "pct_from_low52": 4.66,
+      "ret_1m_pct": -10.81,
+      "ret_3m_pct": -4.12,
+      "ret_6m_pct": -14.48,
+      "bars": 501,
       "score": {
         "met": 2,
         "total": 5,
@@ -3539,29 +3539,29 @@
       "name": "베스트바이(BBY)",
       "market": "us",
       "symbol": "BBY",
-      "as_of": "2026-12-14",
-      "close": 94.23,
-      "chg_1d_pct": -3.39,
-      "ma5": 98.734,
-      "ma20": 100.9605,
-      "ma60": 96.4488,
-      "ma120": 90.7426,
+      "as_of": "2026-12-18",
+      "close": 95.92,
+      "chg_1d_pct": 2.65,
+      "ma5": 93.588,
+      "ma20": 99.5795,
+      "ma60": 96.5133,
+      "ma120": 91.2892,
       "ma_order": "혼조",
-      "pct_vs_ma20": -6.67,
-      "pct_vs_ma120": 3.84,
-      "rsi14": 37.44,
-      "stoch_k14": 5.13,
-      "volume": 5177500.0,
-      "volume_avg20": 3282060.0,
-      "volume_ratio20": 1.58,
+      "pct_vs_ma20": -3.67,
+      "pct_vs_ma120": 5.07,
+      "rsi14": 44.82,
+      "stoch_k14": 33.98,
+      "volume": 7219900.0,
+      "volume_avg20": 3575960.0,
+      "volume_ratio20": 2.02,
       "high52": 106.28,
       "low52": 55.52,
-      "pct_from_high52": -11.34,
-      "pct_from_low52": 69.72,
-      "ret_1m_pct": -8.88,
-      "ret_3m_pct": 1.06,
-      "ret_6m_pct": 21.73,
-      "bars": 500,
+      "pct_from_high52": -9.75,
+      "pct_from_low52": 72.77,
+      "ret_1m_pct": -4.38,
+      "ret_3m_pct": 2.9,
+      "ret_6m_pct": 26.19,
+      "bars": 501,
       "score": {
         "met": 3,
         "total": 5,
@@ -3591,9 +3591,7 @@
       },
       "heat": {
         "over": [],
-        "under": [
-          "스토캐스틱 %K(14)"
-        ],
+        "under": [],
         "total": 3,
         "unknown": 0
       }
@@ -3602,28 +3600,28 @@
       "name": "GS건설",
       "market": "kospi",
       "symbol": "006360.KS",
-      "as_of": "2026-12-11",
-      "close": 30300.0,
-      "chg_1d_pct": -7.06,
-      "ma5": 31920.0,
-      "ma20": 29420.0,
-      "ma60": 30714.1667,
-      "ma120": 30799.5833,
+      "as_of": "2026-12-18",
+      "close": 29700.0,
+      "chg_1d_pct": 1.19,
+      "ma5": 29610.0,
+      "ma20": 29262.5,
+      "ma60": 30105.8333,
+      "ma120": 30969.5833,
       "ma_order": "혼조",
-      "pct_vs_ma20": 2.99,
-      "pct_vs_ma120": -1.62,
-      "rsi14": 51.1,
-      "stoch_k14": 62.29,
-      "volume": 716235.0,
-      "volume_avg20": 1145807.0,
-      "volume_ratio20": 0.63,
+      "pct_vs_ma20": 1.5,
+      "pct_vs_ma120": -4.1,
+      "rsi14": 49.18,
+      "stoch_k14": 26.42,
+      "volume": 602262.0,
+      "volume_avg20": 1102741.0,
+      "volume_ratio20": 0.55,
       "high52": 43100.0,
       "low52": 18300.0,
-      "pct_from_high52": -29.7,
-      "pct_from_low52": 65.57,
-      "ret_1m_pct": 0.33,
-      "ret_3m_pct": -14.77,
-      "ret_6m_pct": 13.06,
+      "pct_from_high52": -31.09,
+      "pct_from_low52": 62.3,
+      "ret_1m_pct": -1.49,
+      "ret_3m_pct": -19.07,
+      "ret_6m_pct": 0.85,
       "bars": 486,
       "score": {
         "met": 2,
@@ -3663,29 +3661,29 @@
       "name": "네이버",
       "market": "kospi",
       "symbol": "035420.KS",
-      "as_of": "2026-12-11",
-      "close": 159000.0,
-      "chg_1d_pct": -3.34,
-      "ma5": 162280.0,
-      "ma20": 163500.0,
-      "ma60": 177931.6667,
-      "ma120": 193016.6667,
+      "as_of": "2026-12-18",
+      "close": 150900.0,
+      "chg_1d_pct": 1.14,
+      "ma5": 152660.0,
+      "ma20": 159510.0,
+      "ma60": 173951.6667,
+      "ma120": 190601.6667,
       "ma_order": "역배열(5<20<60<120)",
-      "pct_vs_ma20": -2.75,
-      "pct_vs_ma120": -17.62,
-      "rsi14": 39.93,
-      "stoch_k14": 34.11,
-      "volume": 724942.0,
-      "volume_avg20": 716336.0,
-      "volume_ratio20": 1.01,
+      "pct_vs_ma20": -5.4,
+      "pct_vs_ma120": -20.83,
+      "rsi14": 35.82,
+      "stoch_k14": 18.68,
+      "volume": 1300316.0,
+      "volume_avg20": 733732.0,
+      "volume_ratio20": 1.77,
       "high52": 287000.0,
-      "low52": 150000.0,
-      "pct_from_high52": -44.6,
-      "pct_from_low52": 6.0,
-      "ret_1m_pct": -12.54,
-      "ret_3m_pct": -24.29,
-      "ret_6m_pct": -29.96,
-      "bars": 483,
+      "low52": 147700.0,
+      "pct_from_high52": -47.42,
+      "pct_from_low52": 2.17,
+      "ret_1m_pct": -10.34,
+      "ret_3m_pct": -25.11,
+      "ret_6m_pct": -38.03,
+      "bars": 486,
       "score": {
         "met": 2,
         "total": 5,
@@ -3715,7 +3713,9 @@
       },
       "heat": {
         "over": [],
-        "under": [],
+        "under": [
+          "스토캐스틱 %K(14)"
+        ],
         "total": 3,
         "unknown": 0
       }
@@ -3724,90 +3724,29 @@
       "name": "램리서치(LRCX)",
       "market": "us",
       "symbol": "LRCX",
-      "as_of": "2026-12-11",
-      "close": 182.15,
-      "chg_1d_pct": 2.41,
-      "ma5": 186.226,
-      "ma20": 198.629,
-      "ma60": 250.112,
-      "ma120": 284.941,
+      "as_of": "2026-12-18",
+      "close": 197.18,
+      "chg_1d_pct": -1.24,
+      "ma5": 185.492,
+      "ma20": 191.8625,
+      "ma60": 240.3065,
+      "ma120": 276.0036,
       "ma_order": "역배열(5<20<60<120)",
-      "pct_vs_ma20": -8.3,
-      "pct_vs_ma120": -36.07,
-      "rsi14": 39.42,
-      "stoch_k14": 23.26,
-      "volume": 12365400.0,
-      "volume_avg20": 12896670.0,
-      "volume_ratio20": 0.96,
+      "pct_vs_ma20": 2.77,
+      "pct_vs_ma120": -28.56,
+      "rsi14": 48.36,
+      "stoch_k14": 60.14,
+      "volume": 25983000.0,
+      "volume_avg20": 13466305.0,
+      "volume_ratio20": 1.93,
       "high52": 433.33,
-      "low52": 154.98,
-      "pct_from_high52": -57.97,
-      "pct_from_low52": 17.53,
-      "ret_1m_pct": -22.78,
-      "ret_3m_pct": -33.4,
-      "ret_6m_pct": -50.34,
+      "low52": 164.7,
+      "pct_from_high52": -54.5,
+      "pct_from_low52": 19.72,
+      "ret_1m_pct": -6.85,
+      "ret_3m_pct": -34.77,
+      "ret_6m_pct": -51.85,
       "bars": 501,
-      "score": {
-        "met": 1,
-        "total": 5,
-        "unknown": 0,
-        "items": [
-          {
-            "label": "종가 > 20일선",
-            "ok": false
-          },
-          {
-            "label": "종가 > 120일선",
-            "ok": false
-          },
-          {
-            "label": "이동평균 정배열",
-            "ok": false
-          },
-          {
-            "label": "RSI(14) 30~70",
-            "ok": true
-          },
-          {
-            "label": "거래량 ≥ 20일 평균",
-            "ok": false
-          }
-        ]
-      },
-      "heat": {
-        "over": [],
-        "under": [],
-        "total": 3,
-        "unknown": 0
-      }
-    },
-    "012330": {
-      "name": "현대모비스",
-      "market": "kospi",
-      "symbol": "012330.KS",
-      "as_of": "2026-12-11",
-      "close": 374000.0,
-      "chg_1d_pct": -2.09,
-      "ma5": 364100.0,
-      "ma20": 348425.0,
-      "ma60": 354866.6667,
-      "ma120": 418133.3333,
-      "ma_order": "혼조",
-      "pct_vs_ma20": 7.34,
-      "pct_vs_ma120": -10.55,
-      "rsi14": 56.69,
-      "stoch_k14": 70.97,
-      "volume": 583363.0,
-      "volume_avg20": 287394.0,
-      "volume_ratio20": 2.03,
-      "high52": 768000.0,
-      "low52": 313500.0,
-      "pct_from_high52": -51.3,
-      "pct_from_low52": 19.3,
-      "ret_1m_pct": 6.25,
-      "ret_3m_pct": -10.42,
-      "ret_6m_pct": -34.39,
-      "bars": 486,
       "score": {
         "met": 3,
         "total": 5,
@@ -3842,41 +3781,105 @@
         "unknown": 0
       }
     },
-    "036930": {
-      "name": "주성엔지니어링",
-      "market": "kosdaq",
-      "symbol": "036930.KQ",
-      "as_of": "2026-12-11",
-      "close": 137100.0,
-      "chg_1d_pct": -9.33,
-      "ma5": 147880.0,
-      "ma20": 151745.0,
-      "ma60": 183315.0,
-      "ma120": 178181.6667,
+    "012330": {
+      "name": "현대모비스",
+      "market": "kospi",
+      "symbol": "012330.KS",
+      "as_of": "2026-12-18",
+      "close": 412000.0,
+      "chg_1d_pct": 5.64,
+      "ma5": 392500.0,
+      "ma20": 360425.0,
+      "ma60": 355733.3333,
+      "ma120": 411879.1667,
       "ma_order": "혼조",
-      "pct_vs_ma20": -9.65,
-      "pct_vs_ma120": -23.06,
-      "rsi14": 41.25,
-      "stoch_k14": 12.12,
-      "volume": 1273861.0,
-      "volume_avg20": 1478007.0,
-      "volume_ratio20": 0.86,
-      "high52": 278500.0,
-      "low52": 26850.0,
-      "pct_from_high52": -50.77,
-      "pct_from_low52": 410.61,
-      "ret_1m_pct": -20.29,
-      "ret_3m_pct": -33.61,
-      "ret_6m_pct": -31.11,
+      "pct_vs_ma20": 14.31,
+      "pct_vs_ma120": 0.03,
+      "rsi14": 65.35,
+      "stoch_k14": 89.36,
+      "volume": 780636.0,
+      "volume_avg20": 334902.0,
+      "volume_ratio20": 2.33,
+      "high52": 768000.0,
+      "low52": 313500.0,
+      "pct_from_high52": -46.35,
+      "pct_from_low52": 31.42,
+      "ret_1m_pct": 20.64,
+      "ret_3m_pct": 7.57,
+      "ret_6m_pct": -34.71,
       "bars": 486,
       "score": {
-        "met": 1,
+        "met": 4,
         "total": 5,
         "unknown": 0,
         "items": [
           {
             "label": "종가 > 20일선",
+            "ok": true
+          },
+          {
+            "label": "종가 > 120일선",
+            "ok": true
+          },
+          {
+            "label": "이동평균 정배열",
             "ok": false
+          },
+          {
+            "label": "RSI(14) 30~70",
+            "ok": true
+          },
+          {
+            "label": "거래량 ≥ 20일 평균",
+            "ok": true
+          }
+        ]
+      },
+      "heat": {
+        "over": [
+          "20일선 이격도",
+          "스토캐스틱 %K(14)"
+        ],
+        "under": [],
+        "total": 3,
+        "unknown": 0
+      }
+    },
+    "036930": {
+      "name": "주성엔지니어링",
+      "market": "kosdaq",
+      "symbol": "036930.KQ",
+      "as_of": "2026-12-18",
+      "close": 151700.0,
+      "chg_1d_pct": -1.56,
+      "ma5": 148600.0,
+      "ma20": 151130.0,
+      "ma60": 178868.3333,
+      "ma120": 176669.1667,
+      "ma_order": "혼조",
+      "pct_vs_ma20": 0.38,
+      "pct_vs_ma120": -14.13,
+      "rsi14": 48.18,
+      "stoch_k14": 36.27,
+      "volume": 917770.0,
+      "volume_avg20": 1349012.0,
+      "volume_ratio20": 0.68,
+      "high52": 278500.0,
+      "low52": 26850.0,
+      "pct_from_high52": -45.53,
+      "pct_from_low52": 464.99,
+      "ret_1m_pct": -5.19,
+      "ret_3m_pct": -24.9,
+      "ret_6m_pct": -31.05,
+      "bars": 486,
+      "score": {
+        "met": 2,
+        "total": 5,
+        "unknown": 0,
+        "items": [
+          {
+            "label": "종가 > 20일선",
+            "ok": true
           },
           {
             "label": "종가 > 120일선",
@@ -3898,9 +3901,7 @@
       },
       "heat": {
         "over": [],
-        "under": [
-          "스토캐스틱 %K(14)"
-        ],
+        "under": [],
         "total": 3,
         "unknown": 0
       }
@@ -3972,37 +3973,37 @@
       "name": "마녀공장",
       "market": "kosdaq",
       "symbol": "439090.KQ",
-      "as_of": "2026-12-11",
-      "close": 17690.0,
-      "chg_1d_pct": 4.0,
-      "ma5": 17074.0,
-      "ma20": 16593.5,
-      "ma60": 15370.8333,
-      "ma120": 15796.0833,
+      "as_of": "2026-12-18",
+      "close": 16820.0,
+      "chg_1d_pct": -0.3,
+      "ma5": 17314.0,
+      "ma20": 17300.5,
+      "ma60": 15489.6667,
+      "ma120": 15952.25,
       "ma_order": "혼조",
-      "pct_vs_ma20": 6.61,
-      "pct_vs_ma120": 11.99,
-      "rsi14": 60.27,
-      "stoch_k14": 43.61,
-      "volume": 635402.0,
-      "volume_avg20": 976602.0,
-      "volume_ratio20": 0.65,
+      "pct_vs_ma20": -2.78,
+      "pct_vs_ma120": 5.44,
+      "rsi14": 51.34,
+      "stoch_k14": 11.83,
+      "volume": 106015.0,
+      "volume_avg20": 1015503.0,
+      "volume_ratio20": 0.1,
       "high52": 19600.0,
       "low52": 11110.0,
-      "pct_from_high52": -9.74,
-      "pct_from_low52": 59.23,
-      "ret_1m_pct": 28.37,
-      "ret_3m_pct": 11.89,
-      "ret_6m_pct": 27.54,
+      "pct_from_high52": -14.18,
+      "pct_from_low52": 51.4,
+      "ret_1m_pct": 16.24,
+      "ret_3m_pct": 6.12,
+      "ret_6m_pct": 9.79,
       "bars": 486,
       "score": {
-        "met": 3,
+        "met": 2,
         "total": 5,
         "unknown": 0,
         "items": [
           {
             "label": "종가 > 20일선",
-            "ok": true
+            "ok": false
           },
           {
             "label": "종가 > 120일선",
@@ -4024,7 +4025,9 @@
       },
       "heat": {
         "over": [],
-        "under": [],
+        "under": [
+          "스토캐스틱 %K(14)"
+        ],
         "total": 3,
         "unknown": 0
       }
@@ -4033,31 +4036,31 @@
       "name": "달바글로벌",
       "market": "kospi",
       "symbol": "483650.KS",
-      "as_of": "2026-12-11",
-      "close": 141000.0,
-      "chg_1d_pct": 5.54,
-      "ma5": 134740.0,
-      "ma20": 132495.0,
-      "ma60": 152158.3333,
-      "ma120": 186315.0,
+      "as_of": "2026-12-18",
+      "close": 141100.0,
+      "chg_1d_pct": 0.07,
+      "ma5": 144140.0,
+      "ma20": 137710.0,
+      "ma60": 149848.3333,
+      "ma120": 183320.8333,
       "ma_order": "혼조",
-      "pct_vs_ma20": 6.42,
-      "pct_vs_ma120": -24.32,
-      "rsi14": 52.53,
-      "stoch_k14": 76.47,
-      "volume": 206837.0,
-      "volume_avg20": 148674.0,
-      "volume_ratio20": 1.39,
+      "pct_vs_ma20": 2.46,
+      "pct_vs_ma120": -23.03,
+      "rsi14": 51.01,
+      "stoch_k14": 57.63,
+      "volume": 98099.0,
+      "volume_avg20": 133659.0,
+      "volume_ratio20": 0.73,
       "high52": 265000.0,
       "low52": 116500.0,
-      "pct_from_high52": -46.79,
-      "pct_from_low52": 21.03,
-      "ret_1m_pct": 12.26,
-      "ret_3m_pct": -22.65,
-      "ret_6m_pct": -30.2,
-      "bars": 380,
+      "pct_from_high52": -46.75,
+      "pct_from_low52": 21.12,
+      "ret_1m_pct": 7.46,
+      "ret_3m_pct": -11.87,
+      "ret_6m_pct": -31.34,
+      "bars": 385,
       "score": {
-        "met": 3,
+        "met": 2,
         "total": 5,
         "unknown": 0,
         "items": [
@@ -4079,7 +4082,7 @@
           },
           {
             "label": "거래량 ≥ 20일 평균",
-            "ok": true
+            "ok": false
           }
         ]
       },
@@ -4094,31 +4097,31 @@
       "name": "LS ELECTRIC",
       "market": "kospi",
       "symbol": "010120.KS",
-      "as_of": "2026-12-11",
-      "close": 142900.0,
-      "chg_1d_pct": -6.91,
-      "ma5": 151160.0,
-      "ma20": 133420.0,
-      "ma60": 158410.0,
-      "ma120": 181560.8333,
+      "as_of": "2026-12-18",
+      "close": 154900.0,
+      "chg_1d_pct": 2.38,
+      "ma5": 148580.0,
+      "ma20": 141630.0,
+      "ma60": 153848.3333,
+      "ma120": 177918.3333,
       "ma_order": "혼조",
-      "pct_vs_ma20": 7.11,
-      "pct_vs_ma120": -21.29,
-      "rsi14": 50.3,
-      "stoch_k14": 50.08,
-      "volume": 623330.0,
-      "volume_avg20": 744713.0,
-      "volume_ratio20": 0.84,
+      "pct_vs_ma20": 9.37,
+      "pct_vs_ma120": -12.94,
+      "rsi14": 57.29,
+      "stoch_k14": 50.37,
+      "volume": 870938.0,
+      "volume_avg20": 742722.0,
+      "volume_ratio20": 1.17,
       "high52": 318500.0,
       "low52": 91000.0,
-      "pct_from_high52": -55.13,
-      "pct_from_low52": 57.03,
-      "ret_1m_pct": 14.78,
-      "ret_3m_pct": -32.43,
-      "ret_6m_pct": -39.45,
+      "pct_from_high52": -51.37,
+      "pct_from_low52": 70.22,
+      "ret_1m_pct": 28.23,
+      "ret_3m_pct": -22.32,
+      "ret_6m_pct": -39.25,
       "bars": 486,
       "score": {
-        "met": 2,
+        "met": 3,
         "total": 5,
         "unknown": 0,
         "items": [
@@ -4140,7 +4143,7 @@
           },
           {
             "label": "거래량 ≥ 20일 평균",
-            "ok": false
+            "ok": true
           }
         ]
       },
@@ -4155,29 +4158,29 @@
       "name": "넥스트에라 에너지(NEE)",
       "market": "us",
       "symbol": "NEE",
-      "as_of": "2026-12-14",
-      "close": 80.28,
-      "chg_1d_pct": 0.3,
-      "ma5": 82.61,
-      "ma20": 84.6925,
-      "ma60": 81.9128,
-      "ma120": 83.885,
+      "as_of": "2026-12-18",
+      "close": 82.24,
+      "chg_1d_pct": 1.12,
+      "ma5": 80.628,
+      "ma20": 83.919,
+      "ma60": 82.1017,
+      "ma120": 83.6364,
       "ma_order": "혼조",
-      "pct_vs_ma20": -5.21,
-      "pct_vs_ma120": -4.3,
-      "rsi14": 33.14,
-      "stoch_k14": 3.71,
-      "volume": 11223200.0,
-      "volume_avg20": 10815630.0,
-      "volume_ratio20": 1.04,
+      "pct_vs_ma20": -2.0,
+      "pct_vs_ma120": -1.67,
+      "rsi14": 45.58,
+      "stoch_k14": 37.04,
+      "volume": 16972700.0,
+      "volume_avg20": 10703150.0,
+      "volume_ratio20": 1.59,
       "high52": 97.88,
       "low52": 75.49,
-      "pct_from_high52": -17.98,
-      "pct_from_low52": 6.35,
-      "ret_1m_pct": -5.87,
-      "ret_3m_pct": -0.97,
-      "ret_6m_pct": -6.78,
-      "bars": 500,
+      "pct_from_high52": -15.98,
+      "pct_from_low52": 8.94,
+      "ret_1m_pct": -3.0,
+      "ret_3m_pct": 3.28,
+      "ret_6m_pct": -4.46,
+      "bars": 501,
       "score": {
         "met": 2,
         "total": 5,
@@ -4207,9 +4210,7 @@
       },
       "heat": {
         "over": [],
-        "under": [
-          "스토캐스틱 %K(14)"
-        ],
+        "under": [],
         "total": 3,
         "unknown": 0
       }
@@ -4218,29 +4219,151 @@
       "name": "삼성바이오로직스",
       "market": "kospi",
       "symbol": "207940.KS",
-      "as_of": "2026-12-11",
-      "close": 1447000.0,
-      "chg_1d_pct": -0.89,
-      "ma5": 1407800.0,
-      "ma20": 1358400.0,
-      "ma60": 1376176.8583,
-      "ma120": 1417955.0958,
+      "as_of": "2026-12-18",
+      "close": 1377000.0,
+      "chg_1d_pct": -1.99,
+      "ma5": 1425400.0,
+      "ma20": 1368100.0,
+      "ma60": 1378010.1917,
+      "ma120": 1421405.0958,
       "ma_order": "혼조",
-      "pct_vs_ma20": 6.52,
-      "pct_vs_ma120": 2.05,
-      "rsi14": 59.45,
-      "stoch_k14": 85.78,
-      "volume": 51630.0,
-      "volume_avg20": 58414.0,
-      "volume_ratio20": 0.88,
+      "pct_vs_ma20": 0.65,
+      "pct_vs_ma120": -3.12,
+      "rsi14": 48.27,
+      "stoch_k14": 40.17,
+      "volume": 114908.0,
+      "volume_avg20": 61371.0,
+      "volume_ratio20": 1.87,
       "high52": 1965000.0,
       "low52": 1182000.0,
-      "pct_from_high52": -26.36,
-      "pct_from_low52": 22.42,
-      "ret_1m_pct": -0.14,
-      "ret_3m_pct": -0.34,
-      "ret_6m_pct": 11.48,
+      "pct_from_high52": -29.92,
+      "pct_from_low52": 16.5,
+      "ret_1m_pct": 0.15,
+      "ret_3m_pct": -2.27,
+      "ret_6m_pct": 0.51,
       "bars": 486,
+      "score": {
+        "met": 3,
+        "total": 5,
+        "unknown": 0,
+        "items": [
+          {
+            "label": "종가 > 20일선",
+            "ok": true
+          },
+          {
+            "label": "종가 > 120일선",
+            "ok": false
+          },
+          {
+            "label": "이동평균 정배열",
+            "ok": false
+          },
+          {
+            "label": "RSI(14) 30~70",
+            "ok": true
+          },
+          {
+            "label": "거래량 ≥ 20일 평균",
+            "ok": true
+          }
+        ]
+      },
+      "heat": {
+        "over": [],
+        "under": [],
+        "total": 3,
+        "unknown": 0
+      }
+    },
+    "000660": {
+      "name": "SK하이닉스",
+      "market": "kospi",
+      "symbol": "000660.KS",
+      "as_of": "2026-12-18",
+      "close": 1225000.0,
+      "chg_1d_pct": 0.08,
+      "ma5": 1194200.0,
+      "ma20": 1197550.0,
+      "ma60": 1342833.3333,
+      "ma120": 1579425.0,
+      "ma_order": "역배열(5<20<60<120)",
+      "pct_vs_ma20": 2.29,
+      "pct_vs_ma120": -22.44,
+      "rsi14": 49.8,
+      "stoch_k14": 37.58,
+      "volume": 3786235.0,
+      "volume_avg20": 3672953.0,
+      "volume_ratio20": 1.03,
+      "high52": 2919000.0,
+      "low52": 530000.0,
+      "pct_from_high52": -58.03,
+      "pct_from_low52": 131.13,
+      "ret_1m_pct": 3.55,
+      "ret_3m_pct": -30.36,
+      "ret_6m_pct": -51.41,
+      "bars": 486,
+      "score": {
+        "met": 3,
+        "total": 5,
+        "unknown": 0,
+        "items": [
+          {
+            "label": "종가 > 20일선",
+            "ok": true
+          },
+          {
+            "label": "종가 > 120일선",
+            "ok": false
+          },
+          {
+            "label": "이동평균 정배열",
+            "ok": false
+          },
+          {
+            "label": "RSI(14) 30~70",
+            "ok": true
+          },
+          {
+            "label": "거래량 ≥ 20일 평균",
+            "ok": true
+          }
+        ]
+      },
+      "heat": {
+        "over": [],
+        "under": [],
+        "total": 3,
+        "unknown": 0
+      }
+    },
+    "LSCC": {
+      "name": "래티스 세미컨덕터 (LSCC)",
+      "market": "us",
+      "symbol": "LSCC",
+      "as_of": "2026-12-18",
+      "close": 185.09,
+      "chg_1d_pct": 2.06,
+      "ma5": 169.572,
+      "ma20": 135.5745,
+      "ma60": 120.7732,
+      "ma120": 122.2673,
+      "ma_order": "혼조",
+      "pct_vs_ma20": 36.52,
+      "pct_vs_ma120": 51.38,
+      "rsi14": 78.93,
+      "stoch_k14": 93.43,
+      "volume": 7849500.0,
+      "volume_avg20": 4731685.0,
+      "volume_ratio20": 1.66,
+      "high52": 185.09,
+      "low52": 73.03,
+      "pct_from_high52": 0.0,
+      "pct_from_low52": 153.44,
+      "ret_1m_pct": 65.84,
+      "ret_3m_pct": 57.87,
+      "ret_6m_pct": 19.21,
+      "bars": 501,
       "score": {
         "met": 3,
         "total": 5,
@@ -4260,131 +4383,7 @@
           },
           {
             "label": "RSI(14) 30~70",
-            "ok": true
-          },
-          {
-            "label": "거래량 ≥ 20일 평균",
             "ok": false
-          }
-        ]
-      },
-      "heat": {
-        "over": [
-          "스토캐스틱 %K(14)"
-        ],
-        "under": [],
-        "total": 3,
-        "unknown": 0
-      }
-    },
-    "000660": {
-      "name": "SK하이닉스",
-      "market": "kospi",
-      "symbol": "000660.KS",
-      "as_of": "2026-12-15",
-      "close": 1155000.0,
-      "chg_1d_pct": -3.02,
-      "ma5": 1201600.0,
-      "ma20": 1188300.0,
-      "ma60": 1373583.3333,
-      "ma120": 1616658.3333,
-      "ma_order": "혼조",
-      "pct_vs_ma20": -2.8,
-      "pct_vs_ma120": -28.56,
-      "rsi14": 44.47,
-      "stoch_k14": 32.52,
-      "volume": 3502979.0,
-      "volume_avg20": 3701131.0,
-      "volume_ratio20": 0.95,
-      "high52": 2919000.0,
-      "low52": 530000.0,
-      "pct_from_high52": -60.43,
-      "pct_from_low52": 117.92,
-      "ret_1m_pct": 3.12,
-      "ret_3m_pct": -36.26,
-      "ret_6m_pct": -46.28,
-      "bars": 485,
-      "score": {
-        "met": 1,
-        "total": 5,
-        "unknown": 0,
-        "items": [
-          {
-            "label": "종가 > 20일선",
-            "ok": false
-          },
-          {
-            "label": "종가 > 120일선",
-            "ok": false
-          },
-          {
-            "label": "이동평균 정배열",
-            "ok": false
-          },
-          {
-            "label": "RSI(14) 30~70",
-            "ok": true
-          },
-          {
-            "label": "거래량 ≥ 20일 평균",
-            "ok": false
-          }
-        ]
-      },
-      "heat": {
-        "over": [],
-        "under": [],
-        "total": 3,
-        "unknown": 0
-      }
-    },
-    "LSCC": {
-      "name": "",
-      "market": "us",
-      "symbol": "LSCC",
-      "as_of": "2026-12-14",
-      "close": 153.72,
-      "chg_1d_pct": 3.15,
-      "ma5": 143.56,
-      "ma20": 122.8925,
-      "ma60": 117.265,
-      "ma120": 121.3386,
-      "ma_order": "혼조",
-      "pct_vs_ma20": 25.08,
-      "pct_vs_ma120": 26.69,
-      "rsi14": 69.05,
-      "stoch_k14": 87.06,
-      "volume": 9596600.0,
-      "volume_avg20": 3747615.0,
-      "volume_ratio20": 2.56,
-      "high52": 155.27,
-      "low52": 71.86,
-      "pct_from_high52": -1.0,
-      "pct_from_low52": 113.92,
-      "ret_1m_pct": 29.34,
-      "ret_3m_pct": 44.35,
-      "ret_6m_pct": 3.19,
-      "bars": 500,
-      "score": {
-        "met": 4,
-        "total": 5,
-        "unknown": 0,
-        "items": [
-          {
-            "label": "종가 > 20일선",
-            "ok": true
-          },
-          {
-            "label": "종가 > 120일선",
-            "ok": true
-          },
-          {
-            "label": "이동평균 정배열",
-            "ok": false
-          },
-          {
-            "label": "RSI(14) 30~70",
-            "ok": true
           },
           {
             "label": "거래량 ≥ 20일 평균",
@@ -4394,42 +4393,41 @@
       },
       "heat": {
         "over": [
+          "RSI(14)",
           "20일선 이격도",
           "스토캐스틱 %K(14)"
         ],
         "under": [],
         "total": 3,
         "unknown": 0
-      },
-      "new": true,
-      "name_hint": "Lattice Semiconductor Corporation"
+      }
     },
     "JKHY": {
       "name": "잭헨리 (JKHY)",
       "market": "us",
       "symbol": "JKHY",
-      "as_of": "2026-12-16",
-      "close": 148.45,
-      "chg_1d_pct": 2.36,
-      "ma5": 152.422,
-      "ma20": 168.559,
-      "ma60": 161.8865,
-      "ma120": 158.8827,
+      "as_of": "2026-12-18",
+      "close": 152.39,
+      "chg_1d_pct": 1.94,
+      "ma5": 149.72,
+      "ma20": 166.4105,
+      "ma60": 161.9832,
+      "ma120": 159.1112,
       "ma_order": "혼조",
-      "pct_vs_ma20": -11.93,
-      "pct_vs_ma120": -6.57,
-      "rsi14": 32.04,
-      "stoch_k14": 16.79,
-      "volume": 1859700.0,
-      "volume_avg20": 963175.0,
-      "volume_ratio20": 1.93,
+      "pct_vs_ma20": -8.43,
+      "pct_vs_ma120": -4.22,
+      "rsi14": 37.64,
+      "stoch_k14": 27.78,
+      "volume": 2826700.0,
+      "volume_avg20": 1047400.0,
+      "volume_ratio20": 2.7,
       "high52": 192.6,
       "low52": 123.42,
-      "pct_from_high52": -22.92,
-      "pct_from_low52": 20.28,
-      "ret_1m_pct": -17.03,
-      "ret_3m_pct": -4.97,
-      "ret_6m_pct": 19.51,
+      "pct_from_high52": -20.88,
+      "pct_from_low52": 23.47,
+      "ret_1m_pct": -12.71,
+      "ret_3m_pct": 0.55,
+      "ret_6m_pct": 23.47,
       "bars": 501,
       "score": {
         "met": 2,
@@ -4455,70 +4453,6 @@
           {
             "label": "거래량 ≥ 20일 평균",
             "ok": true
-          }
-        ]
-      },
-      "heat": {
-        "over": [],
-        "under": [
-          "20일선 이격도",
-          "스토캐스틱 %K(14)"
-        ],
-        "total": 3,
-        "unknown": 0
-      }
-    },
-    "DDOG": {
-      "name": "",
-      "market": "us",
-      "symbol": "DDOG",
-      "as_of": "2026-12-16",
-      "close": 186.3,
-      "chg_1d_pct": -0.39,
-      "ma5": 177.818,
-      "ma20": 175.379,
-      "ma60": 221.3531,
-      "ma120": 233.5928,
-      "ma_order": "혼조",
-      "pct_vs_ma20": 6.23,
-      "pct_vs_ma120": -20.25,
-      "rsi14": 49.9,
-      "stoch_k14": 66.49,
-      "volume": 4116700.0,
-      "volume_avg20": 6115330.0,
-      "volume_ratio20": 0.67,
-      "high52": 293.26,
-      "low52": 102.615,
-      "pct_from_high52": -36.47,
-      "pct_from_low52": 81.55,
-      "ret_1m_pct": 7.78,
-      "ret_3m_pct": -21.06,
-      "ret_6m_pct": -17.8,
-      "bars": 501,
-      "score": {
-        "met": 2,
-        "total": 5,
-        "unknown": 0,
-        "items": [
-          {
-            "label": "종가 > 20일선",
-            "ok": true
-          },
-          {
-            "label": "종가 > 120일선",
-            "ok": false
-          },
-          {
-            "label": "이동평균 정배열",
-            "ok": false
-          },
-          {
-            "label": "RSI(14) 30~70",
-            "ok": true
-          },
-          {
-            "label": "거래량 ≥ 20일 평균",
-            "ok": false
           }
         ]
       },
@@ -4527,37 +4461,99 @@
         "under": [],
         "total": 3,
         "unknown": 0
+      }
+    },
+    "DDOG": {
+      "name": "데이터독 (DDOG)",
+      "market": "us",
+      "symbol": "DDOG",
+      "as_of": "2026-12-18",
+      "close": 203.12,
+      "chg_1d_pct": 0.94,
+      "ma5": 190.736,
+      "ma20": 178.918,
+      "ma60": 219.6187,
+      "ma120": 232.7213,
+      "ma_order": "혼조",
+      "pct_vs_ma20": 13.53,
+      "pct_vs_ma120": -12.72,
+      "rsi14": 57.18,
+      "stoch_k14": 88.02,
+      "volume": 7733600.0,
+      "volume_avg20": 6058600.0,
+      "volume_ratio20": 1.28,
+      "high52": 293.26,
+      "low52": 102.615,
+      "pct_from_high52": -30.74,
+      "pct_from_low52": 97.94,
+      "ret_1m_pct": 21.55,
+      "ret_3m_pct": -17.11,
+      "ret_6m_pct": -8.24,
+      "bars": 501,
+      "score": {
+        "met": 3,
+        "total": 5,
+        "unknown": 0,
+        "items": [
+          {
+            "label": "종가 > 20일선",
+            "ok": true
+          },
+          {
+            "label": "종가 > 120일선",
+            "ok": false
+          },
+          {
+            "label": "이동평균 정배열",
+            "ok": false
+          },
+          {
+            "label": "RSI(14) 30~70",
+            "ok": true
+          },
+          {
+            "label": "거래량 ≥ 20일 평균",
+            "ok": true
+          }
+        ]
       },
-      "new": true,
-      "name_hint": "Datadog, Inc."
+      "heat": {
+        "over": [
+          "20일선 이격도",
+          "스토캐스틱 %K(14)"
+        ],
+        "under": [],
+        "total": 3,
+        "unknown": 0
+      }
     },
     "192820": {
-      "name": "",
+      "name": "코스맥스",
       "market": "kospi",
       "symbol": "192820.KS",
-      "as_of": "2026-12-17",
-      "close": 352500.0,
-      "chg_1d_pct": 1.15,
-      "ma5": 348900.0,
-      "ma20": 327850.0,
-      "ma60": 291466.6667,
-      "ma120": 256326.6667,
+      "as_of": "2026-12-18",
+      "close": 348000.0,
+      "chg_1d_pct": -1.28,
+      "ma5": 350600.0,
+      "ma20": 331025.0,
+      "ma60": 292683.3333,
+      "ma120": 257992.5,
       "ma_order": "정배열(5>20>60>120)",
-      "pct_vs_ma20": 7.52,
-      "pct_vs_ma120": 37.52,
-      "rsi14": 66.32,
-      "stoch_k14": 75.0,
-      "volume": 57670.0,
-      "volume_avg20": 101889.0,
+      "pct_vs_ma20": 5.13,
+      "pct_vs_ma120": 34.89,
+      "rsi14": 63.43,
+      "stoch_k14": 64.91,
+      "volume": 57061.0,
+      "volume_avg20": 100214.0,
       "volume_ratio20": 0.57,
       "high52": 355000.0,
       "low52": 144900.0,
-      "pct_from_high52": -0.7,
-      "pct_from_low52": 143.27,
-      "ret_1m_pct": 19.09,
-      "ret_3m_pct": 29.12,
-      "ret_6m_pct": 111.08,
-      "bars": 485,
+      "pct_from_high52": -1.97,
+      "pct_from_low52": 140.17,
+      "ret_1m_pct": 19.79,
+      "ret_3m_pct": 24.06,
+      "ret_6m_pct": 106.04,
+      "bars": 486,
       "score": {
         "met": 4,
         "total": 5,
@@ -4590,9 +4586,7 @@
         "under": [],
         "total": 3,
         "unknown": 0
-      },
-      "new": true,
-      "name_hint": "Cosmax, Inc."
+      }
     }
   }
 }
