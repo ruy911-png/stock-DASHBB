@@ -2,6 +2,90 @@
   "version": 1,
   "entries": [
     {
+      "date": "12.22",
+      "krDate": "2026-12-22",
+      "usDate": "2026-12-21",
+      "wtiDate": null,
+      "collectedAt": "2026-12-22T12:09:51.100Z",
+      "indices": [
+        {
+          "name": "KOSPI",
+          "value": "5,173.41",
+          "chg": -2.21
+        },
+        {
+          "name": "KOSDAQ",
+          "value": "744.27",
+          "chg": -1.97
+        },
+        {
+          "name": "원/달러",
+          "value": "1,338.90",
+          "chg": 0.25
+        },
+        {
+          "name": "S&P500",
+          "value": "7,349.16",
+          "chg": 0.66
+        },
+        {
+          "name": "나스닥",
+          "value": "25,017.28",
+          "chg": 0.52
+        },
+        {
+          "name": "VIX",
+          "value": "17.00",
+          "chg": -2.24
+        },
+        {
+          "name": "미국채 10년",
+          "value": "5.010",
+          "chg": 0.031,
+          "unit": "%p"
+        },
+        {
+          "name": "WTI",
+          "value": null,
+          "chg": null
+        }
+      ],
+      "flows": [
+        {
+          "name": "외국인",
+          "amount": -11294
+        },
+        {
+          "name": "기관",
+          "amount": 61
+        },
+        {
+          "name": "개인",
+          "amount": 10009
+        }
+      ],
+      "comment": "미국 반도체 수출통제에 외국인 매도, 코스피 5200선 하회",
+      "keywords": [
+        "미국 반도체 수출통제",
+        "외국인 매도",
+        "코스피"
+      ],
+      "mood": "약보합 · 경계",
+      "moodUp": false,
+      "sources": {
+        "kr": "https://m.stock.naver.com/domestic/index/KOSPI/total",
+        "us": "https://m.stock.naver.com/worldstock/index/.INX/total",
+        "vix": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
+        "wti": "https://m.stock.naver.com/marketindex/energy/CLcv1",
+        "briefing": {
+          "provider": "네이버페이 증권 AI 브리핑",
+          "publishedAt": "2026-12-22T20:02:00+09:00",
+          "url": "https://m.stock.naver.com/briefing/market/posts/6348",
+          "keywordsFrom": "title"
+        }
+      }
+    },
+    {
       "date": "12.16",
       "krDate": "2026-12-16",
       "usDate": "2026-12-15",
