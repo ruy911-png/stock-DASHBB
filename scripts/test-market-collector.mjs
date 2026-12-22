@@ -304,7 +304,8 @@ console.log('제목 키워드 추출 테스트 통과');
   const fs = await import('node:fs'); const os = await import('node:os'); const path = await import('node:path');
   const { execFileSync } = await import('node:child_process');
   const real = JSON.parse(fs.readFileSync(new URL('../data/market/index.json', import.meta.url), 'utf8'));
-  const base = { ...real.entries[0], krDate: '2099-01-03' };
+  // 실제 첫 항목이 WTI 미확인일 수 있다(2026-12-22 실행에서 이 가정 때문에 검증 실패) → WTI 값이 있는 항목을 기준으로
+  const base = { ...real.entries.find(e => e.indices.some(i => i.name === 'WTI' && i.value !== null)), krDate: '2099-01-03' };
   const run = entry => {
     const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'mkt-')), 'index.json');
     fs.writeFileSync(file, JSON.stringify({ version: 1, entries: [entry] }));
