@@ -1,24 +1,24 @@
 {
   "items": {
     "005930": {
-      "as_of": "2026-12-21",
-      "close": 185600.0,
-      "previous_close": 178100.0,
-      "change_pct": 4.21,
-      "currency": "KRW"
-    },
-    "035420": {
-      "as_of": "2026-12-21",
-      "close": 156600.0,
-      "previous_close": 150900.0,
-      "change_pct": 3.78,
+      "as_of": "2026-12-22",
+      "close": 178900.0,
+      "previous_close": 185600.0,
+      "change_pct": -3.61,
       "currency": "KRW",
       "headline": {
-        "date": "2026-12-21",
-        "title": "네이버페이, 경기 AI 스타트업 투자 유치 돕는다…온라인 상시 매칭",
-        "source": "이데일리",
-        "url": "https://n.news.naver.com/mnews/article/018/0006428757"
+        "date": "2026-12-22",
+        "title": "실적따라 갈렸다… 삼성전자 엇갈린 성과급 희비",
+        "source": "세계일보",
+        "url": "https://n.news.naver.com/mnews/article/022/0004185120"
       }
+    },
+    "035420": {
+      "as_of": "2026-12-22",
+      "close": 155800.0,
+      "previous_close": 156600.0,
+      "change_pct": -0.51,
+      "currency": "KRW"
     },
     "036930": {
       "as_of": "2026-12-21",
@@ -64,10 +64,10 @@
       }
     },
     "207940": {
-      "as_of": "2026-12-21",
-      "close": 1365000.0,
-      "previous_close": 1377000.0,
-      "change_pct": -0.87,
+      "as_of": "2026-12-22",
+      "close": 1405000.0,
+      "previous_close": 1365000.0,
+      "change_pct": 2.93,
       "currency": "KRW"
     },
     "NEE": {
@@ -79,10 +79,10 @@
       "exchange": "NYSE"
     },
     "010120": {
-      "as_of": "2026-12-21",
-      "close": 156700.0,
-      "previous_close": 154900.0,
-      "change_pct": 1.16,
+      "as_of": "2026-12-22",
+      "close": 154000.0,
+      "previous_close": 156700.0,
+      "change_pct": -1.72,
       "currency": "KRW"
     },
     "439090": {
@@ -93,10 +93,10 @@
       "currency": "KRW"
     },
     "012330": {
-      "as_of": "2026-12-21",
-      "close": 447000.0,
-      "previous_close": 412000.0,
-      "change_pct": 8.5,
+      "as_of": "2026-12-22",
+      "close": 450500.0,
+      "previous_close": 447000.0,
+      "change_pct": 0.78,
       "currency": "KRW",
       "headline": {
         "date": "2026-12-21",
@@ -114,16 +114,16 @@
       "exchange": "NASDAQ"
     },
     "006360": {
-      "as_of": "2026-12-21",
+      "as_of": "2026-12-22",
       "close": 31100.0,
-      "previous_close": 29700.0,
-      "change_pct": 4.71,
+      "previous_close": 31100.0,
+      "change_pct": 0.0,
       "currency": "KRW",
       "headline": {
-        "date": "2026-12-21",
-        "title": "GS건설, 필리핀서 3145억원 규모 도로 공사 수주",
-        "source": "SBS Biz",
-        "url": "https://n.news.naver.com/mnews/article/374/0000550621"
+        "date": "2026-12-22",
+        "title": "GS건설·포스코이앤씨, 필리핀 라구나호 도로공사 수주",
+        "source": "디지털타임스",
+        "url": "https://n.news.naver.com/mnews/article/029/0003065891"
       }
     },
     "BBY": {
@@ -196,17 +196,17 @@
       "exchange": "NYSE"
     },
     "011200": {
-      "as_of": "2026-12-21",
-      "close": 23300.0,
-      "previous_close": 22750.0,
-      "change_pct": 2.42,
+      "as_of": "2026-12-22",
+      "close": 23650.0,
+      "previous_close": 23300.0,
+      "change_pct": 1.5,
       "currency": "KRW"
     },
     "489790": {
-      "as_of": "2026-12-21",
-      "close": 45950.0,
-      "previous_close": 46250.0,
-      "change_pct": -0.65,
+      "as_of": "2026-12-22",
+      "close": 44650.0,
+      "previous_close": 45950.0,
+      "change_pct": -2.83,
       "currency": "KRW"
     },
     "MRNA": {
@@ -266,37 +266,31 @@
       "exchange": "NYSE"
     },
     "010950": {
-      "as_of": "2026-12-21",
-      "close": 94500.0,
-      "previous_close": 93200.0,
-      "change_pct": 1.39,
+      "as_of": "2026-12-22",
+      "close": 93500.0,
+      "previous_close": 94500.0,
+      "change_pct": -1.06,
       "currency": "KRW"
     },
     "035720": {
-      "as_of": "2026-12-21",
-      "close": 30350.0,
-      "previous_close": 29250.0,
-      "change_pct": 3.76,
+      "as_of": "2026-12-22",
+      "close": 30400.0,
+      "previous_close": 30350.0,
+      "change_pct": 0.16,
       "currency": "KRW",
       "headline": {
-        "date": "2026-12-21",
-        "title": "카카오페이, 코인베이스와 원화 스테이블코인 사업 협력",
-        "source": "문화일보",
-        "url": "https://n.news.naver.com/mnews/article/021/0002841544"
+        "date": "2026-12-22",
+        "title": "'모두의 AI' 출시 1주일…SK·카카오 웃었다",
+        "source": "한국경제",
+        "url": "https://n.news.naver.com/mnews/article/015/0005368581"
       }
     },
     "001450": {
-      "as_of": "2026-12-21",
-      "close": 44950.0,
-      "previous_close": 43700.0,
-      "change_pct": 2.86,
-      "currency": "KRW",
-      "headline": {
-        "date": "2026-12-19",
-        "title": "[주末머니]\"손보사 배당 재개 기대 커진다...'톱픽'은 현대해상\"",
-        "source": "아시아경제",
-        "url": "https://n.news.naver.com/mnews/article/277/0005858625"
-      }
+      "as_of": "2026-12-22",
+      "close": 44700.0,
+      "previous_close": 44950.0,
+      "change_pct": -0.56,
+      "currency": "KRW"
     },
     "FTNT": {
       "as_of": "2026-12-21",
@@ -338,23 +332,23 @@
       "exchange": "NASDAQ"
     },
     "139480": {
-      "as_of": "2026-12-21",
-      "close": 69100.0,
-      "previous_close": 68600.0,
-      "change_pct": 0.73,
+      "as_of": "2026-12-22",
+      "close": 70500.0,
+      "previous_close": 69100.0,
+      "change_pct": 2.03,
       "currency": "KRW",
       "headline": {
-        "date": "2026-12-20",
-        "title": "스타벅스, 실적 고꾸라져도 배당은 ‘그대로’…3분기 이마트에 389억...",
-        "source": "한겨레",
-        "url": "https://n.news.naver.com/mnews/article/028/0002837728"
+        "date": "2026-12-22",
+        "title": "장볼 때마다 스탬프… 이마트 ‘e리워드’ 출시",
+        "source": "서울신문",
+        "url": "https://n.news.naver.com/mnews/article/081/0003711059"
       }
     },
     "004170": {
-      "as_of": "2026-12-21",
-      "close": 260000.0,
-      "previous_close": 253000.0,
-      "change_pct": 2.77,
+      "as_of": "2026-12-22",
+      "close": 277000.0,
+      "previous_close": 260000.0,
+      "change_pct": 6.54,
       "currency": "KRW",
       "headline": {
         "date": "2026-12-21",
@@ -364,18 +358,30 @@
       }
     },
     "011070": {
-      "as_of": "2026-12-21",
-      "close": 340000.0,
-      "previous_close": 322500.0,
-      "change_pct": 5.43,
-      "currency": "KRW"
+      "as_of": "2026-12-22",
+      "close": 336000.0,
+      "previous_close": 340000.0,
+      "change_pct": -1.18,
+      "currency": "KRW",
+      "headline": {
+        "date": "2026-12-22",
+        "title": "캐나다 기업, LG이노텍에 美특허소송...\"애플 공급 LED, 특허 침해\"",
+        "source": "지디넷코리아",
+        "url": "https://n.news.naver.com/mnews/article/092/0002450651"
+      }
     },
     "009150": {
-      "as_of": "2026-12-21",
-      "close": 1000000.0,
-      "previous_close": 977000.0,
-      "change_pct": 2.35,
-      "currency": "KRW"
+      "as_of": "2026-12-22",
+      "close": 943000.0,
+      "previous_close": 1000000.0,
+      "change_pct": -5.7,
+      "currency": "KRW",
+      "headline": {
+        "date": "2026-12-22",
+        "title": "IBK투證 \"삼성전기, 내년 영업이익 5조 시대 전망\"",
+        "source": "파이낸셜뉴스",
+        "url": "https://n.news.naver.com/mnews/article/014/0005622688"
+      }
     },
     "KO": {
       "as_of": "2026-12-21",
@@ -447,10 +453,10 @@
       "currency": "KRW"
     },
     "028260": {
-      "as_of": "2026-12-21",
-      "close": 316000.0,
-      "previous_close": 295500.0,
-      "change_pct": 6.94,
+      "as_of": "2026-12-22",
+      "close": 313500.0,
+      "previous_close": 316000.0,
+      "change_pct": -0.79,
       "currency": "KRW",
       "headline": {
         "date": "2026-12-21",
@@ -460,10 +466,10 @@
       }
     },
     "298040": {
-      "as_of": "2026-12-21",
-      "close": 2224000.0,
-      "previous_close": 2189000.0,
-      "change_pct": 1.6,
+      "as_of": "2026-12-22",
+      "close": 2207000.0,
+      "previous_close": 2224000.0,
+      "change_pct": -0.76,
       "currency": "KRW"
     },
     "CVS": {
@@ -574,23 +580,23 @@
       "exchange": "NYSE"
     },
     "483650": {
-      "as_of": "2026-12-21",
-      "close": 138600.0,
-      "previous_close": 141100.0,
-      "change_pct": -1.77,
+      "as_of": "2026-12-22",
+      "close": 138900.0,
+      "previous_close": 138600.0,
+      "change_pct": 0.22,
       "currency": "KRW"
     },
     "000660": {
-      "as_of": "2026-12-21",
-      "close": 1247000.0,
-      "previous_close": 1225000.0,
-      "change_pct": 1.8,
+      "as_of": "2026-12-22",
+      "close": 1182000.0,
+      "previous_close": 1247000.0,
+      "change_pct": -5.21,
       "currency": "KRW",
       "headline": {
-        "date": "2026-12-21",
-        "title": "SK하이닉스 협력사간 특수배관 특허분쟁…BKM 잇단 패소",
-        "source": "지디넷코리아",
-        "url": "https://n.news.naver.com/mnews/article/092/0002450475"
+        "date": "2026-12-22",
+        "title": "中 잡으려는 美에 '새우등'…삼성전자·SK하이닉스 주가 동반 하락",
+        "source": "매일신문",
+        "url": "https://n.news.naver.com/mnews/article/088/0001047355"
       }
     },
     "LSCC": {
@@ -618,10 +624,10 @@
       "exchange": "NASDAQ"
     },
     "192820": {
-      "as_of": "2026-12-21",
-      "close": 344500.0,
-      "previous_close": 348000.0,
-      "change_pct": -1.01,
+      "as_of": "2026-12-22",
+      "close": 350500.0,
+      "previous_close": 344500.0,
+      "change_pct": 1.74,
       "currency": "KRW",
       "headline": {
         "date": "2026-12-21",
@@ -633,6 +639,6 @@
   },
   "errors": {},
   "news_errors": [],
-  "requested": 73,
-  "request_id": "5912168d-4acd-4934-9977-f010569c7d72"
+  "requested": 20,
+  "request_id": "cbf67674-5cb9-4779-abdc-9065bf89d013"
 }
