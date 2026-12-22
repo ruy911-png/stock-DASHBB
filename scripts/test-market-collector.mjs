@@ -317,3 +317,27 @@ console.log('제목 키워드 추출 테스트 통과');
   assert.equal(run({ ...base, indices: base.indices.map(i => i.name === 'KOSPI' ? { ...i, value: null, chg: null } : i) }), false, 'WTI 외 null은 실패');
   console.log('WTI 미확인 테스트 통과');
 }
+
+// PR #200 리뷰(Codex): WTI만 미확인인 날도 '이미 수집됨'으로 보면 다시 돌려도 WTI가 끝까지 비어 있다.
+// WTI 미확인 항목은 다시 수집하고, 뒤 실행이 잃는 것 없이 더 채우면 교체한다.
+{
+  const full = [{ name: '외국인', amount: 1 }, { name: '기관', amount: 2 }, { name: '개인', amount: -3 }];
+  const nul = full.map(f => ({ ...f, amount: null }));
+  const wtiOk = [{ name: 'WTI', value: '71.2', chg: -0.8 }];
+  const wtiNull = [{ name: 'WTI', value: null, chg: null }];
+  const e = (flows, indices, tag) => ({ krDate: '2026-12-22', flows, indices, keywords: [tag] });
+  assert.ok(!alreadyCollected({ entries: [e(full, wtiNull, 'a')] }, '2026-12-22'), 'WTI 미확인이면 다시 수집');
+  assert.ok(alreadyCollected({ entries: [e(full, wtiOk, 'a')] }, '2026-12-22'));
+  const pick = (old, next) => mergeEntry([old], next);
+  let r = pick(e(full, wtiNull, 'old'), e(full, wtiOk, 'new'));
+  assert.equal(r.changed, true); assert.equal(r.entries[0].keywords[0], 'new');           // WTI 채움
+  r = pick(e(full, wtiNull, 'old'), e(full, wtiNull, 'new'));
+  assert.equal(r.changed, false);                                                          // 나아진 게 없음
+  r = pick(e(full, wtiNull, 'old'), e(nul, wtiOk, 'new'));
+  assert.equal(r.changed, false);                                                          // 수급을 잃으면 교체 안 함
+  r = pick(e(nul, wtiOk, 'old'), e(full, wtiNull, 'new'));
+  assert.equal(r.changed, false);                                                          // WTI를 잃으면 교체 안 함
+  r = pick(e(nul, wtiNull, 'old'), e(full, wtiNull, 'new'));
+  assert.equal(r.changed, true);                                                           // 수급만 채워도 교체
+  console.log('WTI 미확인 재수집 테스트 통과');
+}
