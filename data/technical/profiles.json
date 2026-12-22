@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T05:22:58Z",
+  "generated_at": "2026-12-22T12:13:43Z",
   "source": "yfinance 일봉 2년(분할 보정), 코드 계산 — 과거 통계이며 예측·매수·매도 판단 아님",
   "failed": [
     "KOSPI",
@@ -300,13 +300,17 @@
       "name": "이마트",
       "market": "kospi",
       "symbol": "139480.KS",
-      "as_of": "2026-12-18",
+      "as_of": "2026-12-22",
       "window": "2y",
-      "bars": 486,
-      "labels": [],
-      "main_labels": [],
+      "bars": 485,
+      "labels": [
+        "박스권형"
+      ],
+      "main_labels": [
+        "박스권형"
+      ],
       "metrics": {
-        "years": 1.93,
+        "years": 1.92,
         "surge_days": 3,
         "surge_per_year": 1.6,
         "crash_days": 2,
@@ -318,9 +322,9 @@
         "after_surge_20d_mean_pct": -15.0,
         "after_surge_20d_pos_rate": 0.0,
         "above_ma60_pct_1y": 0.42,
-        "ma60_cross_count_1y": 13,
+        "ma60_cross_count_1y": 14,
         "autocorr_1d_1y": -0.01,
-        "ret_1y_pct": -16.44,
+        "ret_1y_pct": -12.53,
         "longest_up_streak": 9,
         "vol_annual_pct_1y": 51.04,
         "max_drawdown_1y_pct": -51.57,
@@ -328,16 +332,16 @@
         "volume_spike_days_1y": 8,
         "volume_spike_up_rate": 0.5,
         "upper_shadow_days_rate_1y": 0.07,
-        "close_position_mean_1y": 0.45,
-        "top5_gain_share_pct_1y": 17.81
+        "close_position_mean_1y": 0.46,
+        "top5_gain_share_pct_1y": 17.65
       },
       "notes": [
         "2년 급등일(+10%↑) 3회(연 1.6회), 급락일(−10%↓) 2회, 상한가 0회·하한가 0회",
         "급등 뒤 5거래일 평균 -9.4%, 플러스 비율 0% · 20거래일 평균 -15.0% (표본 3회)",
-        "최근 1년 60일선 위 42%(교차 13회), 1년 수익률 -16.4%, 하루 수익률 자기상관 -0.01, 최장 연속 상승 9일",
+        "최근 1년 60일선 위 42%(교차 14회), 1년 수익률 -12.5%, 하루 수익률 자기상관 -0.01, 최장 연속 상승 9일",
         "연환산 변동성 51%, 1년 최대 낙폭 -51.6%, 3%↑ 갭 발생일 5%",
         "거래량 3배↑ 급증일 8회, 그날 상승 50%",
-        "윗꼬리 긴 날 7%, 종가의 일중 위치 평균 0.45(0 저가~1 고가), 상승분의 상위 5일 집중도 18%"
+        "윗꼬리 긴 날 7%, 종가의 일중 위치 평균 0.46(0 저가~1 고가), 상승분의 상위 5일 집중도 18%"
       ]
     },
     "004170": {
