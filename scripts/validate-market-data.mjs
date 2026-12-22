@@ -39,7 +39,11 @@ let previousDate = null;
 payload.entries.forEach((entry, index) => {
   const position = `entries[${index}]`;
   if (!entry || typeof entry !== 'object') fail(`${position}가 객체가 아닙니다.`);
+  // WTI 미확인(값·등락·wtiDate 모두 null, 사용자 결정 2026-12-22)만 날짜 없이 허용
+  const wtiItem = Array.isArray(entry.indices) ? entry.indices.find(item => item && item.name === 'WTI') : null;
+  const wtiUnknown = !!wtiItem && wtiItem.value === null && wtiItem.chg === null;
   ['krDate', 'usDate', 'wtiDate'].forEach(key => {
+    if (key === 'wtiDate' && wtiUnknown && entry.wtiDate === null) return;
     if (!isoDate.test(entry[key] || '')) fail(`${position}.${key}는 YYYY-MM-DD 형식이어야 합니다.`);
   });
   if (seenDates.has(entry.krDate)) fail(`${entry.krDate} 국장 데이터가 중복되었습니다.`);
@@ -52,6 +56,7 @@ payload.entries.forEach((entry, index) => {
   const hasYield = Array.isArray(entry.indices) && entry.indices.some(item => item && item.name === YIELD_NAME);
   exactNames(entry.indices, hasYield ? indexNames : legacyIndexNames, 'indices', position);
   entry.indices.forEach((item, itemIndex) => {
+    if (item.name === 'WTI' && wtiUnknown) return;
     if ((typeof item.value !== 'string' && typeof item.value !== 'number') || String(item.value).trim() === '') {
       fail(`${position}.indices[${itemIndex}].value가 비었습니다.`);
     }

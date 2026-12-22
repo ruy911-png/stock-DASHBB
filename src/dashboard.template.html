@@ -4129,7 +4129,7 @@ Pivot은 Base 상단이나 마지막 contraction 상단처럼 **명확한 저항
       const chg = Number(item.chg);
       const hasChange = item.chg !== null && item.chg !== '' && Number.isFinite(chg);
       return {
-        name: item.name, value: item.value == null || item.value === '' ? '—' : item.value + (pp ? '%' : ''),
+        name: item.name, value: item.value === null ? '미확인' : item.value == null || item.value === '' ? '—' : item.value + (pp ? '%' : ''),
         change: hasChange ? ((chg >= 0 ? '▲ +' : '▼ ') + Math.abs(chg).toFixed(pp ? 3 : 2) + (pp ? '%p' : '%')) : '—',
         col: hasChange ? (chg >= 0 ? UP : DOWN) : '#9A9AAC',
         onEdit: rawIdx >= 0 ? () => this.editIndexValue(rawIdx) : () => {},
@@ -4403,7 +4403,7 @@ Pivot은 Base 상단이나 마지막 contraction 상단처럼 **명확한 저항
       marketComment: mk.comment, marketKeywords: mk.keywords, onEditComment: () => this.editMarketComment(),
       marketSelDate: mk.date || '오늘',
       marketDateLabel: mk.krDate
-        ? ('국장 ' + mk.krDate + ' · 미장 ' + (mk.usDate || '-') + ' · WTI ' + (mk.wtiDate || '-'))
+        ? ('국장 ' + mk.krDate + ' · 미장 ' + (mk.usDate || '-') + ' · WTI ' + (mk.wtiDate || '미확인'))
         : ((mk.date || '오늘') + ' 기준'),
       marketList, marketHasHistory: hist.length > 0, marketEmpty: hist.length === 0,
       marketListTitle: hist.length > 0 ? ('날짜별 시황 기록 · ' + hist.length + '건') : '날짜별 시황 기록',

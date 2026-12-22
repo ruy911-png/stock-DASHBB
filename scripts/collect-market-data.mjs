@@ -297,22 +297,37 @@ export function mergeEntry(entries, entry) {
   return { entries: entries.map((item, i) => (i === index ? entry : item)), changed: true };
 }
 
+// WTI만 못 받으면(2026-12-17·18·21 네이버 401) 시황 전체를 버리지 않고 WTI를 미확인(null)으로 둔다(사용자 결정 2026-12-22)
+export async function wtiIndex(fetchRows) {
+  try {
+    const rows = await fetchRows();
+    if (!Array.isArray(rows) || !rows[0]) throw new Error('WTI 결제 데이터를 찾지 못했습니다.');
+    return {
+      index: { name: 'WTI', value: String(rows[0].closePrice), chg: numberValue(rows[0].fluctuationsRatio, 'WTI 등락률') },
+      wtiDate: isoDate(rows[0].localTradedAt, 'WTI'),
+      error: null,
+    };
+  } catch (error) {
+    return { index: { name: 'WTI', value: null, chg: null }, wtiDate: null, error: error.message };
+  }
+}
+
 function writeOutput(name, value) {
   if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `${name}=${value}\n`);
 }
 
 async function main() {
-  const [briefingList, kospi, kosdaq, fxRows, sp500, nasdaq, vix, wtiRows] = await Promise.all([
+  const [briefingList, kospi, kosdaq, fxRows, sp500, nasdaq, vix, wti] = await Promise.all([
     request(urls.briefingList), request(urls.kospi), request(urls.kosdaq), request(urls.fx),
-    request(urls.sp500), request(urls.nasdaq), request(urls.vix), request(urls.wti),
+    request(urls.sp500), request(urls.nasdaq), request(urls.vix), wtiIndex(() => request(urls.wti)),
   ]);
   if (!Array.isArray(fxRows) || !fxRows[0]) throw new Error('원/달러 마감 데이터를 찾지 못했습니다.');
-  if (!Array.isArray(wtiRows) || !wtiRows[0]) throw new Error('WTI 결제 데이터를 찾지 못했습니다.');
+  if (wti.error) console.log(`::warning::WTI 미확인으로 저장합니다: ${wti.error}`);
 
   const krDate = isoDate(kospi.localTradedAt, '국장');
   const kosdaqDate = isoDate(kosdaq.localTradedAt, '코스닥');
   const fxDate = isoDate(fxRows[0].localTradedAt, '원/달러');
-  const wtiDate = isoDate(wtiRows[0].localTradedAt, 'WTI');
+  const { wtiDate } = wti;
 
   const payload = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
   if (!Array.isArray(payload.entries)) throw new Error('data/market/index.json의 entries가 배열이 아닙니다.');
@@ -372,7 +387,7 @@ async function main() {
     marketIndex('KOSDAQ', kosdaq),
     { name: '원/달러', value: String(fxRows[0].closePrice), chg: numberValue(fxRows[0].fluctuationsRatio, '원/달러 등락률') },
     ...usIndices,
-    { name: 'WTI', value: String(wtiRows[0].closePrice), chg: numberValue(wtiRows[0].fluctuationsRatio, 'WTI 등락률') },
+    wti.index,
   ];
   const mood = marketMood(indices);
   const entry = {
@@ -404,7 +419,7 @@ async function main() {
   const exists = !merged.changed;
   writeOutput('kr_date', krDate);
   writeOutput('us_date', usDate);
-  writeOutput('wti_date', wtiDate);
+  writeOutput('wti_date', wtiDate || '미확인');
   writeOutput('briefing_title', briefing.title.replace(/[\r\n]/g, ' '));
   writeOutput('changed', exists ? 'false' : 'true');
 
@@ -419,7 +434,7 @@ async function main() {
   }
   payload.entries = merged.entries;
   fs.writeFileSync(dataPath, `${JSON.stringify(payload, null, 2)}\n`);
-  console.log(`${krDate} 시황 데이터를 추가했습니다. (미장 ${usDate}, WTI ${wtiDate})`);
+  console.log(`${krDate} 시황 데이터를 추가했습니다. (미장 ${usDate}, WTI ${wtiDate || '미확인'})`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

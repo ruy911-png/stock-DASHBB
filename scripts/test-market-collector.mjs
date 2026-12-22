@@ -285,3 +285,35 @@ console.log('제목 키워드 추출 테스트 통과');
   assert.ok(/workflow_dispatch:/.test(on), '수동 실행은 유지');
   console.log('시황 수동 실행만 테스트 통과');
 }
+
+// WTI 미확인(사용자 결정 2026-12-22 "2번"): 네이버 WTI가 401로 막혀(12/17·18·21) 시황 전체가 저장되지 않았다.
+// WTI만 못 받으면 value·chg·wtiDate를 null(화면 '미확인')로 두고 나머지 시황은 저장한다.
+{
+  const { wtiIndex } = await import('./collect-market-data.mjs');
+  const ok = await wtiIndex(async () => [{ localTradedAt: '2026-12-19T00:00:00', closePrice: '71.20', fluctuationsRatio: '-0.84' }]);
+  assert.deepEqual(ok, { index: { name: 'WTI', value: '71.20', chg: -0.84 }, wtiDate: '2026-12-19', error: null });
+  const blocked = await wtiIndex(async () => { throw new Error('데이터 요청 실패: … (401 Unauthorized)'); });
+  assert.deepEqual(blocked.index, { name: 'WTI', value: null, chg: null });
+  assert.equal(blocked.wtiDate, null);
+  assert.match(blocked.error, /401/);
+  const empty = await wtiIndex(async () => []);
+  assert.equal(empty.index.value, null);
+  assert.match(empty.error, /WTI/);
+
+  // 검증기: WTI만 null 허용, wtiDate null은 WTI 값이 null일 때만
+  const fs = await import('node:fs'); const os = await import('node:os'); const path = await import('node:path');
+  const { execFileSync } = await import('node:child_process');
+  const real = JSON.parse(fs.readFileSync(new URL('../data/market/index.json', import.meta.url), 'utf8'));
+  const base = { ...real.entries[0], krDate: '2099-01-03' };
+  const run = entry => {
+    const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'mkt-')), 'index.json');
+    fs.writeFileSync(file, JSON.stringify({ version: 1, entries: [entry] }));
+    try { execFileSync('node', [new URL('./validate-market-data.mjs', import.meta.url).pathname], { env: { ...process.env, MARKET_DATA_PATH: file }, stdio: 'pipe' }); return true; } catch { return false; }
+  };
+  const nullWti = { ...base, wtiDate: null, indices: base.indices.map(i => i.name === 'WTI' ? { name: 'WTI', value: null, chg: null } : i) };
+  assert.equal(run(nullWti), true, 'WTI 미확인 항목은 통과');
+  assert.equal(run({ ...nullWti, wtiDate: base.wtiDate, indices: base.indices }), true);
+  assert.equal(run({ ...base, wtiDate: null }), false, 'WTI 값이 있는데 날짜 null은 실패');
+  assert.equal(run({ ...base, indices: base.indices.map(i => i.name === 'KOSPI' ? { ...i, value: null, chg: null } : i) }), false, 'WTI 외 null은 실패');
+  console.log('WTI 미확인 테스트 통과');
+}

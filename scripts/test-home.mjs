@@ -24,3 +24,9 @@ test('sidebar labels including settings are bold without changing their size',()
   assert.ok(src.includes("weight: active ? '800' : '700'"))
   assert.ok(src.includes('font-size:{{ navFont }}; font-weight:700;'))
 })
+test('WTI 미확인(값 null)은 카드와 기준일 줄에 미확인으로 보인다',()=>{
+  // 사용자 결정 2026-12-22: 네이버 WTI가 막히면 WTI만 null로 저장 → '—'가 아닌 '미확인'
+  const map = src.split('const indices = this.market.indices.map(')[1].split('const homeIndices')[0]
+  assert.match(map, /item\.value === null \? '미확인'/)
+  assert.match(src, /' · WTI ' \+ \(mk\.wtiDate \|\| '미확인'\)/)
+})
