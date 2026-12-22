@@ -285,15 +285,25 @@ const flowsKnown = entry => !(Array.isArray(entry?.flows)
 
 // 2026-11-25 버그: 수급 카드가 없는 16시 브리핑으로 먼저 저장되면 20시 이후 예약 실행이 '이미 수집됨'으로 건너뛰어
 // 수급이 끝까지 미확인으로 남았다. 수급이 미확인인 항목은 아직 수집이 끝나지 않은 것으로 본다.
+// WTI 칸이 있는데 값이 null이면 미확인(2026-12-22). WTI 칸이 없는 항목은 미확인으로 보지 않는다
+const wtiKnown = entry => !(Array.isArray(entry?.indices)
+  && entry.indices.some(item => item?.name === 'WTI' && item.value === null));
+const complete = entry => flowsKnown(entry) && wtiKnown(entry);
+
 export function alreadyCollected(payload, krDate) {
-  return payload.entries.some(item => item.krDate === krDate && flowsKnown(item));
+  return payload.entries.some(item => item.krDate === krDate && complete(item));
 }
 
-// 같은 날짜 항목이 없으면 맨 앞에 추가, 있는데 수급이 미확인이고 새 수집에 수급이 있으면 그 자리를 교체한다.
+// 같은 날짜 항목이 없으면 맨 앞에 추가. 있는데 미확인(수급·WTI)이 남아 있으면, 새 수집이 이미 있던 값을 잃지 않고
+// 하나 이상 더 채울 때만 교체한다(PR #200 리뷰: WTI만 비어 있던 날도 뒤 실행으로 채우기).
 export function mergeEntry(entries, entry) {
   const index = entries.findIndex(item => item.krDate === entry.krDate);
   if (index < 0) return { entries: [entry, ...entries], changed: true };
-  if (flowsKnown(entries[index]) || !flowsKnown(entry)) return { entries, changed: false };
+  const old = entries[index];
+  const checks = [flowsKnown, wtiKnown];
+  const loses = checks.some(known => known(old) && !known(entry));
+  const gains = checks.some(known => !known(old) && known(entry));
+  if (loses || !gains) return { entries, changed: false };
   return { entries: entries.map((item, i) => (i === index ? entry : item)), changed: true };
 }
 
