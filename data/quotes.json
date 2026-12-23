@@ -635,10 +635,23 @@
         "source": "한국경제",
         "url": "https://n.news.naver.com/mnews/article/015/0005368031"
       }
+    },
+    "000720": {
+      "as_of": "2026-12-22",
+      "close": 84200.0,
+      "previous_close": 84200.0,
+      "change_pct": 0.0,
+      "currency": "KRW",
+      "headline": {
+        "date": "2026-12-22",
+        "title": "수주 독주 8년의 결실… 내년 서울 분양 절반은 현대건설",
+        "source": "디지털타임스",
+        "url": "https://n.news.naver.com/mnews/article/029/0003065846"
+      }
     }
   },
   "errors": {},
   "news_errors": [],
-  "requested": 20,
-  "request_id": "cbf67674-5cb9-4779-abdc-9065bf89d013"
+  "requested": 1,
+  "request_id": "analyses-51217415883"
 }
