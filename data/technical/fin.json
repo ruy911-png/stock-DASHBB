@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T12:13:45Z",
+  "generated_at": "2026-12-23T01:21:18Z",
   "source": "yfinance 분기·연간 재무제표, 코드 계산 — 판단 없음",
   "failed": [],
   "items": {
@@ -5252,6 +5252,77 @@
             "label": "최근 3년 매출 연속 증가",
             "ok": true,
             "value": "1.8조 → 2.2조 → 2.4조"
+          }
+        ],
+        "as_of": "2025-12-31"
+      }
+    },
+    "000720": {
+      "name": "",
+      "symbol": "000720.KS",
+      "financial": false,
+      "fundamental": {
+        "met": 1,
+        "total": 5,
+        "unknown": 0,
+        "items": [
+          {
+            "label": "매출 전년 동기 대비 증가",
+            "ok": false,
+            "value": "-20.3%"
+          },
+          {
+            "label": "영업이익 전년 동기 대비 증가",
+            "ok": true,
+            "value": "+113.1%"
+          },
+          {
+            "label": "영업현금흐름 플러스(최근 12개월)",
+            "ok": false,
+            "value": "-3,231.7억"
+          },
+          {
+            "label": "잉여현금흐름 플러스(최근 12개월)",
+            "ok": false,
+            "value": "-6,887.5억"
+          },
+          {
+            "label": "부채비율 100% 이하",
+            "ok": false,
+            "value": "181.1%"
+          }
+        ],
+        "as_of": "2026-09-30"
+      },
+      "moat": {
+        "met": 0,
+        "total": 5,
+        "unknown": 0,
+        "items": [
+          {
+            "label": "ROE 15% 이상",
+            "ok": false,
+            "value": "4.5%"
+          },
+          {
+            "label": "영업이익률 15% 이상",
+            "ok": false,
+            "value": "2.1%"
+          },
+          {
+            "label": "매출총이익률 40% 이상",
+            "ok": false,
+            "value": "6.4%"
+          },
+          {
+            "label": "최근 3년 ROE 모두 10% 이상",
+            "ok": false,
+            "value": "4.5% · -2.1% · 6.6%"
+          },
+          {
+            "label": "최근 3년 매출 연속 증가",
+            "ok": false,
+            "value": "29.7조 → 32.7조 → 31.1조"
           }
         ],
         "as_of": "2025-12-31"
