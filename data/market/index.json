@@ -2,6 +2,90 @@
   "version": 1,
   "entries": [
     {
+      "date": "12.28",
+      "krDate": "2026-12-28",
+      "usDate": "2026-12-28",
+      "wtiDate": null,
+      "collectedAt": "2026-12-28T22:40:02.615Z",
+      "indices": [
+        {
+          "name": "KOSPI",
+          "value": "5,139.09",
+          "chg": -2.05
+        },
+        {
+          "name": "KOSDAQ",
+          "value": "737.70",
+          "chg": 0.06
+        },
+        {
+          "name": "원/달러",
+          "value": "1,340.00",
+          "chg": 0
+        },
+        {
+          "name": "S&P500",
+          "value": "7,418.97",
+          "chg": -0.16
+        },
+        {
+          "name": "나스닥",
+          "value": "25,090.63",
+          "chg": -0.38
+        },
+        {
+          "name": "VIX",
+          "value": "15.43",
+          "chg": 4.12
+        },
+        {
+          "name": "미국채 10년",
+          "value": "5.036",
+          "chg": 0.008,
+          "unit": "%p"
+        },
+        {
+          "name": "WTI",
+          "value": null,
+          "chg": null
+        }
+      ],
+      "flows": [
+        {
+          "name": "외국인",
+          "amount": 5294
+        },
+        {
+          "name": "기관",
+          "amount": 17233
+        },
+        {
+          "name": "개인",
+          "amount": -21935
+        }
+      ],
+      "comment": "미국 대중 반도체 규제 우려에 코스피 급락, 코스닥 보합 마감",
+      "keywords": [
+        "미국 대중 반도체",
+        "코스피 급락",
+        "코스닥 보합"
+      ],
+      "mood": "약보합 · 경계",
+      "moodUp": false,
+      "sources": {
+        "kr": "https://m.stock.naver.com/domestic/index/KOSPI/total",
+        "us": "https://m.stock.naver.com/worldstock/index/.INX/total",
+        "vix": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
+        "wti": "https://m.stock.naver.com/marketindex/energy/CLcv1",
+        "briefing": {
+          "provider": "네이버페이 증권 AI 브리핑",
+          "publishedAt": "2026-12-28T20:01:42+09:00",
+          "url": "https://m.stock.naver.com/briefing/market/posts/6421",
+          "keywordsFrom": "title"
+        }
+      }
+    },
+    {
       "date": "12.24",
       "krDate": "2026-12-24",
       "usDate": "2026-12-23",
